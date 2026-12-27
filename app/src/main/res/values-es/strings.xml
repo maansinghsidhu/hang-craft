@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HangCraft</string>
+    <string name="widget_name">Coordenadas de Clavos HangCraft</string>
+    <string name="widget_description">Vista rápida de tu muro de galería activo y coordenadas de clavos.</string>
+    <string name="shortcut_new_wall_short">Nuevo Muro</string>
+    <string name="shortcut_new_wall_long">Abrir biblioteca de muros y plantillas</string>
+    <string name="shortcut_calibrate_short">Calibrar</string>
+    <string name="shortcut_calibrate_long">Abrir calibrador de escala de muro</string>
+
+    <string name="dock_wall">Muro</string>
+    <string name="dock_frames">Marcos</string>
+    <string name="dock_hardware">Herrajes</string>
+    <string name="dock_nails">Clavos</string>
+    <string name="dock_export">Exportar</string>
+
+    <string name="action_curator">Curador</string>
+    <string name="action_calibrate">Calibrar</string>
+    <string name="action_add_frame">Añadir Marco</string>
+    <string name="action_pick_art_photo">Elegir Foto de Arte</string>
+    <string name="action_replace_art_photo">Cambiar Foto de Arte</string>
+    <string name="action_share_text">Compartir Lista</string>
+    <string name="action_share_png">Plano PNG</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="action_export_pdf">PDF de Taladro 1:1</string>
+    <string name="action_export_pdf_pro">PDF de Taladro 1:1 (Pro)</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_apply_calibration">Aplicar Escala</string>
+    <string name="action_create_wall">Crear Muro</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+
+    <string name="title_wall_library">Biblioteca de Muros de Galería</string>
+    <string name="title_create_wall">Crear Nuevo Muro</string>
+    <string name="title_camera_calibrator">Calibrador de Escala de Muro</string>
+    <string name="title_ai_curator">Curador de Muros Gemini</string>
+    <string name="title_hangcraft_pro">Estudio HangCraft Pro</string>
+    <string name="title_studio_settings">Ajustes y Sincronización</string>
+
+    <string name="cd_open_wall_library">Abrir biblioteca de muros de galería</string>
+    <string name="cd_settings">Abrir ajustes y sincronización en la nube</string>
+    <string name="cd_zoom_in">Acercar lienzo del muro</string>
+    <string name="cd_zoom_out">Alejar lienzo del muro</string>
+    <string name="cd_zoom_reset">Restablecer zoom del lienzo</string>
+    <string name="cd_remove_frame">Eliminar marco seleccionado</string>
+</resources>

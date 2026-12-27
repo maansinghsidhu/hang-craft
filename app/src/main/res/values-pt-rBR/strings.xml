@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HangCraft</string>
+    <string name="widget_name">Coordenadas de Prego HangCraft</string>
+    <string name="widget_description">Visualização rápida da parede de galeria ativa e coordenadas dos pregos.</string>
+    <string name="shortcut_new_wall_short">Nova Parede</string>
+    <string name="shortcut_new_wall_long">Abrir biblioteca de paredes e modelos</string>
+    <string name="shortcut_calibrate_short">Calibrar</string>
+    <string name="shortcut_calibrate_long">Abrir calibrador de escala de parede</string>
+
+    <string name="dock_wall">Parede</string>
+    <string name="dock_frames">Molduras</string>
+    <string name="dock_hardware">Ferragens</string>
+    <string name="dock_nails">Pregos</string>
+    <string name="dock_export">Exportar</string>
+
+    <string name="action_curator">Curador</string>
+    <string name="action_calibrate">Calibrar</string>
+    <string name="action_add_frame">Adicionar Moldura</string>
+    <string name="action_pick_art_photo">Escolher Foto de Arte</string>
+    <string name="action_replace_art_photo">Alterar Foto de Arte</string>
+    <string name="action_share_text">Compartilhar Lista</string>
+    <string name="action_share_png">Planta PNG</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="action_export_pdf">PDF de Perfuração 1:1</string>
+    <string name="action_export_pdf_pro">PDF de Perfuração 1:1 (Pro)</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_apply_calibration">Aplicar Escala</string>
+    <string name="action_create_wall">Criar Parede</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+
+    <string name="title_wall_library">Biblioteca de Paredes de Galeria</string>
+    <string name="title_create_wall">Criar Nova Parede</string>
+    <string name="title_camera_calibrator">Calibrador de Escala de Parede</string>
+    <string name="title_ai_curator">Curador de Paredes Gemini</string>
+    <string name="title_hangcraft_pro">Estúdio HangCraft Pro</string>
+    <string name="title_studio_settings">Configurações e Sincronização</string>
+
+    <string name="cd_open_wall_library">Abrir biblioteca de paredes de galeria</string>
+    <string name="cd_settings">Abrir configurações e sincronização</string>
+    <string name="cd_zoom_in">Aproximar tela da parede</string>
+    <string name="cd_zoom_out">Afastar tela da parede</string>
+    <string name="cd_zoom_reset">Redefinir zoom da tela</string>
+    <string name="cd_remove_frame">Remover moldura selecionada</string>
+</resources>

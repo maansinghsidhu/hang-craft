@@ -1,0 +1,95 @@
+package com.northfield.hangcraft.ui
+
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.northfield.hangcraft.domain.HangingSolver
+import com.northfield.hangcraft.domain.SampleGalleryWalls
+import com.northfield.hangcraft.ui.theme.HangCraftTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class HangCraftStudioUiTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun `studio screen renders canvas, switches dock tabs, and opens calibrator modal`() {
+        val starter = SampleGalleryWalls.defaultLivingRoomTriptych()
+        var uiState by mutableStateOf(
+            StudioUiState(
+                walls = listOf(starter),
+                activeWall = starter,
+                solution = HangingSolver.solve(starter),
+                selectedFrameId = starter.frames.first().id,
+            ),
+        )
+
+        composeRule.setContent {
+            HangCraftTheme {
+                HangCraftStudioContent(
+                    state = uiState,
+                    snackbarHostState = SnackbarHostState(),
+                    onOpenModal = { modal -> uiState = uiState.copy(activeModal = modal) },
+                    onCloseModal = { uiState = uiState.copy(activeModal = StudioModal.NONE) },
+                    onSelectDockMode = { mode -> uiState = uiState.copy(dockMode = mode) },
+                    onSelectFrame = { id -> uiState = uiState.copy(selectedFrameId = id) },
+                    onMoveFrame = { _, _, _ -> },
+                    onSelectWall = {},
+                    onCreateWall = { _, _, _ -> },
+                    onLoadPreset = {},
+                    onDeleteWall = {},
+                    onAddFrame = {},
+                    onRemoveSelectedFrame = {},
+                    onPickArtPhoto = {},
+                    onUpdateWallDimensions = { _, _, _, _, _, _, _, _ -> },
+                    onUpdateSelectedFrame = { _, _, _, _, _, _ -> },
+                    onSelectCalibrationRef = {},
+                    onToggleLiveCamera = {},
+                    onApplyCalibration = { _, _, _ -> },
+                    onPickRoomPhotoForAi = {},
+                    onRunCuratorWithoutPhoto = {},
+                    onApplyCritique = {},
+                    onPurchase = { _, _ -> },
+                    onRestorePurchases = {},
+                    onToggleProPreview = {},
+                    onSetUnit = {},
+                    onSetDynamicColor = {},
+                    onSignInGoogle = {},
+                    onSignOut = {},
+                    onSyncPush = {},
+                    onSyncPull = {},
+                    onExportJson = {},
+                    onImportJson = {},
+                    onShareText = {},
+                    onSharePng = {},
+                    onExportCsv = {},
+                    onExportProPdf = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("hangcraft_studio_root").assertIsDisplayed()
+        composeRule.onNodeWithTag("gallery_wall_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("wall_selector_pill").assertIsDisplayed()
+
+        // Switch to Nails dock tab and verify exact nail schedule displays
+        composeRule.onNodeWithTag("dock_tab_nails").performClick()
+        composeRule.onNodeWithTag("nail_coordinates_panel").assertIsDisplayed()
+        composeRule.onNodeWithText("Exact Nail-Hook Schedule").assertIsDisplayed()
+
+        // Switch to Wall dock tab and open Calibrator modal
+        composeRule.onNodeWithTag("dock_tab_wall").performClick()
+        composeRule.onNodeWithTag("calibrate_wall_button").performClick()
+        composeRule.onNodeWithTag("camera_calibrator_sheet").assertIsDisplayed()
+    }
+}

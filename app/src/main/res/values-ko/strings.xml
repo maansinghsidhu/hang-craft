@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HangCraft</string>
+    <string name="widget_name">HangCraft 못 좌표</string>
+    <string name="widget_description">활성 갤러리 벽과 못 고리 좌표 빠른 보기.</string>
+    <string name="shortcut_new_wall_short">새 벽</string>
+    <string name="shortcut_new_wall_long">벽 라이브러리 및 템플릿 열기</string>
+    <string name="shortcut_calibrate_short">보정</string>
+    <string name="shortcut_calibrate_long">벽 비율 보정기 열기</string>
+
+    <string name="dock_wall">벽</string>
+    <string name="dock_frames">액자</string>
+    <string name="dock_hardware">하드웨어</string>
+    <string name="dock_nails">못</string>
+    <string name="dock_export">내보내기</string>
+
+    <string name="action_curator">큐레이터</string>
+    <string name="action_calibrate">보정</string>
+    <string name="action_add_frame">액자 추가</string>
+    <string name="action_pick_art_photo">아트 사진 선택</string>
+    <string name="action_replace_art_photo">아트 사진 변경</string>
+    <string name="action_share_text">체크리스트 공유</string>
+    <string name="action_share_png">도면 PNG</string>
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="action_export_pdf">1:1 타공 PDF</string>
+    <string name="action_export_pdf_pro">1:1 타공 PDF (Pro)</string>
+    <string name="action_close">닫기</string>
+    <string name="action_apply_calibration">비율 적용</string>
+    <string name="action_create_wall">벽 만들기</string>
+    <string name="action_restore_purchases">구매 복원</string>
+
+    <string name="title_wall_library">갤러리 벽 라이브러리</string>
+    <string name="title_create_wall">새 벽 만들기</string>
+    <string name="title_camera_calibrator">벽 비율 보정기</string>
+    <string name="title_ai_curator">Gemini 벽 큐레이터</string>
+    <string name="title_hangcraft_pro">HangCraft Pro 스튜디오</string>
+    <string name="title_studio_settings">스튜디오 설정 및 동기화</string>
+
+    <string name="cd_open_wall_library">갤러리 벽 라이브러리 열기</string>
+    <string name="cd_settings">스튜디오 설정 및 클라우드 동기화 열기</string>
+    <string name="cd_zoom_in">벽 캔버스 확대</string>
+    <string name="cd_zoom_out">벽 캔버스 축소</string>
+    <string name="cd_zoom_reset">벽 캔버스 줌 초기화</string>
+    <string name="cd_remove_frame">선택한 액자 제거</string>
+</resources>

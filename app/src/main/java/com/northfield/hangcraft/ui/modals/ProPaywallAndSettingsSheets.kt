@@ -1,0 +1,379 @@
+package com.northfield.hangcraft.ui.modals
+
+import android.app.Activity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CloudDownload
+import androidx.compose.material.icons.outlined.CloudUpload
+import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material.icons.outlined.Star
+import androidx.compose.material3.Badge
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.northfield.hangcraft.R
+import com.northfield.hangcraft.domain.MeasurementUnit
+import com.northfield.hangcraft.ui.StudioUiState
+import com.northfield.hangcraft.ui.theme.HangCraftMonoMetricStyle
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ProPaywallSheet(
+    state: StudioUiState,
+    onDismiss: () -> Unit,
+    onPurchase: (Activity, String) -> Unit,
+    onRestorePurchases: () -> Unit,
+    onToggleProPreview: (Boolean) -> Unit,
+) {
+    val activity = LocalContext.current as? Activity
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.testTag("pro_paywall_sheet"),
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.Star, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.title_hangcraft_pro),
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+            }
+
+            Text(
+                text = "Upgrade for Gemini 2.5 Flash Wall Curator, 1:1 Tiled Drilling PDFs, Staircase Rake & Salon Templates, Unlimited Walls, and Cloud Sync.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            if (state.billing.isPendingPurchase) {
+                Surface(
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = RoundedCornerShape(10.dp),
+                ) {
+                    Text(
+                        text = "Your Google Play purchase is pending confirmation.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.padding(10.dp),
+                    )
+                }
+            }
+
+            state.billing.statusMessage?.let { msg ->
+                Text(
+                    text = msg,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+
+            state.billing.offers.forEach { offer ->
+                Card(
+                    onClick = {
+                        if (activity != null) {
+                            onPurchase(activity, offer.productId)
+                        }
+                    },
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (offer.isBestValue) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLow
+                        },
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("billing_offer_${offer.productId}"),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Text(text = offer.title, style = MaterialTheme.typography.titleMedium)
+                                if (offer.isBestValue) {
+                                    Badge { Text("BEST VALUE") }
+                                }
+                            }
+                            Text(text = offer.subtitle, style = MaterialTheme.typography.bodySmall)
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = offer.priceLabel,
+                            style = HangCraftMonoMetricStyle,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+            }
+
+            OutlinedButton(
+                onClick = onRestorePurchases,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .sizeIn(minHeight = 48.dp)
+                    .testTag("restore_purchases_button"),
+            ) {
+                Icon(Icons.Outlined.Restore, contentDescription = null)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(stringResource(R.string.action_restore_purchases))
+            }
+
+            HorizontalDivider()
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Offline / Test Pro Preview", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Preview Pro PDF templates & Salon presets without Play checkout.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(
+                    checked = state.preferences.debugProPreview,
+                    onCheckedChange = onToggleProPreview,
+                    modifier = Modifier.testTag("paywall_pro_preview_switch"),
+                )
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsAndSyncSheet(
+    state: StudioUiState,
+    onDismiss: () -> Unit,
+    onSetUnit: (MeasurementUnit) -> Unit,
+    onSetDynamicColor: (Boolean) -> Unit,
+    onSetProPreview: (Boolean) -> Unit,
+    onOpenPaywall: () -> Unit,
+    onSignInGoogle: (Activity) -> Unit,
+    onSignOut: () -> Unit,
+    onSyncPush: () -> Unit,
+    onSyncPull: () -> Unit,
+    onExportJson: () -> Unit,
+    onImportJson: () -> Unit,
+) {
+    val activity = LocalContext.current as? Activity
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.testTag("settings_sync_sheet"),
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.title_studio_settings),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Measurement Units", style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = state.preferences.unit == MeasurementUnit.INCHES,
+                        onClick = { onSetUnit(MeasurementUnit.INCHES) },
+                        label = { Text("Inches (in)") },
+                        modifier = Modifier.testTag("unit_inches_chip"),
+                    )
+                    FilterChip(
+                        selected = state.preferences.unit == MeasurementUnit.CENTIMETERS,
+                        onClick = { onSetUnit(MeasurementUnit.CENTIMETERS) },
+                        label = { Text("Metric (cm)") },
+                        modifier = Modifier.testTag("unit_cm_chip"),
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Material You Dynamic Color", style = MaterialTheme.typography.titleSmall)
+                    Text("Adapt studio surfaces to your wallpaper palette.", style = MaterialTheme.typography.bodySmall)
+                }
+                Switch(
+                    checked = state.preferences.dynamicColorEnabled,
+                    onCheckedChange = onSetDynamicColor,
+                    modifier = Modifier.testTag("dynamic_color_switch"),
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Debug / Test Pro Preview", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        if (state.isProUnlocked) "Pro Studio active" else "Free tier active",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                Switch(
+                    checked = state.preferences.debugProPreview,
+                    onCheckedChange = onSetProPreview,
+                    modifier = Modifier.testTag("settings_pro_preview_switch"),
+                )
+            }
+
+            TextButton(
+                onClick = onOpenPaywall,
+                modifier = Modifier.testTag("settings_open_paywall_button"),
+            ) {
+                Text("Manage HangCraft Pro Subscription & Lifetime Pass")
+            }
+
+            HorizontalDivider()
+            Text("Multi-Room Cloud Sync (Optional)", style = MaterialTheme.typography.titleSmall)
+            state.cloudAccount.statusMessage?.let { msg ->
+                Text(
+                    text = msg,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            if (state.cloudAccount.isSignedIn) {
+                Text(
+                    text = "Signed in: ${state.cloudAccount.email ?: state.cloudAccount.uid}",
+                    style = HangCraftMonoMetricStyle,
+                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Button(
+                        onClick = onSyncPush,
+                        enabled = !state.cloudAccount.isSyncing,
+                        modifier = Modifier
+                            .weight(1f)
+                            .sizeIn(minHeight = 48.dp)
+                            .testTag("cloud_push_button"),
+                    ) {
+                        Icon(Icons.Outlined.CloudUpload, contentDescription = null)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Backup")
+                    }
+                    OutlinedButton(
+                        onClick = onSyncPull,
+                        enabled = !state.cloudAccount.isSyncing,
+                        modifier = Modifier
+                            .weight(1f)
+                            .sizeIn(minHeight = 48.dp)
+                            .testTag("cloud_pull_button"),
+                    ) {
+                        Icon(Icons.Outlined.CloudDownload, contentDescription = null)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Restore")
+                    }
+                }
+                TextButton(onClick = onSignOut) {
+                    Text("Sign Out")
+                }
+            } else {
+                OutlinedButton(
+                    onClick = {
+                        if (activity != null) {
+                            onSignInGoogle(activity)
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .sizeIn(minHeight = 48.dp)
+                        .testTag("google_sign_in_button"),
+                ) {
+                    Text("Sign In with Google (Optional Cloud Backup)")
+                }
+            }
+
+            HorizontalDivider()
+            Text("Local JSON Backup", style = MaterialTheme.typography.titleSmall)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                OutlinedButton(
+                    onClick = onExportJson,
+                    modifier = Modifier
+                        .weight(1f)
+                        .sizeIn(minHeight = 48.dp)
+                        .testTag("export_json_backup_button"),
+                ) {
+                    Text("Export JSON")
+                }
+                OutlinedButton(
+                    onClick = onImportJson,
+                    modifier = Modifier
+                        .weight(1f)
+                        .sizeIn(minHeight = 48.dp)
+                        .testTag("import_json_backup_button"),
+                ) {
+                    Text("Import JSON")
+                }
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}

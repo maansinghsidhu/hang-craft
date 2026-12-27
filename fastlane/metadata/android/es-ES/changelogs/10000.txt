@@ -1,0 +1,1 @@
+Lanzamiento inicial de HangCraft v1.0.0 con lienzo espacial, cálculo de clavos y calibración de muros.

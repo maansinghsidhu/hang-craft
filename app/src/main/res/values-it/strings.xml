@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HangCraft</string>
+    <string name="widget_name">Coordinate Chiodi HangCraft</string>
+    <string name="widget_description">Vista rapida della tua parete galleria attiva e coordinate dei chiodi.</string>
+    <string name="shortcut_new_wall_short">Nuova Parete</string>
+    <string name="shortcut_new_wall_long">Apri libreria pareti e modelli</string>
+    <string name="shortcut_calibrate_short">Calibra</string>
+    <string name="shortcut_calibrate_long">Apri calibratore scala parete</string>
+
+    <string name="dock_wall">Parete</string>
+    <string name="dock_frames">Cornici</string>
+    <string name="dock_hardware">Ferramenta</string>
+    <string name="dock_nails">Chiodi</string>
+    <string name="dock_export">Esporta</string>
+
+    <string name="action_curator">Curatore</string>
+    <string name="action_calibrate">Calibra</string>
+    <string name="action_add_frame">Aggiungi Cornice</string>
+    <string name="action_pick_art_photo">Scegli Foto d\'Arte</string>
+    <string name="action_replace_art_photo">Cambia Foto d\'Arte</string>
+    <string name="action_share_text">Condividi Lista</string>
+    <string name="action_share_png">Progetto PNG</string>
+    <string name="action_export_csv">Esporta CSV</string>
+    <string name="action_export_pdf">PDF Foratura 1:1</string>
+    <string name="action_export_pdf_pro">PDF Foratura 1:1 (Pro)</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_apply_calibration">Applica Scala</string>
+    <string name="action_create_wall">Crea Parete</string>
+    <string name="action_restore_purchases">Ripristina Acquisti</string>
+
+    <string name="title_wall_library">Libreria Pareti Galleria</string>
+    <string name="title_create_wall">Crea Nuova Parete</string>
+    <string name="title_camera_calibrator">Calibratore Scala Parete</string>
+    <string name="title_ai_curator">Curatore Pareti Gemini</string>
+    <string name="title_hangcraft_pro">Studio HangCraft Pro</string>
+    <string name="title_studio_settings">Impostazioni e Sincronizzazione</string>
+
+    <string name="cd_open_wall_library">Apri libreria pareti galleria</string>
+    <string name="cd_settings">Apri impostazioni e sync cloud</string>
+    <string name="cd_zoom_in">Ingrandisci tela parete</string>
+    <string name="cd_zoom_out">Riduci tela parete</string>
+    <string name="cd_zoom_reset">Reimposta zoom tela</string>
+    <string name="cd_remove_frame">Rimuovi cornice selezionata</string>
+</resources>

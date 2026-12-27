@@ -1,0 +1,1 @@
+Erstes Release von HangCraft v1.0.0 mit raumbezogenem Canvas, Nagel-Engine und 1:1 PDFs.
