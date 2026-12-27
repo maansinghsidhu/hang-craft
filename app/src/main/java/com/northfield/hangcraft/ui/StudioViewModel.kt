@@ -97,6 +97,78 @@ data class StudioUiState(
             ?: activeWall.frames.firstOrNull()
 }
 
+sealed interface StudioAction {
+    data class SetDockMode(val mode: StudioDockMode) : StudioAction
+
+    data class OpenModal(val modal: StudioModal) : StudioAction
+
+    data object CloseModal : StudioAction
+
+    data class SelectFrame(val frameId: String) : StudioAction
+
+    data class SelectWall(val wallId: String) : StudioAction
+
+    data class CreateWall(
+        val name: String,
+        val roomName: String,
+        val layoutMode: WallLayoutMode,
+    ) : StudioAction
+
+    data class LoadPreset(val presetType: WallLayoutMode) : StudioAction
+
+    data class DeleteWall(val wallId: String) : StudioAction
+
+    data object AddFrame : StudioAction
+
+    data object RemoveSelectedFrame : StudioAction
+
+    data class AttachPhoto(val uri: Uri) : StudioAction
+
+    data class ImportSharedImages(val uris: List<Uri>) : StudioAction
+
+    data class SetLiveCamera(val enabled: Boolean) : StudioAction
+
+    data class SelectCalibrationRef(val ref: CalibrationReference) : StudioAction
+
+    data class ApplyCalibration(
+        val reference: CalibrationReference,
+        val measuredPixelWidth: Double,
+        val customRefInches: Double? = null,
+    ) : StudioAction
+
+    data class RunAiCurator(val roomPhotoUri: Uri? = null) : StudioAction
+
+    data object ApplyCritique : StudioAction
+
+    data class SetUnit(val unit: MeasurementUnit) : StudioAction
+
+    data class SetDynamicColor(val enabled: Boolean) : StudioAction
+
+    data class SetProPreview(val enabled: Boolean) : StudioAction
+
+    data class LaunchPurchase(val activity: Activity, val productId: String) : StudioAction
+
+    data object RestorePurchases : StudioAction
+
+    data class SignInGoogle(val activity: Activity) : StudioAction
+
+    data object SignOut : StudioAction
+
+    data object SyncPush : StudioAction
+
+    data object SyncPull : StudioAction
+
+    data object ShareText : StudioAction
+
+    data object SharePng : StudioAction
+
+    data object ExportCsv : StudioAction
+
+    data object ExportProPdf : StudioAction
+
+    data class ImportJsonBackup(val raw: String) : StudioAction
+}
+
 class StudioViewModel(application: Application) : AndroidViewModel(application) {
     private val container = (application as HangCraftApp).container
     private val wallRepo = container.wallRepository
@@ -157,23 +229,57 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         cloudSync.refreshSession()
     }
 
-    fun setDockMode(mode: StudioDockMode) {
-        localState.update { it.copy(dockMode = mode) }
+    fun dispatch(action: StudioAction) {
+        when (action) {
+            is StudioAction.SetDockMode -> localState.update { it.copy(dockMode = action.mode) }
+            is StudioAction.OpenModal -> localState.update { it.copy(activeModal = action.modal) }
+            StudioAction.CloseModal -> localState.update { it.copy(activeModal = StudioModal.NONE) }
+            is StudioAction.SelectFrame -> localState.update { it.copy(selectedFrameId = action.frameId) }
+            is StudioAction.SelectWall -> selectWall(action.wallId)
+            is StudioAction.CreateWall -> createNewWall(action.name, action.roomName, action.layoutMode)
+            is StudioAction.LoadPreset -> loadPresetTemplate(action.presetType)
+            is StudioAction.DeleteWall -> deleteWall(action.wallId)
+            StudioAction.AddFrame -> addFrame()
+            StudioAction.RemoveSelectedFrame -> removeSelectedFrame()
+            else -> dispatchSecondaryAction(action)
+        }
     }
 
-    fun openModal(modal: StudioModal) {
-        localState.update { it.copy(activeModal = modal) }
+    private fun dispatchSecondaryAction(action: StudioAction) {
+        when (action) {
+            is StudioAction.AttachPhoto -> attachPhotoToSelectedFrame(action.uri)
+            is StudioAction.ImportSharedImages -> importSharedImages(action.uris)
+            is StudioAction.SetLiveCamera -> localState.update { it.copy(isLiveCameraBackdrop = action.enabled) }
+            is StudioAction.SelectCalibrationRef -> localState.update { it.copy(selectedCalibrationRef = action.ref) }
+            is StudioAction.ApplyCalibration ->
+                applyWallCalibration(action.reference, action.measuredPixelWidth, action.customRefInches)
+            is StudioAction.RunAiCurator -> runAiCurator(action.roomPhotoUri)
+            StudioAction.ApplyCritique -> applyLatestCritique()
+            is StudioAction.SetUnit -> setMeasurementUnit(action.unit)
+            is StudioAction.SetDynamicColor -> setDynamicColorEnabled(action.enabled)
+            is StudioAction.SetProPreview -> setDebugProPreview(action.enabled)
+            else -> dispatchAccountOrExportAction(action)
+        }
     }
 
-    fun closeModal() {
-        localState.update { it.copy(activeModal = StudioModal.NONE) }
+    private fun dispatchAccountOrExportAction(action: StudioAction) {
+        when (action) {
+            is StudioAction.LaunchPurchase -> billingManager.launchPurchase(action.activity, action.productId)
+            StudioAction.RestorePurchases -> billingManager.restorePurchases()
+            is StudioAction.SignInGoogle -> signInWithGoogle(action.activity)
+            StudioAction.SignOut -> cloudSync.signOut()
+            StudioAction.SyncPush -> syncWallsToCloud()
+            StudioAction.SyncPull -> restoreWallsFromCloud()
+            StudioAction.ShareText -> sharePlainTextChecklist()
+            StudioAction.SharePng -> shareAnnotatedPng()
+            StudioAction.ExportCsv -> exportCsvNails()
+            StudioAction.ExportProPdf -> exportProPdfTemplate()
+            is StudioAction.ImportJsonBackup -> importJsonBackup(action.raw)
+            else -> Unit
+        }
     }
 
-    fun selectFrame(frameId: String) {
-        localState.update { it.copy(selectedFrameId = frameId) }
-    }
-
-    fun selectWall(wallId: String) {
+    private fun selectWall(wallId: String) {
         viewModelScope.launch {
             prefsRepo.setActiveWallId(wallId)
             localState.update { it.copy(activeModal = StudioModal.NONE, selectedFrameId = null) }
@@ -181,7 +287,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun createNewWall(
+    private fun createNewWall(
         name: String,
         roomName: String,
         layoutMode: WallLayoutMode,
@@ -226,7 +332,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun loadPresetTemplate(presetType: WallLayoutMode) {
+    private fun loadPresetTemplate(presetType: WallLayoutMode) {
         val current = uiState.value
         if ((presetType == WallLayoutMode.STAIRCASE_RAKE || presetType == WallLayoutMode.SALON_CLUSTER) &&
             !current.isProUnlocked
@@ -243,7 +349,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         localState.update { it.copy(activeModal = StudioModal.NONE) }
     }
 
-    fun deleteWall(wallId: String) {
+    private fun deleteWall(wallId: String) {
         viewModelScope.launch {
             wallRepo.deleteWall(wallId)
             HangCraftWidget.refreshAll(getApplication())
@@ -280,7 +386,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         saveActiveWall(wall)
     }
 
-    fun addFrame(
+    private fun addFrame(
         title: String = "Art Piece ${uiState.value.activeWall.frames.size + 1}",
         widthInches: Double = 16.0,
         heightInches: Double = 20.0,
@@ -310,7 +416,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         localState.update { it.copy(selectedFrameId = newFrame.id) }
     }
 
-    fun removeSelectedFrame() {
+    private fun removeSelectedFrame() {
         val current = uiState.value
         val targetId = current.selectedFrameId ?: return
         if (current.activeWall.frames.size <= 1) {
@@ -381,12 +487,12 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         saveActiveWall(updatedWall)
     }
 
-    fun attachPhotoToSelectedFrame(uri: Uri) {
+    private fun attachPhotoToSelectedFrame(uri: Uri) {
         updateSelectedFrame(photoUri = uri.toString())
         _effects.tryEmit(StudioEffect.Message("Artwork photo framed on wall."))
     }
 
-    fun importSharedImages(uris: List<Uri>) {
+    private fun importSharedImages(uris: List<Uri>) {
         if (uris.isEmpty()) return
         val current = uiState.value
         val existingCount = current.activeWall.frames.size
@@ -418,7 +524,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         localState.update { it.copy(selectedCalibrationRef = ref) }
     }
 
-    fun applyWallCalibration(
+    private fun applyWallCalibration(
         reference: CalibrationReference,
         measuredPixelWidth: Double,
         customRefInches: Double? = null,
@@ -436,7 +542,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun runAiCurator(roomPhotoUri: Uri? = null) {
+    private fun runAiCurator(roomPhotoUri: Uri? = null) {
         val current = uiState.value
         if (!current.isProUnlocked) {
             localState.update { it.copy(activeModal = StudioModal.PRO_PAYWALL) }
@@ -456,7 +562,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun applyLatestCritique() {
+    private fun applyLatestCritique() {
         val current = uiState.value
         val critique = current.latestCritique ?: return
         val updatedFrames = current.activeWall.frames.map { frame ->
@@ -473,47 +579,32 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         _effects.tryEmit(StudioEffect.Message("Applied Gemini Curatorial proportions to wall."))
     }
 
-    fun setMeasurementUnit(unit: MeasurementUnit) {
+    private fun setMeasurementUnit(unit: MeasurementUnit) {
         viewModelScope.launch {
             prefsRepo.setMeasurementUnit(unit)
             HangCraftWidget.refreshAll(getApplication())
         }
     }
 
-    fun setDynamicColorEnabled(enabled: Boolean) {
+    private fun setDynamicColorEnabled(enabled: Boolean) {
         viewModelScope.launch {
             prefsRepo.setDynamicColorEnabled(enabled)
         }
     }
 
-    fun setDebugProPreview(enabled: Boolean) {
+    private fun setDebugProPreview(enabled: Boolean) {
         viewModelScope.launch {
             prefsRepo.setDebugProPreview(enabled)
         }
     }
 
-    fun launchPurchase(
-        activity: Activity,
-        productId: String,
-    ) {
-        billingManager.launchPurchase(activity, productId)
-    }
-
-    fun restorePurchases() {
-        billingManager.restorePurchases()
-    }
-
-    fun signInWithGoogle(activity: Activity) {
+    private fun signInWithGoogle(activity: Activity) {
         viewModelScope.launch {
             cloudSync.signInWithGoogle(activity)
         }
     }
 
-    fun signOut() {
-        cloudSync.signOut()
-    }
-
-    fun syncWallsToCloud() {
+    private fun syncWallsToCloud() {
         val current = uiState.value
         if (!current.isProUnlocked) {
             localState.update { it.copy(activeModal = StudioModal.PRO_PAYWALL) }
@@ -530,7 +621,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun restoreWallsFromCloud() {
+    private fun restoreWallsFromCloud() {
         val current = uiState.value
         if (!current.isProUnlocked) {
             localState.update { it.copy(activeModal = StudioModal.PRO_PAYWALL) }
@@ -549,13 +640,13 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun sharePlainTextChecklist() {
+    private fun sharePlainTextChecklist() {
         val current = uiState.value
         val text = ExportCodec.exportPlainTextChecklist(current.activeWall, current.solution, current.preferences.unit)
         _effects.tryEmit(StudioEffect.ShareText("Share Hanging Checklist", text))
     }
 
-    fun shareAnnotatedPng() {
+    private fun shareAnnotatedPng() {
         val current = uiState.value
         viewModelScope.launch {
             localState.update { it.copy(isExporting = true) }
@@ -570,7 +661,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun exportCsvNails() {
+    private fun exportCsvNails() {
         val current = uiState.value
         viewModelScope.launch {
             localState.update { it.copy(isExporting = true) }
@@ -585,7 +676,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun exportProPdfTemplate() {
+    private fun exportProPdfTemplate() {
         val current = uiState.value
         if (!current.isProUnlocked) {
             localState.update { it.copy(activeModal = StudioModal.PRO_PAYWALL) }
@@ -608,7 +699,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         return ExportCodec.encodeBackupJson(uiState.value.walls, System.currentTimeMillis())
     }
 
-    fun importJsonBackup(raw: String) {
+    private fun importJsonBackup(raw: String) {
         viewModelScope.launch {
             val result = ExportCodec.decodeBackupJson(raw)
             val imported = result.getOrNull()

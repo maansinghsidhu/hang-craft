@@ -11,6 +11,7 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.hangcraft.ui.HangCraftStudioScreen
+import com.northfield.hangcraft.ui.StudioAction
 import com.northfield.hangcraft.ui.StudioModal
 import com.northfield.hangcraft.ui.StudioViewModel
 import com.northfield.hangcraft.ui.theme.HangCraftTheme
@@ -47,18 +48,18 @@ class MainActivity : ComponentActivity() {
     private fun handleIncomingIntent(intent: Intent?) {
         if (intent == null) return
         when (intent.action) {
-            ACTION_NEW_WALL -> studioViewModel.openModal(StudioModal.WALL_LIBRARY)
-            ACTION_CALIBRATE_WALL -> studioViewModel.openModal(StudioModal.CALIBRATOR)
+            ACTION_NEW_WALL -> studioViewModel.dispatch(StudioAction.OpenModal(StudioModal.WALL_LIBRARY))
+            ACTION_CALIBRATE_WALL -> studioViewModel.dispatch(StudioAction.OpenModal(StudioModal.CALIBRATOR))
             Intent.ACTION_SEND -> {
                 val uri = extractSingleStreamUri(intent)
                 if (uri != null) {
-                    studioViewModel.importSharedImages(listOf(uri))
+                    studioViewModel.dispatch(StudioAction.ImportSharedImages(listOf(uri)))
                 }
             }
             Intent.ACTION_SEND_MULTIPLE -> {
                 val uris = extractMultipleStreamUris(intent)
                 if (uris.isNotEmpty()) {
-                    studioViewModel.importSharedImages(uris)
+                    studioViewModel.dispatch(StudioAction.ImportSharedImages(uris))
                 }
             }
         }

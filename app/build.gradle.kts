@@ -11,19 +11,21 @@ plugins {
 }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
-val keystoreProperties = Properties().apply {
-    if (keystorePropertiesFile.exists()) {
-        keystorePropertiesFile.inputStream().use { load(it) }
+val keystoreProperties =
+    Properties().apply {
+        if (keystorePropertiesFile.exists()) {
+            keystorePropertiesFile.inputStream().use { load(it) }
+        }
     }
-}
 
 val envKeystorePath = System.getenv("PLAY_KEYSTORE_PATH")
-val resolvedKeystoreFile = when {
-    !envKeystorePath.isNullOrBlank() -> file(envKeystorePath)
-    !keystoreProperties.getProperty("storeFile").isNullOrBlank() ->
-        rootProject.file(keystoreProperties.getProperty("storeFile"))
-    else -> null
-}?.takeIf { it.exists() }
+val resolvedKeystoreFile =
+    when {
+        !envKeystorePath.isNullOrBlank() -> file(envKeystorePath)
+        !keystoreProperties.getProperty("storeFile").isNullOrBlank() ->
+            rootProject.file(keystoreProperties.getProperty("storeFile"))
+        else -> null
+    }?.takeIf { it.exists() }
 
 android {
     namespace = "com.northfield.hangcraft"

@@ -320,10 +320,7 @@ object TemplateDocumentExporter {
                     canvas = page.canvas,
                     row = row,
                     col = col,
-                    tileLeftIn = tileLeftIn,
-                    tileRightIn = tileRightIn,
-                    tileTopIn = tileTopIn,
-                    tileBottomIn = tileBottomIn,
+                    bounds = DrillTileBounds(tileLeftIn, tileRightIn, tileTopIn, tileBottomIn),
                     marginInches = marginInches,
                     allNails = allNails,
                     unit = unit,
@@ -335,14 +332,18 @@ object TemplateDocumentExporter {
         }
     }
 
+    private data class DrillTileBounds(
+        val left: Double,
+        val right: Double,
+        val top: Double,
+        val bottom: Double,
+    )
+
     private fun drawDrillTilePage(
         canvas: Canvas,
         row: Int,
         col: Int,
-        tileLeftIn: Double,
-        tileRightIn: Double,
-        tileTopIn: Double,
-        tileBottomIn: Double,
+        bounds: DrillTileBounds,
         marginInches: Double,
         allNails: List<Pair<String, NailPoint>>,
         unit: MeasurementUnit,
@@ -359,11 +360,11 @@ object TemplateDocumentExporter {
         canvas.drawLine(36f, 40f, 36f + POINTS_PER_INCH, 40f, targetPaint)
 
         for ((frameTitle, nail) in allNails) {
-            if (nail.xFromLeftWallInches in tileLeftIn..tileRightIn &&
-                nail.yFromFloorInches in tileBottomIn..tileTopIn
+            if (nail.xFromLeftWallInches in bounds.left..bounds.right &&
+                nail.yFromFloorInches in bounds.bottom..bounds.top
             ) {
-                val px = ((nail.xFromLeftWallInches - tileLeftIn) + marginInches).toFloat() * POINTS_PER_INCH
-                val py = ((tileTopIn - nail.yFromFloorInches) + 0.8).toFloat() * POINTS_PER_INCH
+                val px = ((nail.xFromLeftWallInches - bounds.left) + marginInches).toFloat() * POINTS_PER_INCH
+                val py = ((bounds.top - nail.yFromFloorInches) + 0.8).toFloat() * POINTS_PER_INCH
                 canvas.drawCircle(px, py, 12f, targetPaint)
                 canvas.drawLine(px - 18f, py, px + 18f, py, targetPaint)
                 canvas.drawLine(px, py - 18f, px, py + 18f, targetPaint)

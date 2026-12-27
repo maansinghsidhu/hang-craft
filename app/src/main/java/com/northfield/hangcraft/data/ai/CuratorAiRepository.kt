@@ -51,7 +51,7 @@ class CuratorAiRepository(
                             text(promptText)
                         },
                     )
-                    parseGeminiResponse(response.text.orEmpty(), project)
+                    parseGeminiResponse(response.text.orEmpty())
                 }.getOrNull()
 
                 if (liveResult != null) {
@@ -89,10 +89,7 @@ class CuratorAiRepository(
         """.trimIndent()
     }
 
-    private fun parseGeminiResponse(
-        rawText: String,
-        project: WallProject,
-    ): CuratorCritique? {
+    private fun parseGeminiResponse(rawText: String): CuratorCritique? {
         val jsonStart = rawText.indexOf('{')
         val jsonEnd = rawText.lastIndexOf('}')
         if (jsonStart < 0 || jsonEnd <= jsonStart) return null

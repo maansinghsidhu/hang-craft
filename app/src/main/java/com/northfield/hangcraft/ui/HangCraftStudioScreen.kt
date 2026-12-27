@@ -89,7 +89,7 @@ fun HangCraftStudioScreen(
                     Intent.FLAG_GRANT_READ_URI_PERMISSION,
                 )
             }
-            viewModel.attachPhotoToSelectedFrame(uri)
+            viewModel.dispatch(StudioAction.AttachPhoto(uri))
         }
     }
 
@@ -97,7 +97,7 @@ fun HangCraftStudioScreen(
         contract = ActivityResultContracts.PickVisualMedia(),
     ) { uri: Uri? ->
         if (uri != null) {
-            viewModel.runAiCurator(uri)
+            viewModel.dispatch(StudioAction.RunAiCurator(uri))
         }
     }
 
@@ -129,7 +129,7 @@ fun HangCraftStudioScreen(
                         if (read <= 0) "" else String(buffer, 0, read)
                     }.orEmpty()
                 }
-                viewModel.importJsonBackup(text)
+                viewModel.dispatch(StudioAction.ImportJsonBackup(text))
             }
         }
     }
@@ -161,17 +161,19 @@ fun HangCraftStudioScreen(
     HangCraftStudioContent(
         state = state,
         snackbarHostState = snackbarHostState,
-        onOpenModal = viewModel::openModal,
-        onCloseModal = viewModel::closeModal,
-        onSelectDockMode = viewModel::setDockMode,
-        onSelectFrame = viewModel::selectFrame,
+        onOpenModal = { viewModel.dispatch(StudioAction.OpenModal(it)) },
+        onCloseModal = { viewModel.dispatch(StudioAction.CloseModal) },
+        onSelectDockMode = { viewModel.dispatch(StudioAction.SetDockMode(it)) },
+        onSelectFrame = { viewModel.dispatch(StudioAction.SelectFrame(it)) },
         onMoveFrame = viewModel::moveFrameOnCanvas,
-        onSelectWall = viewModel::selectWall,
-        onCreateWall = viewModel::createNewWall,
-        onLoadPreset = viewModel::loadPresetTemplate,
-        onDeleteWall = viewModel::deleteWall,
-        onAddFrame = { viewModel.addFrame() },
-        onRemoveSelectedFrame = viewModel::removeSelectedFrame,
+        onSelectWall = { viewModel.dispatch(StudioAction.SelectWall(it)) },
+        onCreateWall = { name, room, mode ->
+            viewModel.dispatch(StudioAction.CreateWall(name, room, mode))
+        },
+        onLoadPreset = { viewModel.dispatch(StudioAction.LoadPreset(it)) },
+        onDeleteWall = { viewModel.dispatch(StudioAction.DeleteWall(it)) },
+        onAddFrame = { viewModel.dispatch(StudioAction.AddFrame) },
+        onRemoveSelectedFrame = { viewModel.dispatch(StudioAction.RemoveSelectedFrame) },
         onPickArtPhoto = {
             artPhotoPicker.launch(
                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
@@ -188,31 +190,33 @@ fun HangCraftStudioScreen(
                 dRingInsetInches = inset,
             )
         },
-        onSelectCalibrationRef = viewModel::selectCalibrationReference,
-        onToggleLiveCamera = viewModel::setLiveCameraBackdrop,
-        onApplyCalibration = viewModel::applyWallCalibration,
+        onSelectCalibrationRef = { viewModel.dispatch(StudioAction.SelectCalibrationRef(it)) },
+        onToggleLiveCamera = { viewModel.dispatch(StudioAction.SetLiveCamera(it)) },
+        onApplyCalibration = { ref, px, custom ->
+            viewModel.dispatch(StudioAction.ApplyCalibration(ref, px, custom))
+        },
         onPickRoomPhotoForAi = {
             roomPhotoPicker.launch(
                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
             )
         },
-        onRunCuratorWithoutPhoto = { viewModel.runAiCurator(null) },
-        onApplyCritique = viewModel::applyLatestCritique,
-        onPurchase = viewModel::launchPurchase,
-        onRestorePurchases = viewModel::restorePurchases,
-        onToggleProPreview = viewModel::setDebugProPreview,
-        onSetUnit = viewModel::setMeasurementUnit,
-        onSetDynamicColor = viewModel::setDynamicColorEnabled,
-        onSignInGoogle = viewModel::signInWithGoogle,
-        onSignOut = viewModel::signOut,
-        onSyncPush = viewModel::syncWallsToCloud,
-        onSyncPull = viewModel::restoreWallsFromCloud,
+        onRunCuratorWithoutPhoto = { viewModel.dispatch(StudioAction.RunAiCurator(null)) },
+        onApplyCritique = { viewModel.dispatch(StudioAction.ApplyCritique) },
+        onPurchase = { act, id -> viewModel.dispatch(StudioAction.LaunchPurchase(act, id)) },
+        onRestorePurchases = { viewModel.dispatch(StudioAction.RestorePurchases) },
+        onToggleProPreview = { viewModel.dispatch(StudioAction.SetProPreview(it)) },
+        onSetUnit = { viewModel.dispatch(StudioAction.SetUnit(it)) },
+        onSetDynamicColor = { viewModel.dispatch(StudioAction.SetDynamicColor(it)) },
+        onSignInGoogle = { viewModel.dispatch(StudioAction.SignInGoogle(it)) },
+        onSignOut = { viewModel.dispatch(StudioAction.SignOut) },
+        onSyncPush = { viewModel.dispatch(StudioAction.SyncPush) },
+        onSyncPull = { viewModel.dispatch(StudioAction.SyncPull) },
         onExportJson = { exportJsonLauncher.launch("hangcraft-backup.json") },
         onImportJson = { importJsonLauncher.launch(arrayOf("application/json")) },
-        onShareText = viewModel::sharePlainTextChecklist,
-        onSharePng = viewModel::shareAnnotatedPng,
-        onExportCsv = viewModel::exportCsvNails,
-        onExportProPdf = viewModel::exportProPdfTemplate,
+        onShareText = { viewModel.dispatch(StudioAction.ShareText) },
+        onSharePng = { viewModel.dispatch(StudioAction.SharePng) },
+        onExportCsv = { viewModel.dispatch(StudioAction.ExportCsv) },
+        onExportProPdf = { viewModel.dispatch(StudioAction.ExportProPdf) },
         modifier = modifier,
     )
 }

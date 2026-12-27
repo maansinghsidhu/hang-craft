@@ -123,8 +123,8 @@ object ExportCodec {
         }
         return runCatching {
             val bundle = json.decodeFromString<HangCraftBackupBundle>(raw)
-            if (bundle.projects.size > MAX_IMPORT_PROJECTS) {
-                throw IllegalArgumentException("Backup exceeds $MAX_IMPORT_PROJECTS walls limit.")
+            require(bundle.projects.size <= MAX_IMPORT_PROJECTS) {
+                "Backup exceeds $MAX_IMPORT_PROJECTS walls limit."
             }
             bundle.projects.map { project ->
                 val boundedFrames = project.frames.take(MAX_FRAMES_PER_PROJECT)

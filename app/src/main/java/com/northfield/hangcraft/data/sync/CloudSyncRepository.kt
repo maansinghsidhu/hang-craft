@@ -9,6 +9,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import com.northfield.hangcraft.BuildConfig
@@ -69,9 +70,7 @@ class CloudSyncRepository(
             return
         }
         val auth = runCatching {
-            FirebaseAuth.getInstance().apply {
-                tenantId = BuildConfig.FIREBASE_TENANT_ID
-            }
+            configuredAuth()
         }.getOrNull()
         val user = auth?.currentUser
         _accountState.value = CloudAccountState(
@@ -115,9 +114,7 @@ class CloudSyncRepository(
             val result = credentialManager.getCredential(activity, request)
             val idTokenCredential = GoogleIdTokenCredential.createFrom(result.credential.data)
             val firebaseCred = GoogleAuthProvider.getCredential(idTokenCredential.idToken, null)
-            val auth = FirebaseAuth.getInstance().apply {
-                tenantId = BuildConfig.FIREBASE_TENANT_ID
-            }
+            val auth = configuredAuth()
             auth.signInWithCredential(firebaseCred).await()
             refreshSession()
             _accountState.update {
@@ -131,21 +128,24 @@ class CloudSyncRepository(
     fun signOut() {
         if (FirebaseAvailability.isConfigured(context)) {
             runCatching {
-                FirebaseAuth.getInstance().apply {
-                    tenantId = BuildConfig.FIREBASE_TENANT_ID
-                }.signOut()
+                configuredAuth().signOut()
             }
         }
         refreshSession()
         _accountState.update { it.copy(statusMessage = "Signed out of cloud sync.") }
     }
 
+    private fun configuredAuth(): FirebaseAuth =
+        FirebaseAuth.getInstance().apply {
+            setTenantId(BuildConfig.FIREBASE_TENANT_ID)
+        }
+
     suspend fun pushWallsToCloud(projects: List<WallProject>): Result<Int> =
         withContext(Dispatchers.IO) {
             if (!FirebaseAvailability.isConfigured(context)) {
                 return@withContext Result.failure(IllegalStateException("Cloud sync inactive in local build."))
             }
-            val auth = FirebaseAuth.getInstance().apply { tenantId = BuildConfig.FIREBASE_TENANT_ID }
+            val auth = configuredAuth()
             val uid = auth.currentUser?.uid
                 ?: return@withContext Result.failure(IllegalStateException("Sign in first to sync walls."))
 
@@ -198,7 +198,7 @@ class CloudSyncRepository(
             if (!FirebaseAvailability.isConfigured(context)) {
                 return@withContext Result.failure(IllegalStateException("Cloud sync inactive in local build."))
             }
-            val auth = FirebaseAuth.getInstance().apply { tenantId = BuildConfig.FIREBASE_TENANT_ID }
+            val auth = configuredAuth()
             val uid = auth.currentUser?.uid
                 ?: return@withContext Result.failure(IllegalStateException("Sign in first to restore walls."))
 
@@ -216,33 +216,7 @@ class CloudSyncRepository(
                     .get()
                     .await()
 
-                val restored = snap.documents.mapNotNull { doc ->
-                    val id = doc.getString("id") ?: doc.id
-                    val name = doc.getString("name") ?: return@mapNotNull null
-                    val frames = runCatching {
-                        json.decodeFromString<List<FrameSpec>>(doc.getString("framesJson") ?: "[]")
-                    }.getOrDefault(emptyList())
-                    val mode = runCatching {
-                        WallLayoutMode.valueOf(doc.getString("layoutMode") ?: WallLayoutMode.EYE_LEVEL_ROW.name)
-                    }.getOrDefault(WallLayoutMode.EYE_LEVEL_ROW)
-                    WallProject(
-                        id = id,
-                        name = name,
-                        roomName = doc.getString("roomName") ?: "Gallery",
-                        wallWidthInches = doc.getDouble("wallWidthInches") ?: 120.0,
-                        wallHeightInches = doc.getDouble("wallHeightInches") ?: 96.0,
-                        eyeLevelInches = doc.getDouble("eyeLevelInches") ?: 57.0,
-                        layoutMode = mode,
-                        uniformGapInches = doc.getDouble("uniformGapInches") ?: 2.5,
-                        gapLocked = doc.getBoolean("gapLocked") ?: true,
-                        rakeAngleDegrees = doc.getDouble("rakeAngleDegrees") ?: 32.0,
-                        baseboardHeightInches = doc.getDouble("baseboardHeightInches") ?: 4.5,
-                        furnitureAnchorWidthInches = doc.getDouble("furnitureAnchorWidthInches"),
-                        furnitureHeightInches = doc.getDouble("furnitureHeightInches") ?: 32.0,
-                        frames = frames,
-                        updatedAtEpochMs = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis(),
-                    )
-                }
+                val restored = snap.documents.mapNotNull(::parseWallDocument)
                 _accountState.update {
                     it.copy(isSyncing = false, statusMessage = "Restored ${restored.size} walls from cloud.")
                 }
@@ -253,4 +227,32 @@ class CloudSyncRepository(
                 }
             }
         }
+
+    private fun parseWallDocument(doc: DocumentSnapshot): WallProject? {
+        val id = doc.getString("id") ?: doc.id
+        val name = doc.getString("name") ?: return null
+        val frames = runCatching {
+            json.decodeFromString<List<FrameSpec>>(doc.getString("framesJson") ?: "[]")
+        }.getOrDefault(emptyList())
+        val mode = runCatching {
+            WallLayoutMode.valueOf(doc.getString("layoutMode") ?: WallLayoutMode.EYE_LEVEL_ROW.name)
+        }.getOrDefault(WallLayoutMode.EYE_LEVEL_ROW)
+        return WallProject(
+            id = id,
+            name = name,
+            roomName = doc.getString("roomName") ?: "Gallery",
+            wallWidthInches = doc.getDouble("wallWidthInches") ?: 120.0,
+            wallHeightInches = doc.getDouble("wallHeightInches") ?: 96.0,
+            eyeLevelInches = doc.getDouble("eyeLevelInches") ?: 57.0,
+            layoutMode = mode,
+            uniformGapInches = doc.getDouble("uniformGapInches") ?: 2.5,
+            gapLocked = doc.getBoolean("gapLocked") ?: true,
+            rakeAngleDegrees = doc.getDouble("rakeAngleDegrees") ?: 32.0,
+            baseboardHeightInches = doc.getDouble("baseboardHeightInches") ?: 4.5,
+            furnitureAnchorWidthInches = doc.getDouble("furnitureAnchorWidthInches"),
+            furnitureHeightInches = doc.getDouble("furnitureHeightInches") ?: 32.0,
+            frames = frames,
+            updatedAtEpochMs = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis(),
+        )
+    }
 }
