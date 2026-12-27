@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HangCraft</string>
+    <string name="widget_name">HangCraft Nagelkoordinaten</string>
+    <string name="widget_description">Schnellansicht Ihrer aktiven Galeriewand und Nagelkoordinaten.</string>
+    <string name="shortcut_new_wall_short">Neue Wand</string>
+    <string name="shortcut_new_wall_long">Wandbibliothek &amp; Vorlagen öffnen</string>
+    <string name="shortcut_calibrate_short">Kalibrieren</string>
+    <string name="shortcut_calibrate_long">Wand-Skalenkalibrierung öffnen</string>
+
+    <string name="dock_wall">Wand</string>
+    <string name="dock_frames">Rahmen</string>
+    <string name="dock_hardware">Beschläge</string>
+    <string name="dock_nails">Nägel</string>
+    <string name="dock_export">Exportieren</string>
+
+    <string name="action_curator">Kurator</string>
+    <string name="action_calibrate">Kalibrieren</string>
+    <string name="action_add_frame">Rahmen hinzufügen</string>
+    <string name="action_pick_art_photo">Kunstfoto auswählen</string>
+    <string name="action_replace_art_photo">Kunstfoto ändern</string>
+    <string name="action_share_text">Checkliste teilen</string>
+    <string name="action_share_png">Blaupause PNG</string>
+    <string name="action_export_csv">CSV exportieren</string>
+    <string name="action_export_pdf">1:1 Bohrschablone PDF</string>
+    <string name="action_export_pdf_pro">1:1 Bohrschablone PDF (Pro)</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_apply_calibration">Skalierung anwenden</string>
+    <string name="action_create_wall">Wand erstellen</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+
+    <string name="title_wall_library">Galeriewand-Bibliothek</string>
+    <string name="title_create_wall">Neue Wand erstellen</string>
+    <string name="title_camera_calibrator">Wand-Skalenkalibrierer</string>
+    <string name="title_ai_curator">Gemini Wand-Kurator</string>
+    <string name="title_hangcraft_pro">HangCraft Pro Studio</string>
+    <string name="title_studio_settings">Studieneinstellungen &amp; Sync</string>
+
+    <string name="cd_open_wall_library">Galeriewand-Bibliothek öffnen</string>
+    <string name="cd_settings">Studieneinstellungen &amp; Cloud-Sync öffnen</string>
+    <string name="cd_zoom_in">Wandleinwand vergrößern</string>
+    <string name="cd_zoom_out">Wandleinwand verkleinern</string>
+    <string name="cd_zoom_reset">Wand-Zoom zurücksetzen</string>
+    <string name="cd_remove_frame">Ausgewählten Rahmen entfernen</string>
+</resources>

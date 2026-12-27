@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HangCraft</string>
+    <string name="widget_name">Koordinat Paku HangCraft</string>
+    <string name="widget_description">Tampilan cepat dinding galeri aktif dan koordinat paku.</string>
+    <string name="shortcut_new_wall_short">Dinding Baru</string>
+    <string name="shortcut_new_wall_long">Buka Pustaka Dinding &amp; Template</string>
+    <string name="shortcut_calibrate_short">Kalibrasi</string>
+    <string name="shortcut_calibrate_long">Buka Kalibrator Skala Dinding</string>
+
+    <string name="dock_wall">Dinding</string>
+    <string name="dock_frames">Bingkai</string>
+    <string name="dock_hardware">Perangkat Keras</string>
+    <string name="dock_nails">Paku</string>
+    <string name="dock_export">Ekspor</string>
+
+    <string name="action_curator">Kurator</string>
+    <string name="action_calibrate">Kalibrasi</string>
+    <string name="action_add_frame">Tambah Bingkai</string>
+    <string name="action_pick_art_photo">Pilih Foto Seni</string>
+    <string name="action_replace_art_photo">Ubah Foto Seni</string>
+    <string name="action_share_text">Bagikan Daftar</string>
+    <string name="action_share_png">Cetak Biru PNG</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="action_export_pdf">PDF Bor 1:1</string>
+    <string name="action_export_pdf_pro">PDF Bor 1:1 (Pro)</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_apply_calibration">Terapkan Skala</string>
+    <string name="action_create_wall">Buat Dinding</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+
+    <string name="title_wall_library">Pustaka Dinding Galeri</string>
+    <string name="title_create_wall">Buat Dinding Baru</string>
+    <string name="title_camera_calibrator">Kalibrator Skala Dinding</string>
+    <string name="title_ai_curator">Kurator Dinding Gemini</string>
+    <string name="title_hangcraft_pro">Studio HangCraft Pro</string>
+    <string name="title_studio_settings">Pengaturan Studio &amp; Sinkronisasi</string>
+
+    <string name="cd_open_wall_library">Buka pustaka dinding galeri</string>
+    <string name="cd_settings">Buka pengaturan studio dan sinkronisasi</string>
+    <string name="cd_zoom_in">Perbesar kanvas dinding</string>
+    <string name="cd_zoom_out">Perkecil kanvas dinding</string>
+    <string name="cd_zoom_reset">Setel ulang zoom kanvas</string>
+    <string name="cd_remove_frame">Hapus bingkai yang dipilih</string>
+</resources>

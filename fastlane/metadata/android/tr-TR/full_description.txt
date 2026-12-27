@@ -1,0 +1,12 @@
+HangCraft, Android için nihai profesyonel galeri duvarı yerleşim stüdyosu ve hassas çivi koordinat hesaplayıcısıdır. Simetrik ızgaralar veya eklektik salon düzenlemeleri tasarlayın; HangCraft ilk denemede kusursuz asma sağlar.
+
+TEMEL ÖZELLİKLER:
+• UZAYSAL KAYDIRMA/YAKINLAŞTIRMA TUVALİ: Sezgisel dokunmatik kontrollerle galeri duvarları tasarlayın.
+• 57 İNÇ MÜZE GÖZ HİZASI KURALI: Zeminden merkeze profesyonel galeri standartlarını otomatik hesaplayın.
+• DONANIM MATEMATİK MOTORU: Testere dişli askılar, teller ve D-halkaları için hassas ofset hesaplamaları.
+• KAMERA DUVAR KALİBRASYONU: Gerçekçi önizlemeler için cihaz kameranızla duvar ölçeğini kalibre edin.
+• GEMINI 2.5 FLASH DUVAR KÜRATÖRÜ PRO: Yapay zeka destekli yerleşim önerileri ve renk uyumu.
+• 1:1 DELME PDF DIŞA AKTARIMI: Doğrudan duvara yapıştırabileceğiniz tam ölçekli şablonlar oluşturun.
+• GİZLİLİK ODAKLI VE ÇEVRİMDIŞI: Zorunlu hesap gerektirmeden çalışır.
+
+Gizlilik Politikası: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#hang-craft

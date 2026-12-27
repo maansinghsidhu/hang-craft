@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HangCraft</string>
+    <string name="widget_name">Coordonnées de clous HangCraft</string>
+    <string name="widget_description">Aperçu rapide de votre mur de galerie et des coordonnées des clous.</string>
+    <string name="shortcut_new_wall_short">Nouveau Mur</string>
+    <string name="shortcut_new_wall_long">Ouvrir la bibliothèque de murs et modèles</string>
+    <string name="shortcut_calibrate_short">Calibrer</string>
+    <string name="shortcut_calibrate_long">Ouvrir le calibreur d\'échelle murale</string>
+
+    <string name="dock_wall">Mur</string>
+    <string name="dock_frames">Cadres</string>
+    <string name="dock_hardware">Quincaillerie</string>
+    <string name="dock_nails">Clous</string>
+    <string name="dock_export">Exporter</string>
+
+    <string name="action_curator">Curateur</string>
+    <string name="action_calibrate">Calibrer</string>
+    <string name="action_add_frame">Ajouter un cadre</string>
+    <string name="action_pick_art_photo">Choisir une photo d\'art</string>
+    <string name="action_replace_art_photo">Changer la photo d\'art</string>
+    <string name="action_share_text">Partager la liste</string>
+    <string name="action_share_png">Plan PNG</string>
+    <string name="action_export_csv">Exporter en CSV</string>
+    <string name="action_export_pdf">PDF de perçage 1:1</string>
+    <string name="action_export_pdf_pro">PDF de perçage 1:1 (Pro)</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_apply_calibration">Appliquer l\'échelle</string>
+    <string name="action_create_wall">Créer un mur</string>
+    <string name="action_restore_purchases">Restaurer les achats</string>
+
+    <string name="title_wall_library">Bibliothèque de murs de galerie</string>
+    <string name="title_create_wall">Créer un nouveau mur</string>
+    <string name="title_camera_calibrator">Calibreur d\'échelle murale</string>
+    <string name="title_ai_curator">Curateur de murs Gemini</string>
+    <string name="title_hangcraft_pro">Studio HangCraft Pro</string>
+    <string name="title_studio_settings">Paramètres et synchronisation</string>
+
+    <string name="cd_open_wall_library">Ouvrir la bibliothèque de murs</string>
+    <string name="cd_settings">Ouvrir les paramètres et la synchro</string>
+    <string name="cd_zoom_in">Zoomer sur le canevas du mur</string>
+    <string name="cd_zoom_out">Dézoomer du canevas du mur</string>
+    <string name="cd_zoom_reset">Réinitialiser le zoom du mur</string>
+    <string name="cd_remove_frame">Supprimer le cadre sélectionné</string>
+</resources>

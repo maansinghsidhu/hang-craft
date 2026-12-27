@@ -1,0 +1,1 @@
+Rilascio iniziale di HangCraft v1.0.0 con canvas spaziale, motore chiodi e PDF 1:1.

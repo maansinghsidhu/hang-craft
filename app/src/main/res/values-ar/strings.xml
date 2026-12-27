@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HangCraft</string>
+    <string name="widget_name">إاحداثيات مسامير HangCraft</string>
+    <string name="widget_description">عرض سريع لجدار المعرض النشط وإحداثيات مسامير التعليق.</string>
+    <string name="shortcut_new_wall_short">جدار جديد</string>
+    <string name="shortcut_new_wall_long">فتح مكتبة الجدران والقوالب</string>
+    <string name="shortcut_calibrate_short">معايرة</string>
+    <string name="shortcut_calibrate_long">فتح معايرة مقياس الجدار</string>
+
+    <string name="dock_wall">الجدار</string>
+    <string name="dock_frames">الإطارات</string>
+    <string name="dock_hardware">القطع</string>
+    <string name="dock_nails">المسامير</string>
+    <string name="dock_export">تصدير</string>
+
+    <string name="action_curator">المنسق</string>
+    <string name="action_calibrate">معايرة</string>
+    <string name="action_add_frame">إضافة إطار</string>
+    <string name="action_pick_art_photo">اختيار صورة فنية</string>
+    <string name="action_replace_art_photo">تغيير الصورة الفنية</string>
+    <string name="action_share_text">مشاركة القائمة</string>
+    <string name="action_share_png">مخطط PNG</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="action_export_pdf">PDF حفر 1:1</string>
+    <string name="action_export_pdf_pro">PDF حفر 1:1 (Pro)</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_apply_calibration">تطبيق المقياس</string>
+    <string name="action_create_wall">إنشاء جدار</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+
+    <string name="title_wall_library">مكتبة جدران المعرض</string>
+    <string name="title_create_wall">إنشاء جدار جديد</string>
+    <string name="title_camera_calibrator">معايرة مقياس الجدار</string>
+    <string name="title_ai_curator">منسق جدران Gemini</string>
+    <string name="title_hangcraft_pro">استوديو HangCraft Pro</string>
+    <string name="title_studio_settings">إعدادات الاستوديو والمزامنة</string>
+
+    <string name="cd_open_wall_library">فتح مكتبة جدران المعرض</string>
+    <string name="cd_settings">فتح إعدادات الاستوديو والمزامنة السحابية</string>
+    <string name="cd_zoom_in">تكبير لوحة الجدار</string>
+    <string name="cd_zoom_out">تصغير لوحة الجدار</string>
+    <string name="cd_zoom_reset">إعادة تعيين تكبير الجدار</string>
+    <string name="cd_remove_frame">إزالة الإطار المحدد</string>
+</resources>

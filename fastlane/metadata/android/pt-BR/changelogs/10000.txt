@@ -1,0 +1,1 @@
+Lançamento inicial do HangCraft v1.0.0 com layout espacial, motor de pregos e PDFs 1:1.

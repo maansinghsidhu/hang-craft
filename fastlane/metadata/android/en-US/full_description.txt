@@ -1,0 +1,12 @@
+HangCraft is the ultimate professional gallery wall layout studio and precision nail coordinate calculator for Android. Whether you are arranging a symmetric grid of family portraits, salon-style eclectic salon groupings, or statement museum centerpieces, HangCraft ensures professional hanging on the first try.
+
+KEY FEATURES:
+• SPATIAL PAN/ZOOM CANVAS STUDIO: Design gallery walls with intuitive multi-touch panning, pinching, and frame alignment.
+• MUSEUM 57-INCH EYE-LEVEL RULE: Automatically calculate optimal hanging height using professional gallery standards (57 inches or 145 cm from floor to centerline).
+• HARDWARE MATH ENGINE: Precise offset calculations for sawtooth hangers, wire hangars, D-rings, and dual-point cleats. Never guess where the nail goes.
+• CAMERA WALL CALIBRATION: Use your device camera and reference card or tape measure to calibrate exact wall scale for true-to-life AR previews.
+• GEMINI 2.5 FLASH WALL CURATOR PRO: AI-powered layout suggestions and color palette harmony recommendations for your frames and art.
+• 1:1 DRILLING PDF EXPORT: Generate printable full-scale drilling templates to tape directly to your wall.
+• PRIVACY FIRST & OFFLINE-READY: Works 100% offline without mandatory accounts. Optional Firebase Firestore sync and Google Play Billing v8 Pro tier.
+
+Privacy Policy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#hang-craft

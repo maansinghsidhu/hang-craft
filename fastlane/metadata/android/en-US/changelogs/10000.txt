@@ -1,0 +1,1 @@
+Welcome to HangCraft v1.0.0! Initial release featuring spatial canvas layout, hardware nail coordinate engine, CameraX wall calibration, and 1:1 PDF blueprints.

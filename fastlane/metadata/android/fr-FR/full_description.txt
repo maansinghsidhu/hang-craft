@@ -1,0 +1,12 @@
+HangCraft est l'application professionnelle ultime pour la disposition de murs de galerie et le calcul des coordonnées de clous. Qu'il s'agisse d'une grille symétrique ou d'un salon éclectique, HangCraft garantit une fixation parfaite du premier coup.
+
+FONCTIONNALITÉS :
+• STUDIO DE TOILE SPATIALE : Conception intuitive avec panoramique et zoom.
+• RÈGLE DES 57 POUCES : Hauteur de musée idéale (145 cm du sol au centre).
+• MOTEUR DE QUINCAILLERIE : Calcul précis pour crochets dentelés, câbles et anneaux.
+• CALIBRAGE PAR CAMÉRA : Calibrez l'échelle réelle de votre mur.
+• CURATEUR IA GEMINI 2.5 FLASH : Suggestions de disposition et d'harmonie des couleurs.
+• EXPORTATION PDF 1:1 : Générez des gabarits de perçage à taille réelle.
+• 100 % HORS LIGNE : Fonctionne sans connexion avec synchronisation cloud optionnelle.
+
+Politique de confidentialité : https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#hang-craft

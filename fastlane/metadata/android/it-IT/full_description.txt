@@ -1,0 +1,12 @@
+HangCraft è lo studio professionale definitivo per il layout di pareti a galleria e il calcolo delle coordinate dei chiodi. Che tu debba creare una griglia simmetrica o una parete salon-style, HangCraft garantisce un risultato impeccabile.
+
+CARATTERISTICHE PRINCIPALI:
+• STUDIO CANVAS SPAZIALE: Progetta pareti con pan e zoom intuitivi.
+• REGOLA MUSEALE DEI 145 CM (57 POLLICI): Altezza ottimale dal pavimento al centro.
+• MOTORE DI CALCOLO FERRAMENTA: Misure precise per ganci a sega, cavi e anelli a D.
+• CALIBRAZIONE PARETE TRAMITE FOTOCAMERA: Calibra la scala reale del muro.
+• CURATORE IA GEMINI 2.5 FLASH: Suggerimenti di layout e armonia cromatica.
+• ESPORTAZIONE PDF 1:1: Genera dima di foratura in scala reale da stampare.
+• 100% OFFLINE E PRIVATO: Funziona senza connessione con sync opzionale.
+
+Informativa sulla privacy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#hang-craft

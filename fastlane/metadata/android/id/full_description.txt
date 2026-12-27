@@ -1,0 +1,12 @@
+HangCraft adalah studio tata letak dinding galeri profesional dan kalkulator koordinat paku presisi untuk Android. Baik mengatur kisi simetris atau galeri salon eklektik, HangCraft memastikan pemasangan yang sempurna pada percobaan pertama.
+
+FITUR UTAMA:
+• STUDIO KANVAS SPASIAL: Rancang dinding galeri dengan pan dan zoom sentuh intuitif.
+• ATURAN TINGKAT MATA 57 INCI: Hitung ketinggian gantung optimal menggunakan standar museum.
+• MESIN MATEMATIKA PERANGKAT KERAS: Perhitungan offset presisi untuk gantungan gergaji, kawat, dan cincin-D.
+• KALIBRASI DINDING KAMERA: Gunakan kamera perangkat Anda untuk mengkalibrasi skala dinding yang akurat.
+• KURATOR DINDING GEMINI 2.5 FLASH AI: Saran tata letak bertenaga AI dan rekomendasi warna.
+• EKSPOR PDF PENGEBORAN 1:1: Hasilkan templat pengeboran skala penuh yang dapat dicetak.
+• 100% OFFLINE & PRIVASI: Bekerja tanpa akun wajib dengan sinkronisasi opsional.
+
+Kebijakan Privasi: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#hang-craft

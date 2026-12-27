@@ -1,0 +1,12 @@
+HangCraft é o estúdio profissional definitivo de design de paredes de galeria e calculadora de coordenadas de pregos para Android. Seja organizando uma grade simétrica ou uma galeria eclética, o HangCraft garante instalações perfeitas.
+
+RECURSOS:
+• ESTÚDIO DE TELA ESPACIAL: Projete paredes com pan/zoom intuitivo.
+• REGRA DE 57 POLEGADAS: Altura ideal de museus para o centro da composição.
+• MOTOR DE FERRAGENS: Cálculos precisos para dentes de serra, cabos e argolas.
+• CALIBRAÇÃO DE PAREDE POR CÂMERA: Calibre a escala real da sua parede.
+• CURADOR IA GEMINI 2.5 FLASH: Sugestões inteligentes de layout e paleta de cores.
+• EXPORTAÇÃO PDF 1:1: Crie gabaritos de furação em tamanho real.
+• PRIVACIDADE EM PRIMEIRO LUGAR: Funciona offline com sincronização opcional.
+
+Política de Privacidade: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#hang-craft

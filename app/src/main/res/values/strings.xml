@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HangCraft</string>
+    <string name="widget_name">HangCraft Nail Coordinates</string>
+    <string name="widget_description">Quick view of your active gallery wall and nail-hook coordinates.</string>
+    <string name="shortcut_new_wall_short">New Wall</string>
+    <string name="shortcut_new_wall_long">Open Wall Library &amp; Templates</string>
+    <string name="shortcut_calibrate_short">Calibrate</string>
+    <string name="shortcut_calibrate_long">Open Wall Scale Calibrator</string>
+
+    <string name="dock_wall">Wall</string>
+    <string name="dock_frames">Frames</string>
+    <string name="dock_hardware">Hardware</string>
+    <string name="dock_nails">Nails</string>
+    <string name="dock_export">Export</string>
+
+    <string name="action_curator">Curator</string>
+    <string name="action_calibrate">Calibrate</string>
+    <string name="action_add_frame">Add Frame</string>
+    <string name="action_pick_art_photo">Pick Art Photo</string>
+    <string name="action_replace_art_photo">Change Art Photo</string>
+    <string name="action_share_text">Share Checklist</string>
+    <string name="action_share_png">Blueprint PNG</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_export_pdf">1:1 Drill PDF</string>
+    <string name="action_export_pdf_pro">1:1 Drill PDF (Pro)</string>
+    <string name="action_close">Close</string>
+    <string name="action_apply_calibration">Apply Scale</string>
+    <string name="action_create_wall">Create Wall</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+
+    <string name="title_wall_library">Gallery Wall Library</string>
+    <string name="title_create_wall">Create New Wall</string>
+    <string name="title_camera_calibrator">Wall Scale Calibrator</string>
+    <string name="title_ai_curator">Gemini Wall Curator</string>
+    <string name="title_hangcraft_pro">HangCraft Pro Studio</string>
+    <string name="title_studio_settings">Studio Settings &amp; Sync</string>
+
+    <string name="cd_open_wall_library">Open gallery wall library</string>
+    <string name="cd_settings">Open studio settings and cloud sync</string>
+    <string name="cd_zoom_in">Zoom in wall canvas</string>
+    <string name="cd_zoom_out">Zoom out wall canvas</string>
+    <string name="cd_zoom_reset">Reset wall canvas zoom</string>
+    <string name="cd_remove_frame">Remove selected frame</string>
+</resources>
