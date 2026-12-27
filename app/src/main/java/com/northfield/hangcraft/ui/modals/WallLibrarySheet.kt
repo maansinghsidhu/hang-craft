@@ -33,7 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -62,9 +62,9 @@ fun WallLibrarySheet(
     onLoadPreset: (WallLayoutMode) -> Unit,
     onDeleteWall: (String) -> Unit,
 ) {
-    var newName by remember { mutableStateOf("") }
-    var newRoom by remember { mutableStateOf("Living Room") }
-    var selectedMode by remember { mutableStateOf(WallLayoutMode.EYE_LEVEL_ROW) }
+    var newName by rememberSaveable { mutableStateOf("") }
+    var newRoom by rememberSaveable { mutableStateOf("Living Room") }
+    var selectedMode by rememberSaveable { mutableStateOf(WallLayoutMode.EYE_LEVEL_ROW) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,

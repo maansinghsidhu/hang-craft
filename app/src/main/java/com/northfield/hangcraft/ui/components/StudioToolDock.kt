@@ -233,6 +233,7 @@ private fun WallInspectorPanel(
                 text = "Wall ${UnitFormatter.formatDimension(wall.wallWidthInches, unit)} × " +
                     UnitFormatter.formatDimension(wall.wallHeightInches, unit),
                 style = HangCraftMonoMetricStyle,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             OutlinedButton(
                 onClick = onOpenCalibrator,
@@ -268,6 +269,7 @@ private fun WallInspectorPanel(
             Text(
                 text = "Wall Width: ${UnitFormatter.formatDimension(wall.wallWidthInches, unit)}",
                 style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             TextButton(
                 onClick = { onUpdate(null, null, 57.0, null, null, null, null, null) },
@@ -430,6 +432,7 @@ private fun HardwareInspectorPanel(
             Text(
                 text = "Uniform Inter-Frame Gap: ${UnitFormatter.formatDimension(wall.uniformGapInches, unit)}",
                 style = HangCraftMonoMetricStyle,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             FilterChip(
                 selected = wall.gapLocked,
@@ -539,6 +542,7 @@ private fun NailCoordinatesPanel(
             Text(
                 text = "Exact Nail-Hook Schedule",
                 style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             TextButton(
                 onClick = onShareText,

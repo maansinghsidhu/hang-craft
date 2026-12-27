@@ -41,6 +41,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -101,7 +102,7 @@ fun InteractiveGalleryWallCanvas(
     val haptic = LocalHapticFeedback.current
     val textMeasurer = rememberTextMeasurer()
 
-    var zoomScale by remember { mutableFloatStateOf(1f) }
+    var zoomScale by rememberSaveable { mutableFloatStateOf(1f) }
     var panOffset by remember { mutableStateOf(Offset.Zero) }
     var cameraErrorText by remember { mutableStateOf<String?>(null) }
 
@@ -247,6 +248,7 @@ fun InteractiveGalleryWallCanvas(
                 layout = layout,
                 unit = unit,
                 sageColor = colorScheme.secondary,
+                onSageColor = colorScheme.onSecondary,
                 accentColor = colorScheme.primary,
                 textMeasurer = textMeasurer,
             )
@@ -458,6 +460,7 @@ private fun DrawScope.drawCenterlineAndRake(
     layout: WallViewport,
     unit: MeasurementUnit,
     sageColor: Color,
+    onSageColor: Color,
     accentColor: Color,
     textMeasurer: TextMeasurer,
 ) {
@@ -484,7 +487,7 @@ private fun DrawScope.drawCenterlineAndRake(
     )
     drawText(
         textLayoutResult = measured,
-        color = Color.White,
+        color = onSageColor,
         topLeft = Offset(layout.originX + 8f + badgePadX, eyeY - measured.size.height - badgePadY - 4f),
     )
 

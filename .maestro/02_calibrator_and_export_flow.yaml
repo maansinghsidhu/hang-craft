@@ -19,7 +19,7 @@ appId: com.northfield.hangcraft
       id: "camera_calibrator_sheet"
     timeout: 10000
 - tapOn:
-    id: "calib_ref_letter_paper"
+    id: "calib_ref_us_letter_sheet"
 - scrollUntilVisible:
     element:
       id: "apply_calibration_button"

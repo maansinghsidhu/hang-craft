@@ -37,7 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -70,8 +70,8 @@ fun CameraCalibratorSheet(
     onApplyCalibration: (CalibrationReference, Double, Double?) -> Unit,
 ) {
     val context = LocalContext.current
-    var measuredPx by remember { mutableFloatStateOf(165f) }
-    var customInches by remember { mutableFloatStateOf(12f) }
+    var measuredPx by rememberSaveable { mutableFloatStateOf(165f) }
+    var customInches by rememberSaveable { mutableFloatStateOf(12f) }
 
     val cameraPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -108,7 +108,10 @@ fun CameraCalibratorSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                ) {
                     Icon(Icons.Outlined.CameraAlt, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("Live CameraX Wall Backdrop", style = MaterialTheme.typography.titleSmall)
