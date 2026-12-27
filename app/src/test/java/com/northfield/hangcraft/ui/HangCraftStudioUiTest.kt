@@ -1,18 +1,18 @@
 package com.northfield.hangcraft.ui
 
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.printToString
 import com.northfield.hangcraft.domain.HangingSolver
 import com.northfield.hangcraft.domain.SampleGalleryWalls
 import com.northfield.hangcraft.ui.theme.HangCraftTheme
@@ -30,61 +30,8 @@ class HangCraftStudioUiTest {
 
     @Test
     fun `studio screen renders canvas, switches dock tabs, and opens calibrator modal`() {
-        val starter = SampleGalleryWalls.defaultLivingRoomTriptych()
-
         composeRule.setContent {
-            var uiState by remember {
-                mutableStateOf(
-                    StudioUiState(
-                        walls = listOf(starter),
-                        activeWall = starter,
-                        solution = HangingSolver.solve(starter),
-                        selectedFrameId = starter.frames.first().id,
-                    ),
-                )
-            }
-            val snackbarHostState = remember { SnackbarHostState() }
-            HangCraftTheme {
-                HangCraftStudioContent(
-                    state = uiState,
-                    snackbarHostState = snackbarHostState,
-                    onOpenModal = { modal -> uiState = uiState.copy(activeModal = modal) },
-                    onCloseModal = { uiState = uiState.copy(activeModal = StudioModal.NONE) },
-                    onSelectDockMode = { mode -> uiState = uiState.copy(dockMode = mode) },
-                    onSelectFrame = { id -> uiState = uiState.copy(selectedFrameId = id) },
-                    onMoveFrame = { _, _, _ -> },
-                    onSelectWall = {},
-                    onCreateWall = { _, _, _ -> },
-                    onLoadPreset = {},
-                    onDeleteWall = {},
-                    onAddFrame = {},
-                    onRemoveSelectedFrame = {},
-                    onPickArtPhoto = {},
-                    onUpdateWallDimensions = { _, _, _, _, _, _, _, _ -> },
-                    onUpdateSelectedFrame = { _, _, _, _, _, _ -> },
-                    onSelectCalibrationRef = {},
-                    onToggleLiveCamera = {},
-                    onApplyCalibration = { _, _, _ -> },
-                    onPickRoomPhotoForAi = {},
-                    onRunCuratorWithoutPhoto = {},
-                    onApplyCritique = {},
-                    onPurchase = { _, _ -> },
-                    onRestorePurchases = {},
-                    onToggleProPreview = {},
-                    onSetUnit = {},
-                    onSetDynamicColor = {},
-                    onSignInGoogle = {},
-                    onSignOut = {},
-                    onSyncPush = {},
-                    onSyncPull = {},
-                    onExportJson = {},
-                    onImportJson = {},
-                    onShareText = {},
-                    onSharePng = {},
-                    onExportCsv = {},
-                    onExportProPdf = {},
-                )
-            }
+            TestStudioHost()
         }
 
         composeRule.onNodeWithTag("hangcraft_studio_root").assertIsDisplayed()
@@ -101,8 +48,14 @@ class HangCraftStudioUiTest {
                 }.getOrDefault(false)
             }
         }.onFailure { err ->
-            val tree = composeRule.onRoot().printToString()
-            throw AssertionError("Failed waiting for nail_coordinates_panel: ${err.message}\n$tree", err)
+            val nailsNodes = composeRule.onAllNodesWithTag("nail_coordinates_panel").fetchSemanticsNodes()
+            val tabNode = composeRule.onNodeWithTag("dock_tab_nails").fetchSemanticsNode()
+            val msg = "Nails timeout: nodes=${nailsNodes.size} " +
+                "bounds=${nailsNodes.firstOrNull()?.boundsInRoot} " +
+                "tabBounds=${tabNode.boundsInRoot} " +
+                "tabCfg=${tabNode.config} " +
+                "err=${err.message?.lines()?.firstOrNull()}"
+            throw AssertionError(msg, err)
         }
         composeRule.onNodeWithText("Exact Nail-Hook Schedule").assertIsDisplayed()
 
@@ -121,5 +74,62 @@ class HangCraftStudioUiTest {
                 true
             }.getOrDefault(false)
         }
+    }
+}
+
+@Composable
+private fun TestStudioHost() {
+    val starter = remember { SampleGalleryWalls.defaultLivingRoomTriptych() }
+    var uiState by remember {
+        mutableStateOf(
+            StudioUiState(
+                walls = listOf(starter),
+                activeWall = starter,
+                solution = HangingSolver.solve(starter),
+                selectedFrameId = starter.frames.first().id,
+            ),
+        )
+    }
+    val snackbarHostState = remember { SnackbarHostState() }
+    HangCraftTheme {
+        HangCraftStudioContent(
+            state = uiState,
+            snackbarHostState = snackbarHostState,
+            onOpenModal = { modal -> uiState = uiState.copy(activeModal = modal) },
+            onCloseModal = { uiState = uiState.copy(activeModal = StudioModal.NONE) },
+            onSelectDockMode = { mode -> uiState = uiState.copy(dockMode = mode) },
+            onSelectFrame = { id -> uiState = uiState.copy(selectedFrameId = id) },
+            onMoveFrame = { _, _, _ -> },
+            onSelectWall = {},
+            onCreateWall = { _, _, _ -> },
+            onLoadPreset = {},
+            onDeleteWall = {},
+            onAddFrame = {},
+            onRemoveSelectedFrame = {},
+            onPickArtPhoto = {},
+            onUpdateWallDimensions = { _, _, _, _, _, _, _, _ -> },
+            onUpdateSelectedFrame = { _, _, _, _, _, _ -> },
+            onSelectCalibrationRef = {},
+            onToggleLiveCamera = {},
+            onApplyCalibration = { _, _, _ -> },
+            onPickRoomPhotoForAi = {},
+            onRunCuratorWithoutPhoto = {},
+            onApplyCritique = {},
+            onPurchase = { _, _ -> },
+            onRestorePurchases = {},
+            onToggleProPreview = {},
+            onSetUnit = {},
+            onSetDynamicColor = {},
+            onSignInGoogle = {},
+            onSignOut = {},
+            onSyncPush = {},
+            onSyncPull = {},
+            onExportJson = {},
+            onImportJson = {},
+            onShareText = {},
+            onSharePng = {},
+            onExportCsv = {},
+            onExportProPdf = {},
+        )
     }
 }
