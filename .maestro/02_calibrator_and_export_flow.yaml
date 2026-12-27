@@ -1,0 +1,44 @@
+appId: com.northfield.hangcraft
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "hangcraft_studio_root"
+    timeout: 15000
+
+# Open Wall tab -> Reference Calibrator sheet (no live camera prompt needed)
+- tapOn:
+    id: "dock_tab_wall"
+- assertVisible:
+    id: "calibrate_wall_button"
+- tapOn:
+    id: "calibrate_wall_button"
+- extendedWaitUntil:
+    visible:
+      id: "camera_calibrator_sheet"
+    timeout: 10000
+- tapOn:
+    id: "calib_ref_letter_paper"
+- scrollUntilVisible:
+    element:
+      id: "apply_calibration_button"
+    direction: DOWN
+- takeScreenshot: "02_calibrator_letter_reference"
+- tapOn:
+    id: "apply_calibration_button"
+
+# Verify Export Dock panel after calibration closes
+- extendedWaitUntil:
+    visible:
+      id: "dock_tab_export"
+    timeout: 10000
+- tapOn:
+    id: "dock_tab_export"
+- assertVisible:
+    id: "export_panel"
+- assertVisible:
+    id: "export_text_button"
+- assertVisible:
+    id: "export_csv_button"
+- takeScreenshot: "02_export_checklist_panel"

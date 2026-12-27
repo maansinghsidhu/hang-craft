@@ -36,16 +36,19 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.hangcraft.R
 import com.northfield.hangcraft.domain.MeasurementUnit
 import com.northfield.hangcraft.ui.StudioUiState
 import com.northfield.hangcraft.ui.theme.HangCraftMonoMetricStyle
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ProPaywallSheet(
     state: StudioUiState,
@@ -58,7 +61,9 @@ fun ProPaywallSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        modifier = Modifier.testTag("pro_paywall_sheet"),
+        modifier = Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("pro_paywall_sheet"),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -188,7 +193,7 @@ fun ProPaywallSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsAndSyncSheet(
     state: StudioUiState,
@@ -208,7 +213,9 @@ fun SettingsAndSyncSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        modifier = Modifier.testTag("settings_sync_sheet"),
+        modifier = Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("settings_sync_sheet"),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),

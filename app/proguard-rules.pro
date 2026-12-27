@@ -36,3 +36,16 @@
 # Jetpack Glance Widgets
 -keep class com.northfield.hangcraft.widget.** { *; }
 -keep class androidx.glance.** { *; }
+
+# Credential Manager & Google Identity
+-keep class androidx.credentials.** { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-dontwarn androidx.credentials.**
+-dontwarn com.google.android.libraries.identity.googleid.**
+
+# Guava / JSR-305 / SLF4J annotations
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn com.google.j2objc.annotations.**
+-dontwarn javax.annotation.**
+-dontwarn org.codehaus.mojo.animal_sniffer.**
+-dontwarn org.slf4j.**

@@ -1,0 +1,55 @@
+appId: com.northfield.hangcraft
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "hangcraft_studio_root"
+    timeout: 15000
+
+# Open Settings & Sync sheet, toggle Metric (cm) and Pro Preview
+- tapOn:
+    id: "settings_button"
+- extendedWaitUntil:
+    visible:
+      id: "settings_sync_sheet"
+    timeout: 10000
+- tapOn:
+    id: "unit_cm_chip"
+- scrollUntilVisible:
+    element:
+      id: "settings_pro_preview_switch"
+    direction: DOWN
+- tapOn:
+    id: "settings_pro_preview_switch"
+- takeScreenshot: "03_settings_cm_and_pro_preview"
+- back
+
+# Open AI Curator sheet with Pro unlocked & run deterministic critique
+- extendedWaitUntil:
+    visible:
+      id: "ai_curator_button"
+    timeout: 10000
+- tapOn:
+    id: "ai_curator_button"
+- extendedWaitUntil:
+    visible:
+      id: "ai_curator_sheet"
+    timeout: 10000
+- assertVisible:
+    id: "ai_analyze_layout_button"
+- tapOn:
+    id: "ai_analyze_layout_button"
+- extendedWaitUntil:
+    visible:
+      id: "ai_critique_card"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "apply_ai_critique_button"
+    direction: DOWN
+- takeScreenshot: "03_ai_curator_critique"
+- tapOn:
+    id: "apply_ai_critique_button"
+- assertVisible:
+    id: "gallery_wall_canvas"

@@ -40,10 +40,13 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.northfield.hangcraft.R
@@ -53,7 +56,11 @@ import com.northfield.hangcraft.ui.StudioUiState
 import com.northfield.hangcraft.ui.theme.HangCraftMonoMetricStyle
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(
+    ExperimentalMaterial3Api::class,
+    ExperimentalLayoutApi::class,
+    ExperimentalComposeUiApi::class,
+)
 @Composable
 fun CameraCalibratorSheet(
     state: StudioUiState,
@@ -74,7 +81,9 @@ fun CameraCalibratorSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        modifier = Modifier.testTag("camera_calibrator_sheet"),
+        modifier = Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("camera_calibrator_sheet"),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),

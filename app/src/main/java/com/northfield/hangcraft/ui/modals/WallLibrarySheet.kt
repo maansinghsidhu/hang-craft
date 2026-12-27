@@ -36,16 +36,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.hangcraft.R
 import com.northfield.hangcraft.domain.WallLayoutMode
 import com.northfield.hangcraft.ui.StudioUiState
 import com.northfield.hangcraft.ui.theme.HangCraftMonoMetricStyle
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(
+    ExperimentalMaterial3Api::class,
+    ExperimentalLayoutApi::class,
+    ExperimentalComposeUiApi::class,
+)
 @Composable
 fun WallLibrarySheet(
     state: StudioUiState,
@@ -61,7 +68,9 @@ fun WallLibrarySheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        modifier = Modifier.testTag("wall_library_sheet"),
+        modifier = Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("wall_library_sheet"),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),
