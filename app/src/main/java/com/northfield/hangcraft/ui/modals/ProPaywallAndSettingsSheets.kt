@@ -84,8 +84,7 @@ fun ProPaywallSheet(
             }
 
             Text(
-                text = "Upgrade for Gemini 2.5 Flash Wall Curator, 1:1 Tiled Drilling PDFs, " +
-                    "Staircase Rake & Salon Templates, Unlimited Walls, and Cloud Sync.",
+                text = stringResource(R.string.paywall_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -96,7 +95,7 @@ fun ProPaywallSheet(
                     shape = RoundedCornerShape(10.dp),
                 ) {
                     Text(
-                        text = "Your Google Play purchase is pending confirmation.",
+                        text = stringResource(R.string.paywall_pending),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(10.dp),
@@ -143,7 +142,7 @@ fun ProPaywallSheet(
                             ) {
                                 Text(text = offer.title, style = MaterialTheme.typography.titleMedium)
                                 if (offer.isBestValue) {
-                                    Badge { Text("BEST VALUE") }
+                                    Badge { Text(stringResource(R.string.paywall_best_value)) }
                                 }
                             }
                             Text(text = offer.subtitle, style = MaterialTheme.typography.bodySmall)
@@ -177,9 +176,12 @@ fun ProPaywallSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Offline / Test Pro Preview", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Preview Pro PDF templates & Salon presets without Play checkout.",
+                        stringResource(R.string.paywall_pro_preview_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        stringResource(R.string.paywall_pro_preview_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -235,7 +237,7 @@ fun SettingsAndSyncSheet(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Measurement Units", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.settings_units_title), style = MaterialTheme.typography.titleSmall)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -243,13 +245,13 @@ fun SettingsAndSyncSheet(
                     FilterChip(
                         selected = state.preferences.unit == MeasurementUnit.INCHES,
                         onClick = { onSetUnit(MeasurementUnit.INCHES) },
-                        label = { Text("Inches (in)") },
+                        label = { Text(stringResource(R.string.settings_units_inches)) },
                         modifier = Modifier.testTag("unit_inches_chip"),
                     )
                     FilterChip(
                         selected = state.preferences.unit == MeasurementUnit.CENTIMETERS,
                         onClick = { onSetUnit(MeasurementUnit.CENTIMETERS) },
-                        label = { Text("Metric (cm)") },
+                        label = { Text(stringResource(R.string.settings_units_cm)) },
                         modifier = Modifier.testTag("unit_cm_chip"),
                     )
                 }
@@ -261,8 +263,14 @@ fun SettingsAndSyncSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Material You Dynamic Color", style = MaterialTheme.typography.titleSmall)
-                    Text("Adapt studio surfaces to your wallpaper palette.", style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        stringResource(R.string.settings_dynamic_color_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        stringResource(R.string.settings_dynamic_color_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
                 }
                 Switch(
                     checked = state.preferences.dynamicColorEnabled,
@@ -277,9 +285,14 @@ fun SettingsAndSyncSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Debug / Test Pro Preview", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        if (state.isProUnlocked) "Pro Studio active" else "Free tier active",
+                        stringResource(R.string.settings_pro_preview_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        stringResource(
+                            if (state.isProUnlocked) R.string.settings_pro_active else R.string.settings_free_active,
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -294,11 +307,11 @@ fun SettingsAndSyncSheet(
                 onClick = onOpenPaywall,
                 modifier = Modifier.testTag("settings_open_paywall_button"),
             ) {
-                Text("Manage HangCraft Pro Subscription & Lifetime Pass")
+                Text(stringResource(R.string.settings_manage_pro))
             }
 
             HorizontalDivider()
-            Text("Multi-Room Cloud Sync (Optional)", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_cloud_sync_title), style = MaterialTheme.typography.titleSmall)
             state.cloudAccount.statusMessage?.let { msg ->
                 Text(
                     text = msg,
@@ -309,7 +322,10 @@ fun SettingsAndSyncSheet(
 
             if (state.cloudAccount.isSignedIn) {
                 Text(
-                    text = "Signed in: ${state.cloudAccount.email ?: state.cloudAccount.uid}",
+                    text = stringResource(
+                        R.string.settings_signed_in_format,
+                        state.cloudAccount.email ?: state.cloudAccount.uid.orEmpty(),
+                    ),
                     style = HangCraftMonoMetricStyle,
                 )
                 Row(
@@ -326,7 +342,7 @@ fun SettingsAndSyncSheet(
                     ) {
                         Icon(Icons.Outlined.CloudUpload, contentDescription = null)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Backup")
+                        Text(stringResource(R.string.settings_cloud_backup))
                     }
                     OutlinedButton(
                         onClick = onSyncPull,
@@ -338,11 +354,11 @@ fun SettingsAndSyncSheet(
                     ) {
                         Icon(Icons.Outlined.CloudDownload, contentDescription = null)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Restore")
+                        Text(stringResource(R.string.settings_cloud_restore))
                     }
                 }
                 TextButton(onClick = onSignOut) {
-                    Text("Sign Out")
+                    Text(stringResource(R.string.settings_sign_out))
                 }
             } else {
                 OutlinedButton(
@@ -356,12 +372,12 @@ fun SettingsAndSyncSheet(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("google_sign_in_button"),
                 ) {
-                    Text("Sign In with Google (Optional Cloud Backup)")
+                    Text(stringResource(R.string.settings_sign_in_google))
                 }
             }
 
             HorizontalDivider()
-            Text("Local JSON Backup", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_local_json_title), style = MaterialTheme.typography.titleSmall)
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth(),
@@ -373,7 +389,7 @@ fun SettingsAndSyncSheet(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("export_json_backup_button"),
                 ) {
-                    Text("Export JSON")
+                    Text(stringResource(R.string.settings_export_json))
                 }
                 OutlinedButton(
                     onClick = onImportJson,
@@ -382,7 +398,7 @@ fun SettingsAndSyncSheet(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("import_json_backup_button"),
                 ) {
-                    Text("Import JSON")
+                    Text(stringResource(R.string.settings_import_json))
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))

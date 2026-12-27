@@ -97,8 +97,7 @@ fun CameraCalibratorSheet(
                 style = MaterialTheme.typography.headlineSmall,
             )
             Text(
-                text = "Match the on-screen guide to a light switch plate (2.75\" × 4.5\") " +
-                    "or Letter paper taped on your wall.",
+                text = stringResource(R.string.calib_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -114,7 +113,10 @@ fun CameraCalibratorSheet(
                 ) {
                     Icon(Icons.Outlined.CameraAlt, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Live CameraX Wall Backdrop", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        stringResource(R.string.calib_live_camera_label),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
                 }
                 Switch(
                     checked = state.isLiveCameraBackdrop,
@@ -143,10 +145,10 @@ fun CameraCalibratorSheet(
             ) {
                 CalibrationReference.entries.forEach { ref ->
                     val label = when (ref) {
-                        CalibrationReference.LIGHT_SWITCH_SINGLE -> "Light Switch (2.75\")"
-                        CalibrationReference.US_LETTER_SHEET -> "US Letter (8.5\")"
-                        CalibrationReference.A4_SHEET -> "A4 Sheet (8.27\")"
-                        CalibrationReference.CUSTOM_OBJECT -> "Custom Width"
+                        CalibrationReference.LIGHT_SWITCH_SINGLE -> stringResource(R.string.calib_ref_light_switch)
+                        CalibrationReference.US_LETTER_SHEET -> stringResource(R.string.calib_ref_us_letter)
+                        CalibrationReference.A4_SHEET -> stringResource(R.string.calib_ref_a4)
+                        CalibrationReference.CUSTOM_OBJECT -> stringResource(R.string.calib_ref_custom)
                     }
                     FilterChip(
                         selected = state.selectedCalibrationRef == ref,
@@ -159,7 +161,7 @@ fun CameraCalibratorSheet(
 
             if (state.selectedCalibrationRef == CalibrationReference.CUSTOM_OBJECT) {
                 Text(
-                    text = "Custom Reference Width: ${customInches.roundToInt()}\"",
+                    text = stringResource(R.string.calib_custom_width_format, customInches.roundToInt()),
                     style = HangCraftMonoMetricStyle,
                 )
                 Slider(
@@ -202,7 +204,7 @@ fun CameraCalibratorSheet(
             }
 
             Text(
-                text = "Measured Reference Span: ${measuredPx.roundToInt()} px",
+                text = stringResource(R.string.calib_measured_span_format, measuredPx.roundToInt()),
                 style = HangCraftMonoMetricStyle,
             )
             Slider(

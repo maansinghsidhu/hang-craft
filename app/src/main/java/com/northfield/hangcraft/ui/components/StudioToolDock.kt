@@ -230,8 +230,11 @@ private fun WallInspectorPanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Wall ${UnitFormatter.formatDimension(wall.wallWidthInches, unit)} × " +
+                text = stringResource(
+                    R.string.wall_dimensions_format,
+                    UnitFormatter.formatDimension(wall.wallWidthInches, unit),
                     UnitFormatter.formatDimension(wall.wallHeightInches, unit),
+                ),
                 style = HangCraftMonoMetricStyle,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
@@ -248,7 +251,10 @@ private fun WallInspectorPanel(
         }
 
         Text(
-            text = "Museum Eye-Line: ${UnitFormatter.formatDimension(wall.eyeLevelInches, unit)}",
+            text = stringResource(
+                R.string.wall_eye_line_format,
+                UnitFormatter.formatDimension(wall.eyeLevelInches, unit),
+            ),
             style = MaterialTheme.typography.bodySmall,
         )
         Slider(
@@ -267,7 +273,10 @@ private fun WallInspectorPanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Wall Width: ${UnitFormatter.formatDimension(wall.wallWidthInches, unit)}",
+                text = stringResource(
+                    R.string.wall_width_format,
+                    UnitFormatter.formatDimension(wall.wallWidthInches, unit),
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
@@ -275,7 +284,7 @@ private fun WallInspectorPanel(
                 onClick = { onUpdate(null, null, 57.0, null, null, null, null, null) },
                 modifier = Modifier.testTag("reset_57_eye_line"),
             ) {
-                Text("Reset 57\"")
+                Text(stringResource(R.string.action_reset_57))
             }
         }
         Slider(
@@ -294,10 +303,14 @@ private fun WallInspectorPanel(
         ) {
             WallLayoutMode.entries.forEach { mode ->
                 val label = when (mode) {
-                    WallLayoutMode.EYE_LEVEL_ROW -> "57\" Row"
-                    WallLayoutMode.GRID_MATRIX -> "Grid"
-                    WallLayoutMode.STAIRCASE_RAKE -> if (isProUnlocked) "Staircase" else "Staircase (Pro)"
-                    WallLayoutMode.SALON_CLUSTER -> if (isProUnlocked) "Salon" else "Salon (Pro)"
+                    WallLayoutMode.EYE_LEVEL_ROW -> stringResource(R.string.layout_mode_row)
+                    WallLayoutMode.GRID_MATRIX -> stringResource(R.string.layout_mode_grid)
+                    WallLayoutMode.STAIRCASE_RAKE -> stringResource(
+                        if (isProUnlocked) R.string.layout_mode_staircase else R.string.layout_mode_staircase_pro,
+                    )
+                    WallLayoutMode.SALON_CLUSTER -> stringResource(
+                        if (isProUnlocked) R.string.layout_mode_salon else R.string.layout_mode_salon_pro,
+                    )
                 }
                 FilterChip(
                     selected = wall.layoutMode == mode,
@@ -382,8 +395,11 @@ private fun FramesInspectorPanel(
             }
 
             Text(
-                text = "Frame Width: ${UnitFormatter.formatDimension(selectedFrame.widthInches, unit)} · " +
-                    "Height: ${UnitFormatter.formatDimension(selectedFrame.heightInches, unit)}",
+                text = stringResource(
+                    R.string.frame_dimensions_format,
+                    UnitFormatter.formatDimension(selectedFrame.widthInches, unit),
+                    UnitFormatter.formatDimension(selectedFrame.heightInches, unit),
+                ),
                 style = HangCraftMonoMetricStyle,
             )
             Slider(
@@ -395,7 +411,10 @@ private fun FramesInspectorPanel(
                 modifier = Modifier.testTag("frame_width_slider"),
             )
             Text(
-                text = "Mat Border: ${UnitFormatter.formatDimension(selectedFrame.matWidthInches, unit)}",
+                text = stringResource(
+                    R.string.frame_mat_format,
+                    UnitFormatter.formatDimension(selectedFrame.matWidthInches, unit),
+                ),
                 style = MaterialTheme.typography.bodySmall,
             )
             Slider(
@@ -430,7 +449,10 @@ private fun HardwareInspectorPanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Uniform Inter-Frame Gap: ${UnitFormatter.formatDimension(wall.uniformGapInches, unit)}",
+                text = stringResource(
+                    R.string.hardware_uniform_gap_format,
+                    UnitFormatter.formatDimension(wall.uniformGapInches, unit),
+                ),
                 style = HangCraftMonoMetricStyle,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
@@ -443,7 +465,13 @@ private fun HardwareInspectorPanel(
                         contentDescription = null,
                     )
                 },
-                label = { Text(if (wall.gapLocked) "Gap Locked" else "Free") },
+                label = {
+                    Text(
+                        stringResource(
+                            if (wall.gapLocked) R.string.hardware_gap_locked else R.string.hardware_gap_free,
+                        ),
+                    )
+                },
                 modifier = Modifier.testTag("gap_lock_chip"),
             )
         }
@@ -474,9 +502,9 @@ private fun HardwareInspectorPanel(
                 }
                 HangingHardwareType.entries.forEach { hw ->
                     val label = when (hw) {
-                        HangingHardwareType.SAWTOOTH -> "Sawtooth"
-                        HangingHardwareType.WIRE_TAUT -> "Wire Sag"
-                        HangingHardwareType.DUAL_D_RING -> "Dual D-Ring"
+                        HangingHardwareType.SAWTOOTH -> stringResource(R.string.hardware_sawtooth)
+                        HangingHardwareType.WIRE_TAUT -> stringResource(R.string.hardware_wire_sag)
+                        HangingHardwareType.DUAL_D_RING -> stringResource(R.string.hardware_dual_dring)
                     }
                     FilterChip(
                         selected = selectedFrame.hardwareType == hw,
@@ -488,8 +516,10 @@ private fun HardwareInspectorPanel(
             }
 
             Text(
-                text = "Hardware Drop From Top Edge: " +
+                text = stringResource(
+                    R.string.hardware_drop_format,
                     UnitFormatter.formatDimension(selectedFrame.hardwareDropInches, unit),
+                ),
                 style = HangCraftMonoMetricStyle,
             )
             Slider(
@@ -505,7 +535,10 @@ private fun HardwareInspectorPanel(
 
             if (selectedFrame.hardwareType == HangingHardwareType.DUAL_D_RING) {
                 Text(
-                    text = "D-Ring Side Inset: ${UnitFormatter.formatDimension(selectedFrame.dRingInsetInches, unit)}",
+                    text = stringResource(
+                        R.string.hardware_dring_inset_format,
+                        UnitFormatter.formatDimension(selectedFrame.dRingInsetInches, unit),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Slider(
@@ -540,7 +573,7 @@ private fun NailCoordinatesPanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Exact Nail-Hook Schedule",
+                text = stringResource(R.string.nails_schedule_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
@@ -607,7 +640,9 @@ private fun ExportPanel(
         modifier = Modifier.testTag("export_panel"),
     ) {
         Text(
-            text = if (isExporting) "Preparing studio blueprint..." else "Share & Print Wall Templates",
+            text = stringResource(
+                if (isExporting) R.string.export_preparing else R.string.export_header,
+            ),
             style = MaterialTheme.typography.titleMedium,
         )
         FlowRow(

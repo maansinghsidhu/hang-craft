@@ -2,11 +2,11 @@
 <resources>
     <string name="app_name">HangCraft</string>
     <string name="widget_name">Coordonnées de clous HangCraft</string>
-    <string name="widget_description">Aperçu rapide de votre mur de galerie et des coordonnées des clous.</string>
-    <string name="shortcut_new_wall_short">Nouveau Mur</string>
+    <string name="widget_description">Vue rapide de votre mur de galerie actif et des coordonnées des crochets.</string>
+    <string name="shortcut_new_wall_short">Nouveau mur</string>
     <string name="shortcut_new_wall_long">Ouvrir la bibliothèque de murs et modèles</string>
     <string name="shortcut_calibrate_short">Calibrer</string>
-    <string name="shortcut_calibrate_long">Ouvrir le calibreur d\'échelle murale</string>
+    <string name="shortcut_calibrate_long">Ouvrir le calibreur d\'échelle de mur</string>
 
     <string name="dock_wall">Mur</string>
     <string name="dock_frames">Cadres</string>
@@ -31,15 +31,95 @@
 
     <string name="title_wall_library">Bibliothèque de murs de galerie</string>
     <string name="title_create_wall">Créer un nouveau mur</string>
-    <string name="title_camera_calibrator">Calibreur d\'échelle murale</string>
+    <string name="title_camera_calibrator">Calibreur d\'échelle de mur</string>
     <string name="title_ai_curator">Curateur de murs Gemini</string>
     <string name="title_hangcraft_pro">Studio HangCraft Pro</string>
-    <string name="title_studio_settings">Paramètres et synchronisation</string>
+    <string name="title_studio_settings">Paramètres du studio et synchronisation</string>
 
-    <string name="cd_open_wall_library">Ouvrir la bibliothèque de murs</string>
-    <string name="cd_settings">Ouvrir les paramètres et la synchro</string>
-    <string name="cd_zoom_in">Zoomer sur le canevas du mur</string>
-    <string name="cd_zoom_out">Dézoomer du canevas du mur</string>
-    <string name="cd_zoom_reset">Réinitialiser le zoom du mur</string>
+    <string name="cd_open_wall_library">Ouvrir la bibliothèque de murs de galerie</string>
+    <string name="cd_settings">Ouvrir les paramètres du studio et la synchronisation cloud</string>
+    <string name="cd_zoom_in">Zoomer sur la toile du mur</string>
+    <string name="cd_zoom_out">Dézoomer de la toile du mur</string>
+    <string name="cd_zoom_reset">Réinitialiser le zoom de la toile du mur</string>
     <string name="cd_remove_frame">Supprimer le cadre sélectionné</string>
+    <string name="cd_delete_wall">Supprimer le mur</string>
+
+    <string name="wall_dimensions_format">Mur %1$s × %2$s</string>
+    <string name="wall_eye_line_format">Ligne de regard de musée : %1$s</string>
+    <string name="wall_width_format">Largeur du mur : %1$s</string>
+    <string name="action_reset_57">Réinitialiser 57\"</string>
+    <string name="layout_mode_row">Rangée de 57\"</string>
+    <string name="layout_mode_grid">Grille</string>
+    <string name="layout_mode_staircase">Escalier</string>
+    <string name="layout_mode_staircase_pro">Escalier (Pro)</string>
+    <string name="layout_mode_salon">Salon</string>
+    <string name="layout_mode_salon_pro">Salon (Pro)</string>
+
+    <string name="frame_dimensions_format">Largeur du cadre : %1$s · Hauteur : %2$s</string>
+    <string name="frame_mat_format">Marge de passe-partout : %1$s</string>
+    <string name="hardware_uniform_gap_format">Espacement inter-cadres uniforme : %1$s</string>
+    <string name="hardware_gap_locked">Espacement verrouillé</string>
+    <string name="hardware_gap_free">Libre</string>
+    <string name="hardware_sawtooth">Dent de scie</string>
+    <string name="hardware_wire_sag">Flèche du fil</string>
+    <string name="hardware_dual_dring">Double anneau en D</string>
+    <string name="hardware_drop_format">Descente de la quincaillerie depuis le bord supérieur : %1$s</string>
+    <string name="hardware_dring_inset_format">Retrait latéral de l\'anneau en D : %1$s</string>
+
+    <string name="nails_schedule_title">Liste exacte des clous et crochets</string>
+    <string name="export_preparing">Préparation du plan du studio…</string>
+    <string name="export_header">Partager et imprimer les modèles de mur</string>
+
+    <string name="ai_curator_subtitle">Gemini 2.5 Flash évalue le ton du mur, la direction de la lumière naturelle et l\'échelle du canapé pour suggérer les largeurs de passe-partout et les espacements.</string>
+    <string name="ai_pro_feature_title">Fonctionnalité HangCraft Pro</string>
+    <string name="ai_pro_feature_body">Débloquez la critique de murs Gemini 2.5 Flash, les PDF de perçage 1:1 et la synchronisation cloud.</string>
+    <string name="ai_explore_pro">Explorer HangCraft Pro</string>
+    <string name="ai_analyze_room_photo">Analyser la photo de la pièce</string>
+    <string name="ai_critique_wall">Critiquer le mur</string>
+    <string name="ai_consulting">Consultation du curateur Gemini 2.5 Flash…</string>
+    <string name="ai_suggestion_format">Passe-partout suggéré : %1$s · Espacement : %2$s · Mode : %3$s</string>
+    <string name="ai_apply_proportions">Appliquer les proportions à la toile</string>
+
+    <string name="calib_subtitle">Alignez le guide à l\'écran sur une plaque d\'interrupteur (2.75\" × 4.5\") ou une feuille Letter collée sur votre mur.</string>
+    <string name="calib_live_camera_label">Fond de caméra en direct CameraX</string>
+    <string name="calib_ref_light_switch">Interrupteur (2.75\")</string>
+    <string name="calib_ref_us_letter">US Letter (8.5\")</string>
+    <string name="calib_ref_a4">Feuille A4 (8.27\")</string>
+    <string name="calib_ref_custom">Largeur personnalisée</string>
+    <string name="calib_custom_width_format">Largeur de référence personnalisée : %1$d\"</string>
+    <string name="calib_measured_span_format">Plage de référence mesurée : %1$d px</string>
+
+    <string name="paywall_subtitle">Passez à la version supérieure pour le Curateur de murs Gemini 2.5 Flash, les PDF de perçage en mosaïque 1:1, les modèles d\'escalier et de salon, les murs illimités et la synchronisation cloud.</string>
+    <string name="paywall_pending">Votre achat Google Play est en attente de confirmation.</string>
+    <string name="paywall_best_value">MEILLEURE VALEUR</string>
+    <string name="paywall_pro_preview_title">Aperçu Pro hors ligne / d\'essai</string>
+    <string name="paywall_pro_preview_subtitle">Testez les modèles PDF Pro et les préréglages de salon sans passer par Google Play.</string>
+
+    <string name="settings_units_title">Unités de mesure</string>
+    <string name="settings_units_inches">Pouces (in)</string>
+    <string name="settings_units_cm">Métrique (cm)</string>
+    <string name="settings_dynamic_color_title">Couleur dynamique Material You</string>
+    <string name="settings_dynamic_color_subtitle">Adaptez les surfaces du studio à la palette de votre fond d\'écran.</string>
+    <string name="settings_pro_preview_title">Débogage / Test d\'aperçu Pro</string>
+    <string name="settings_pro_active">Studio Pro actif</string>
+    <string name="settings_free_active">Niveau gratuit actif</string>
+    <string name="settings_manage_pro">Gérer l\'abonnement et le pass à vie HangCraft Pro</string>
+    <string name="settings_cloud_sync_title">Synchronisation cloud multi-pièce (Facultatif)</string>
+    <string name="settings_signed_in_format">Connecté en tant que : %1$s</string>
+    <string name="settings_cloud_backup">Sauvegarde</string>
+    <string name="settings_cloud_restore">Restaurer</string>
+    <string name="settings_sign_out">Se déconnecter</string>
+    <string name="settings_sign_in_google">Se connecter avec Google (Sauvegarde cloud facultative)</string>
+    <string name="settings_local_json_title">Sauvegarde JSON locale</string>
+    <string name="settings_export_json">Exporter en JSON</string>
+    <string name="settings_import_json">Importer un JSON</string>
+
+    <string name="wall_library_load_preset_title">Charger le modèle curé sur le mur actuel</string>
+    <string name="preset_triptych">Triptyque pour canapé de 57\"</string>
+    <string name="preset_salon">Composition salon</string>
+    <string name="preset_salon_pro">Composition salon (Pro)</string>
+    <string name="preset_staircase">Rampe d\'escalier</string>
+    <string name="preset_staircase_pro">Rampe d\'escalier (Pro)</string>
+    <string name="label_wall_name">Nom du mur</string>
+    <string name="label_room">Pièce</string>
 </resources>

@@ -2,20 +2,20 @@
 <resources>
     <string name="app_name">HangCraft</string>
     <string name="widget_name">HangCraft कील निर्देशांक</string>
-    <string name="widget_description">आपकी सक्रिय गैलरी दीवार और कील-हुक निर्देशांक का त्वरित दृश्य।</string>
+    <string name="widget_description">अपनी सक्रिय गैलरी दीवार और कील-हुक के निर्देशांकों का त्वरित अवलोकन करें।</string>
     <string name="shortcut_new_wall_short">नई दीवार</string>
     <string name="shortcut_new_wall_long">दीवार लाइब्रेरी और टेम्पलेट खोलें</string>
-    <string name="shortcut_calibrate_short">कैліब्रेट</string>
-    <string name="shortcut_calibrate_long">दीवार पैमान कैलिब्रेटर खोलें</string>
+    <string name="shortcut_calibrate_short">कैलिब्रेट करें</string>
+    <string name="shortcut_calibrate_long">दीवार स्केल कैलिब्रेटर खोलें</string>
 
     <string name="dock_wall">दीवार</string>
     <string name="dock_frames">फ्रेम</string>
     <string name="dock_hardware">हार्डवेयर</string>
-    <string name="dock_nails">कील</string>
+    <string name="dock_nails">कीलें</string>
     <string name="dock_export">निर्यात</string>
 
     <string name="action_curator">क्यूरेटर</string>
-    <string name="action_calibrate">कैलिब्रेट</string>
+    <string name="action_calibrate">कैलिब्रेट करें</string>
     <string name="action_add_frame">फ्रेम जोड़ें</string>
     <string name="action_pick_art_photo">कला फोटो चुनें</string>
     <string name="action_replace_art_photo">कला फोटो बदलें</string>
@@ -25,13 +25,13 @@
     <string name="action_export_pdf">1:1 ड्रिल PDF</string>
     <string name="action_export_pdf_pro">1:1 ड्रिल PDF (Pro)</string>
     <string name="action_close">बंद करें</string>
-    <string name="action_apply_calibration">पैमाना लागू करें</string>
+    <string name="action_apply_calibration">स्केल लागू करें</string>
     <string name="action_create_wall">दीवार बनाएं</string>
     <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
 
     <string name="title_wall_library">गैलरी दीवार लाइब्रेरी</string>
     <string name="title_create_wall">नई दीवार बनाएं</string>
-    <string name="title_camera_calibrator">दीवार पैमाना कैलिब्रेटर</string>
+    <string name="title_camera_calibrator">दीवार स्केल कैलिब्रेटर</string>
     <string name="title_ai_curator">Gemini दीवार क्यूरेटर</string>
     <string name="title_hangcraft_pro">HangCraft Pro स्टूडियो</string>
     <string name="title_studio_settings">स्टूडियो सेटिंग्स और सिंक</string>
@@ -42,4 +42,84 @@
     <string name="cd_zoom_out">दीवार कैनवास ज़ूम आउट करें</string>
     <string name="cd_zoom_reset">दीवार कैनवास ज़ूम रीसेट करें</string>
     <string name="cd_remove_frame">चयनित फ्रेम हटाएं</string>
+    <string name="cd_delete_wall">दीवार हटाएं</string>
+
+    <string name="wall_dimensions_format">दीवार %1$s × %2$s</string>
+    <string name="wall_eye_line_format">संग्रहालय आई-लाइन: %1$s</string>
+    <string name="wall_width_format">दीवार की चौड़ाई: %1$s</string>
+    <string name="action_reset_57">57\" रीसेट करें</string>
+    <string name="layout_mode_row">57\" पंक्ति</string>
+    <string name="layout_mode_grid">ग्रिड</string>
+    <string name="layout_mode_staircase">सीढ़ीनुमा</string>
+    <string name="layout_mode_staircase_pro">सीढ़ीनुमा (Pro)</string>
+    <string name="layout_mode_salon">サロン (Salon)</string>
+    <string name="layout_mode_salon_pro">सैलून (Pro)</string>
+
+    <string name="frame_dimensions_format">फ्रेम चौड़ाई: %1$s · ऊंचाई: %2$s</string>
+    <string name="frame_mat_format">मैट बॉर्डर: %1$s</string>
+    <string name="hardware_uniform_gap_format">एक समान फ्रेम-अंतर: %1$s</string>
+    <string name="hardware_gap_locked">अंतर लॉक है</string>
+    <string name="hardware_gap_free">मुक्त</string>
+    <string name="hardware_sawtooth">सॉटूथ (आरा-दांतेदार)</string>
+    <string name="hardware_wire_sag">वायर सैग (तार झुकाव)</string>
+    <string name="hardware_dual_dring">डुअल D-रिंग</string>
+    <string name="hardware_drop_format">शीर्ष किनारे से हार्डवेयर ड्रॉप: %1$s</string>
+    <string name="hardware_dring_inset_format">D-रिंग साइड इनसेट: %1$s</string>
+
+    <string name="nails_schedule_title">सटीक कील-हुक अनुसूची</string>
+    <string name="export_preparing">स्टूडियो ब्लूप्रिंट तैयार किया जा रहा है…</string>
+    <string name="export_header">दीवार टेम्पलेट साझा करें और प्रिंट करें</string>
+
+    <string name="ai_curator_subtitle">Gemini 2.5 Flash कमरे की दीवार के रंग, दिन के उजाले की दिशा और सोफे के पैमाने का मूल्यांकन करके संग्रहालय मैट चौड़ाई और अंतर सुझाता है।</string>
+    <string name="ai_pro_feature_title">HangCraft Pro सुविधा</string>
+    <string name="ai_pro_feature_body">Gemini 2.5 Flash दीवार आलोचना, 1:1 ड्रिलिंग PDF, और क्लाउड सिंक अनलॉक करें।</string>
+    <string name="ai_explore_pro">HangCraft Pro का अन्वेषण करें</string>
+    <string name="ai_analyze_room_photo">कमरे की फोटो का विश्लेषण करें</string>
+    <string name="ai_critique_wall">दीवार की समीक्षा करें</string>
+    <string name="ai_consulting">Gemini 2.5 Flash क्यूरेटर से परामर्श किया जा रहा है…</string>
+    <string name="ai_suggestion_format">सुझाया गया मैट: %1$s · अंतर: %2$s · मोड: %3$s</string>
+    <string name="ai_apply_proportions">कैनवास पर अनुपात लागू करें</string>
+
+    <string name="calib_subtitle">स्क्रीन पर दिए गए गाइड को दीवार पर लगे लाइट स्विच प्लेट (2.75\" × 4.5\") या लेटर पेपर से मिलाएँ।</string>
+    <string name="calib_live_camera_label">लाइव CameraX दीवार पृष्ठभूमि</string>
+    <string name="calib_ref_light_switch">लाइट स्विच (2.75\")</string>
+    <string name="calib_ref_us_letter">US लेटर (8.5\")</string>
+    <string name="calib_ref_a4">A4 शीट (8.27\")</string>
+    <string name="calib_ref_custom">कस्टम चौड़ाई</string>
+    <string name="calib_custom_width_format">कस्टम संदर्भ चौड़ाई: %1$d\"</string>
+    <string name="calib_measured_span_format">मापा गया संदर्भ स्पैन: %1$d px</string>
+
+    <string name="paywall_subtitle">Gemini 2.5 Flash दीवार क्यूरेटर, 1:1 टाइल्ड ड्रिलिंग PDF, सीढ़ी रेक और सैलून टेम्पलेट, असीमित दीवारों और क्लाउड सिंक के लिए अपग्रेड करें।</string>
+    <string name="paywall_pending">आपकी Google Play खरीदारी पुष्टि की प्रतीक्षा में है।</string>
+    <string name="paywall_best_value">सर्वोत्तम मूल्य</string>
+    <string name="paywall_pro_preview_title">ऑफ़लाइन / परीक्षण Pro पूर्वावलोकन</string>
+    <string name="paywall_pro_preview_subtitle">Play चेकआउट के बिना Pro PDF टेम्पलेट और सैलून प्रीसेट का पूर्वावलोकन करें।</string>
+
+    <string name="settings_units_title">माप इकाइयां</string>
+    <string name="settings_units_inches">इंच (in)</string>
+    <string name="settings_units_cm">मीट्रिक (cm)</string>
+    <string name="settings_dynamic_color_title">Material You डायनेमिक कलर</string>
+    <string name="settings_dynamic_color_subtitle">स्टूडियो सतहों को अपने वॉलपेपर पैलेट के अनुसार ढालें।</string>
+    <string name="settings_pro_preview_title">डिबग / परीक्षण Pro पूर्वावलोकन</string>
+    <string name="settings_pro_active">Pro स्टूडियो सक्रिय</string>
+    <string name="settings_free_active">निःशुल्क टियर सक्रिय</string>
+    <string name="settings_manage_pro">HangCraft Pro सदस्यता और आजीवन पास प्रबंधित करें</string>
+    <string name="settings_cloud_sync_title">मल्टी-रूम क्लाउड सिंक (वैकल्पिक)</string>
+    <string name="settings_signed_in_format">साइन इन किया गया: %1$s</string>
+    <string name="settings_cloud_backup">बैकअप</string>
+    <string name="settings_cloud_restore">पुनर्स्थापित करें</string>
+    <string name="settings_sign_out">साइन आउट करें</string>
+    <string name="settings_sign_in_google">Google से साइन इन करें (वैकल्पिक क्लाउड बैकअप)</string>
+    <string name="settings_local_json_title">स्थानीय JSON बैकअप</string>
+    <string name="settings_export_json">JSON निर्यात करें</string>
+    <string name="settings_import_json">JSON आयात करें</string>
+
+    <string name="wall_library_load_preset_title">वर्तमान दीवार पर क्यूरेटोरियल टेम्पलेट लोड करें</string>
+    <string name="preset_triptych">57\" सोफा ट्रिप्टिच (तीन-पैनल)</string>
+    <string name="preset_salon">सैलून क्लस्टर</string>
+    <string name="preset_salon_pro">सैलून क्लस्टर (Pro)</string>
+    <string name="preset_staircase">सीढ़ी रेक</string>
+    <string name="preset_staircase_pro">सीढ़ी रेक (Pro)</string>
+    <string name="label_wall_name">दीवार کا نام</string>
+    <string name="label_room">कमरा</string>
 </resources>

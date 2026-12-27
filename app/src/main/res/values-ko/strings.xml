@@ -2,44 +2,124 @@
 <resources>
     <string name="app_name">HangCraft</string>
     <string name="widget_name">HangCraft 못 좌표</string>
-    <string name="widget_description">활성 갤러리 벽과 못 고리 좌표 빠른 보기.</string>
+    <string name="widget_description">활성 갤러리 월과 못-후크 좌표를 빠르게 확인합니다.</string>
     <string name="shortcut_new_wall_short">새 벽</string>
     <string name="shortcut_new_wall_long">벽 라이브러리 및 템플릿 열기</string>
     <string name="shortcut_calibrate_short">보정</string>
-    <string name="shortcut_calibrate_long">벽 비율 보정기 열기</string>
+    <string name="shortcut_calibrate_long">벽 스케일 보정기 열기</string>
 
     <string name="dock_wall">벽</string>
-    <string name="dock_frames">액자</string>
+    <string name="dock_frames">프레임</string>
     <string name="dock_hardware">하드웨어</string>
     <string name="dock_nails">못</string>
     <string name="dock_export">내보내기</string>
 
     <string name="action_curator">큐레이터</string>
     <string name="action_calibrate">보정</string>
-    <string name="action_add_frame">액자 추가</string>
+    <string name="action_add_frame">프레임 추가</string>
     <string name="action_pick_art_photo">아트 사진 선택</string>
     <string name="action_replace_art_photo">아트 사진 변경</string>
     <string name="action_share_text">체크리스트 공유</string>
-    <string name="action_share_png">도면 PNG</string>
+    <string name="action_share_png">설계도 PNG</string>
     <string name="action_export_csv">CSV 내보내기</string>
-    <string name="action_export_pdf">1:1 타공 PDF</string>
-    <string name="action_export_pdf_pro">1:1 타공 PDF (Pro)</string>
+    <string name="action_export_pdf">1:1 드릴 PDF</string>
+    <string name="action_export_pdf_pro">1:1 드릴 PDF (Pro)</string>
     <string name="action_close">닫기</string>
-    <string name="action_apply_calibration">비율 적용</string>
+    <string name="action_apply_calibration">스케일 적용</string>
     <string name="action_create_wall">벽 만들기</string>
     <string name="action_restore_purchases">구매 복원</string>
 
-    <string name="title_wall_library">갤러리 벽 라이브러리</string>
+    <string name="title_wall_library">갤러리 월 라이브러리</string>
     <string name="title_create_wall">새 벽 만들기</string>
-    <string name="title_camera_calibrator">벽 비율 보정기</string>
-    <string name="title_ai_curator">Gemini 벽 큐레이터</string>
+    <string name="title_camera_calibrator">벽 스케일 보정기</string>
+    <string name="title_ai_curator">Gemini 월 큐레이터</string>
     <string name="title_hangcraft_pro">HangCraft Pro 스튜디오</string>
     <string name="title_studio_settings">스튜디오 설정 및 동기화</string>
 
-    <string name="cd_open_wall_library">갤러리 벽 라이브러리 열기</string>
+    <string name="cd_open_wall_library">갤러리 월 라이브러리 열기</string>
     <string name="cd_settings">스튜디오 설정 및 클라우드 동기화 열기</string>
-    <string name="cd_zoom_in">벽 캔버스 확대</string>
-    <string name="cd_zoom_out">벽 캔버스 축소</string>
-    <string name="cd_zoom_reset">벽 캔버스 줌 초기화</string>
-    <string name="cd_remove_frame">선택한 액자 제거</string>
+    <string name="cd_zoom_in">월 캔버스 확대</string>
+    <string name="cd_zoom_out">월 캔버스 축소</string>
+    <string name="cd_zoom_reset">월 캔버스 확대/축소 재설정</string>
+    <string name="cd_remove_frame">선택한 프레임 제거</string>
+    <string name="cd_delete_wall">벽 삭제</string>
+
+    <string name="wall_dimensions_format">벽 %1$s × %2$s</string>
+    <string name="wall_eye_line_format">뮤지엄 아이라인: %1$s</string>
+    <string name="wall_width_format">벽 너비: %1$s</string>
+    <string name="action_reset_57">57인치 재설정</string>
+    <string name="layout_mode_row">57\" 행</string>
+    <string name="layout_mode_grid">그리드</string>
+    <string name="layout_mode_staircase">계단형</string>
+    <string name="layout_mode_staircase_pro">계단형 (Pro)</string>
+    <string name="layout_mode_salon">살롱</string>
+    <string name="layout_mode_salon_pro">살롱 (Pro)</string>
+
+    <string name="frame_dimensions_format">프레임 너비: %1$s · 높이: %2$s</string>
+    <string name="frame_mat_format">매트 테두리: %1$s</string>
+    <string name="hardware_uniform_gap_format">균일한 프레임 간격: %1$s</string>
+    <string name="hardware_gap_locked">간격 잠김</string>
+    <string name="hardware_gap_free">자유</string>
+    <string name="hardware_sawtooth">톱니형</string>
+    <string name="hardware_wire_sag">와이어 처짐</string>
+    <string name="hardware_dual_dring">듀얼 D-링</string>
+    <string name="hardware_drop_format">상단 가장자리로부터의 하드웨어 드롭: %1$s</string>
+    <string name="hardware_dring_inset_format">D-링 측면 인셋: %1$s</string>
+
+    <string name="nails_schedule_title">정확한 못-후크 일정</string>
+    <string name="export_preparing">스튜디오 설계도 준비 중…</string>
+    <string name="export_header">벽 템플릿 공유 및 인쇄</string>
+
+    <string name="ai_curator_subtitle">Gemini 2.5 Flash가 방의 벽 색조, 자연광 방향, 소파 비율을 평가하여 박물관 매트 너비와 간격을 제안합니다.</string>
+    <string name="ai_pro_feature_title">HangCraft Pro 기능</string>
+    <string name="ai_pro_feature_body">Gemini 2.5 Flash 월 크리틱, 1:1 드릴링 PDF, 클라우드 동기화를 잠금 해제하세요.</string>
+    <string name="ai_explore_pro">HangCraft Pro 살펴보기</string>
+    <string name="ai_analyze_room_photo">방 사진 분석</string>
+    <string name="ai_critique_wall">벽 평가</string>
+    <string name="ai_consulting">Gemini 2.5 Flash 큐레이터와 상담 중…</string>
+    <string name="ai_suggestion_format">추천 매트: %1$s · 간격: %2$s · 모드: %3$s</string>
+    <string name="ai_apply_proportions">캔버스에 비율 적용</string>
+
+    <string name="calib_subtitle">화면의 가이드를 벽에 붙인 스위치 플레이트(2.75\" × 4.5\") 또는 레터 용지에 맞추세요.</string>
+    <string name="calib_live_camera_label">라이브 CameraX 벽 배경</string>
+    <string name="calib_ref_light_switch">스위치 (2.75\")</string>
+    <string name="calib_ref_us_letter">US 레터 (8.5\")</string>
+    <string name="calib_ref_a4">A4 용지 (8.27\")</string>
+    <string name="calib_ref_custom">사용자 정의 너비</string>
+    <string name="calib_custom_width_format">사용자 정의 기준 너비: %1$d\"</string>
+    <string name="calib_measured_span_format">측정된 기준 스팬: %1$d px</string>
+
+    <string name="paywall_subtitle">Gemini 2.5 Flash 월 큐레이터, 1:1 타일 드릴링 PDF, 계단형 및 살롱 템플릿, 무제한 벽, 클라우드 동기화를 위해 업그레이드하세요.</string>
+    <string name="paywall_pending">Google Play 구매 확인 대기 중입니다.</string>
+    <string name="paywall_best_value">최고의 가치</string>
+    <string name="paywall_pro_preview_title">오프라인 / 테스트 Pro 미리보기</string>
+    <string name="paywall_pro_preview_subtitle">Play 결제 없이 Pro PDF 템플릿 및 살롱 프리셋을 미리보세요.</string>
+
+    <string name="settings_units_title">측정 단위</string>
+    <string name="settings_units_inches">인치 (in)</string>
+    <string name="settings_units_cm">미터법 (cm)</string>
+    <string name="settings_dynamic_color_title">Material You 다이내믹 컬러</string>
+    <string name="settings_dynamic_color_subtitle">배경화면 팔레트에 맞게 스튜디오 표면을 조정합니다.</string>
+    <string name="settings_pro_preview_title">디버그 / 테스트 Pro 미리보기</string>
+    <string name="settings_pro_active">Pro 스튜디오 활성</string>
+    <string name="settings_free_active">무료 티어 활성</string>
+    <string name="settings_manage_pro">HangCraft Pro 구독 및 평생 이용권 관리</string>
+    <string name="settings_cloud_sync_title">다중 방 클라우드 동기화 (선택사항)</string>
+    <string name="settings_signed_in_format">로그인됨: %1$s</string>
+    <string name="settings_cloud_backup">백업</string>
+    <string name="settings_cloud_restore">복원</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sign_in_google">Google로 로그인 (선택적 클라우드 백업)</string>
+    <string name="settings_local_json_title">로컬 JSON 백업</string>
+    <string name="settings_export_json">JSON 내보내기</string>
+    <string name="settings_import_json">JSON 가져오기</string>
+
+    <string name="wall_library_load_preset_title">현재 벽에 큐레이터 템플릿 로드</string>
+    <string name="preset_triptych">57\" 소파 3부작</string>
+    <string name="preset_salon">살롱 클러스터</string>
+    <string name="preset_salon_pro">살롱 클러스터 (Pro)</string>
+    <string name="preset_staircase">계단형 레이크</string>
+    <string name="preset_staircase_pro">계단형 레이크 (Pro)</string>
+    <string name="label_wall_name">벽 이름</string>
+    <string name="label_room">방</string>
 </resources>

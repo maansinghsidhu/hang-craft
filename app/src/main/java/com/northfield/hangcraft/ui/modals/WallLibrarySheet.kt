@@ -120,7 +120,10 @@ fun WallLibrarySheet(
                                 onClick = { onDeleteWall(wall.id) },
                                 modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
                             ) {
-                                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete wall")
+                                Icon(
+                                    Icons.Outlined.DeleteOutline,
+                                    contentDescription = stringResource(R.string.cd_delete_wall),
+                                )
                             }
                         }
                     }
@@ -129,7 +132,7 @@ fun WallLibrarySheet(
 
             HorizontalDivider()
             Text(
-                text = "Load Curatorial Template onto Current Wall",
+                text = stringResource(R.string.wall_library_load_preset_title),
                 style = MaterialTheme.typography.titleSmall,
             )
             FlowRow(
@@ -142,7 +145,7 @@ fun WallLibrarySheet(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("preset_triptych_button"),
                 ) {
-                    Text("57\" Sofa Triptych")
+                    Text(stringResource(R.string.preset_triptych))
                 }
                 OutlinedButton(
                     onClick = { onLoadPreset(WallLayoutMode.SALON_CLUSTER) },
@@ -150,7 +153,11 @@ fun WallLibrarySheet(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("preset_salon_button"),
                 ) {
-                    Text(if (state.isProUnlocked) "Salon Cluster" else "Salon Cluster (Pro)")
+                    Text(
+                        stringResource(
+                            if (state.isProUnlocked) R.string.preset_salon else R.string.preset_salon_pro,
+                        ),
+                    )
                 }
                 OutlinedButton(
                     onClick = { onLoadPreset(WallLayoutMode.STAIRCASE_RAKE) },
@@ -158,7 +165,11 @@ fun WallLibrarySheet(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("preset_staircase_button"),
                 ) {
-                    Text(if (state.isProUnlocked) "Staircase Rake" else "Staircase Rake (Pro)")
+                    Text(
+                        stringResource(
+                            if (state.isProUnlocked) R.string.preset_staircase else R.string.preset_staircase_pro,
+                        ),
+                    )
                 }
             }
 
@@ -170,7 +181,7 @@ fun WallLibrarySheet(
             OutlinedTextField(
                 value = newName,
                 onValueChange = { newName = it },
-                label = { Text("Wall Name") },
+                label = { Text(stringResource(R.string.label_wall_name)) },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -179,7 +190,7 @@ fun WallLibrarySheet(
             OutlinedTextField(
                 value = newRoom,
                 onValueChange = { newRoom = it },
-                label = { Text("Room") },
+                label = { Text(stringResource(R.string.label_room)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )

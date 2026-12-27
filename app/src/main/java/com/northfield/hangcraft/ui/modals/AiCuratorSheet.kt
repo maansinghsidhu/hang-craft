@@ -73,8 +73,7 @@ fun AiCuratorSheet(
                 )
             }
             Text(
-                text = "Gemini 2.5 Flash evaluates room wall tone, daylight direction, and sofa scale " +
-                    "to suggest museum mat widths and spacing.",
+                text = stringResource(R.string.ai_curator_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -86,12 +85,12 @@ fun AiCuratorSheet(
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text(
-                            text = "HangCraft Pro Feature",
+                            text = stringResource(R.string.ai_pro_feature_title),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Text(
-                            text = "Unlock Gemini 2.5 Flash Wall Critique, 1:1 Drilling PDFs, and Cloud Sync.",
+                            text = stringResource(R.string.ai_pro_feature_body),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
@@ -102,7 +101,7 @@ fun AiCuratorSheet(
                                 .sizeIn(minHeight = 48.dp)
                                 .testTag("ai_unlock_pro_button"),
                         ) {
-                            Text("Explore HangCraft Pro")
+                            Text(stringResource(R.string.ai_explore_pro))
                         }
                     }
                 }
@@ -121,7 +120,7 @@ fun AiCuratorSheet(
                     ) {
                         Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Analyze Room Photo")
+                        Text(stringResource(R.string.ai_analyze_room_photo))
                     }
                     Button(
                         onClick = onRunCuratorWithoutPhoto,
@@ -133,7 +132,7 @@ fun AiCuratorSheet(
                     ) {
                         Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Critique Wall")
+                        Text(stringResource(R.string.ai_critique_wall))
                     }
                 }
             }
@@ -145,7 +144,7 @@ fun AiCuratorSheet(
                     modifier = Modifier.padding(vertical = 8.dp),
                 ) {
                     CircularProgressIndicator()
-                    Text("Consulting Gemini 2.5 Flash Curator...")
+                    Text(stringResource(R.string.ai_consulting))
                 }
             }
 
@@ -176,8 +175,12 @@ fun AiCuratorSheet(
                             state.preferences.unit,
                         )
                         Text(
-                            text = "Suggested Mat: $matTxt · Gap: $gapTxt · " +
-                                "Mode: ${critique.recommendedLayoutMode.name}",
+                            text = stringResource(
+                                R.string.ai_suggestion_format,
+                                matTxt,
+                                gapTxt,
+                                critique.recommendedLayoutMode.name,
+                            ),
                             style = HangCraftMonoMetricStyle,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -192,7 +195,7 @@ fun AiCuratorSheet(
                         ) {
                             Icon(Icons.Outlined.Check, contentDescription = null)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Apply Proportions to Canvas")
+                            Text(stringResource(R.string.ai_apply_proportions))
                         }
                     }
                 }
