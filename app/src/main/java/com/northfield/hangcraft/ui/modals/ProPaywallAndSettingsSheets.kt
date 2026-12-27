@@ -1,6 +1,7 @@
 package com.northfield.hangcraft.ui.modals
 
 import android.app.Activity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,7 +37,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -54,7 +54,7 @@ fun ProPaywallSheet(
     onRestorePurchases: () -> Unit,
     onToggleProPreview: (Boolean) -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -204,7 +204,7 @@ fun SettingsAndSyncSheet(
     onExportJson: () -> Unit,
     onImportJson: () -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
