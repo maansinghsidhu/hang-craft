@@ -209,7 +209,7 @@ private fun DockModeChip(
         onClick = onClick,
         label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         modifier = Modifier
-            .sizeIn(minHeight = 40.dp)
+            .heightIn(min = 48.dp)
             .testTag(tag),
     )
 }
