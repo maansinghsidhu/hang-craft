@@ -143,6 +143,11 @@ class CuratorAiRepository(
         }
         val idealMat = if (project.frames.any { it.widthInches >= 20.0 }) 2.5 else 2.0
 
+        val gapTxt = "%.2f".format(idealGap)
+        val matTxt = "%.2f".format(idealMat)
+        val advice = "Set uniform gap to $gapTxt\" and $matTxt\" gallery mats " +
+            "to frame roughly two-thirds of your anchor zone along the 57\" museum centerline."
+
         return CuratorCritique(
             sourceLabel = "Offline Curatorial Preview",
             wallToneAssessment = wallTone,
@@ -150,9 +155,7 @@ class CuratorAiRepository(
             recommendedMatWidthInches = idealMat,
             recommendedGapInches = (idealGap * 4.0).roundToInt() / 4.0,
             recommendedLayoutMode = recommendedMode,
-            curatorialAdvice =
-                "Set uniform gap to ${"%.2f".format(idealGap)}\" and ${"%.2f".format(idealMat)}\" gallery mats " +
-                "to frame roughly two-thirds of your anchor zone along the 57\" museum centerline.",
+            curatorialAdvice = advice,
         )
     }
 

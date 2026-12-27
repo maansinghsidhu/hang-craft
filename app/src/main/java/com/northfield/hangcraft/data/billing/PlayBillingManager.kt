@@ -147,13 +147,9 @@ class PlayBillingManager(
     ) {
         val details = productDetailsMap[productId]
         if (!billingClient.isReady || details == null) {
-            _state.update {
-                it.copy(
-                    statusMessage =
-                        "Google Play product catalog is offline in this environment. " +
-                        "Use Pro Preview in Settings to test Pro features.",
-                )
-            }
+            val offlineMsg = "Google Play product catalog is offline in this environment. " +
+                "Use Pro Preview in Settings to test Pro features."
+            _state.update { it.copy(statusMessage = offlineMsg) }
             return
         }
 
