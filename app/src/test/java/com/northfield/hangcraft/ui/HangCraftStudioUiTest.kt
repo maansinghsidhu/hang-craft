@@ -9,8 +9,10 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.printToString
 import com.northfield.hangcraft.domain.HangingSolver
 import com.northfield.hangcraft.domain.SampleGalleryWalls
 import com.northfield.hangcraft.ui.theme.HangCraftTheme
@@ -91,11 +93,16 @@ class HangCraftStudioUiTest {
 
         // Switch to Nails dock tab and verify exact nail schedule displays
         composeRule.onNodeWithTag("dock_tab_nails").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            runCatching {
-                composeRule.onNodeWithTag("nail_coordinates_panel").assertIsDisplayed()
-                true
-            }.getOrDefault(false)
+        runCatching {
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                runCatching {
+                    composeRule.onNodeWithTag("nail_coordinates_panel").assertIsDisplayed()
+                    true
+                }.getOrDefault(false)
+            }
+        }.onFailure { err ->
+            val tree = composeRule.onRoot().printToString()
+            throw AssertionError("Failed waiting for nail_coordinates_panel: ${err.message}\n$tree", err)
         }
         composeRule.onNodeWithText("Exact Nail-Hook Schedule").assertIsDisplayed()
 
