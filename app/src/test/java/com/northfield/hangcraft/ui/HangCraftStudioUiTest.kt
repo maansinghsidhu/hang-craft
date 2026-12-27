@@ -3,12 +3,14 @@ package com.northfield.hangcraft.ui
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.northfield.hangcraft.domain.HangingSolver
 import com.northfield.hangcraft.domain.SampleGalleryWalls
 import com.northfield.hangcraft.ui.theme.HangCraftTheme
@@ -27,16 +29,18 @@ class HangCraftStudioUiTest {
     @Test
     fun `studio screen renders canvas, switches dock tabs, and opens calibrator modal`() {
         val starter = SampleGalleryWalls.defaultLivingRoomTriptych()
-        var uiState by mutableStateOf(
-            StudioUiState(
-                walls = listOf(starter),
-                activeWall = starter,
-                solution = HangingSolver.solve(starter),
-                selectedFrameId = starter.frames.first().id,
-            ),
-        )
 
         composeRule.setContent {
+            var uiState by remember {
+                mutableStateOf(
+                    StudioUiState(
+                        walls = listOf(starter),
+                        activeWall = starter,
+                        solution = HangingSolver.solve(starter),
+                        selectedFrameId = starter.frames.first().id,
+                    ),
+                )
+            }
             HangCraftTheme {
                 HangCraftStudioContent(
                     state = uiState,
@@ -86,16 +90,31 @@ class HangCraftStudioUiTest {
 
         // Switch to Nails dock tab and verify exact nail schedule displays
         composeRule.onNodeWithTag("dock_tab_nails").performClick()
-        composeRule.waitForIdle()
-        composeRule.onNodeWithTag("nail_coordinates_panel").assertIsDisplayed()
+        composeRule.mainClock.advanceTimeBy(500)
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            runCatching {
+                composeRule.onNodeWithTag("nail_coordinates_panel").assertIsDisplayed()
+                true
+            }.getOrDefault(false)
+        }
         composeRule.onNodeWithText("Exact Nail-Hook Schedule").assertIsDisplayed()
 
         // Switch to Wall dock tab and open Calibrator modal
         composeRule.onNodeWithTag("dock_tab_wall").performClick()
-        composeRule.waitForIdle()
-        composeRule.onNodeWithTag("calibrate_wall_button").assertIsDisplayed()
+        composeRule.mainClock.advanceTimeBy(500)
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            runCatching {
+                composeRule.onNodeWithTag("calibrate_wall_button").performScrollTo().assertIsDisplayed()
+                true
+            }.getOrDefault(false)
+        }
         composeRule.onNodeWithTag("calibrate_wall_button").performClick()
-        composeRule.waitForIdle()
-        composeRule.onNodeWithTag("camera_calibrator_sheet").assertIsDisplayed()
+        composeRule.mainClock.advanceTimeBy(500)
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            runCatching {
+                composeRule.onNodeWithTag("camera_calibrator_sheet").assertIsDisplayed()
+                true
+            }.getOrDefault(false)
+        }
     }
 }
