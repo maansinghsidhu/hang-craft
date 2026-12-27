@@ -155,7 +155,7 @@ fun StudioToolDock(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 260.dp)
+                        .heightIn(max = 220.dp)
                         .verticalScroll(rememberScrollState()),
                 ) {
                     when (mode) {

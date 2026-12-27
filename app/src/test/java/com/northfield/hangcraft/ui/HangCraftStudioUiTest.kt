@@ -16,8 +16,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp")
 class HangCraftStudioUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -84,12 +86,16 @@ class HangCraftStudioUiTest {
 
         // Switch to Nails dock tab and verify exact nail schedule displays
         composeRule.onNodeWithTag("dock_tab_nails").performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("nail_coordinates_panel").assertIsDisplayed()
         composeRule.onNodeWithText("Exact Nail-Hook Schedule").assertIsDisplayed()
 
         // Switch to Wall dock tab and open Calibrator modal
         composeRule.onNodeWithTag("dock_tab_wall").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("calibrate_wall_button").assertIsDisplayed()
         composeRule.onNodeWithTag("calibrate_wall_button").performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("camera_calibrator_sheet").assertIsDisplayed()
     }
 }
