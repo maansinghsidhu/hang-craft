@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources dir="rtl">
     <string name="app_name">HangCraft</string>
-    <string name="widget_name">إاحداثيات مسامير HangCraft</string>
-    <string name="widget_description">عرض سريع لجدار المعرض النشط وإحداثيات مسامير التعليق.</string>
+    <string name="widget_name">إحداثيات مسامير جدار HangCraft</string>
+    <string name="widget_description">عرض سريع لجدار المعرض النشط وإحداثيات خطاطيف المسامير.</string>
     <string name="shortcut_new_wall_short">جدار جديد</string>
     <string name="shortcut_new_wall_long">فتح مكتبة الجدران والقوالب</string>
     <string name="shortcut_calibrate_short">معايرة</string>
@@ -25,7 +25,7 @@
     <string name="action_export_pdf">PDF حفر 1:1</string>
     <string name="action_export_pdf_pro">PDF حفر 1:1 (Pro)</string>
     <string name="action_close">إغلاق</string>
-    <string name="action_apply_calibration">تطبيق المقياس</string>
+    <string name="action_apply_calibration">تطبيق المقیاس</string>
     <string name="action_create_wall">إنشاء جدار</string>
     <string name="action_restore_purchases">استعادة المشتريات</string>
 
@@ -40,6 +40,86 @@
     <string name="cd_settings">فتح إعدادات الاستوديو والمزامنة السحابية</string>
     <string name="cd_zoom_in">تكبير لوحة الجدار</string>
     <string name="cd_zoom_out">تصغير لوحة الجدار</string>
-    <string name="cd_zoom_reset">إعادة تعيين تكبير الجدار</string>
+    <string name="cd_zoom_reset">إعادة ضبط تكبير لوحة الجدار</string>
     <string name="cd_remove_frame">إزالة الإطار المحدد</string>
+    <string name="cd_delete_wall">حذف الجدار</string>
+
+    <string name="wall_dimensions_format">الجدار %1$s × %2$s</string>
+    <string name="wall_eye_line_format">خط العين المتحفي: %1$s</string>
+    <string name="wall_width_format">عرض الجدار: %1$s</string>
+    <string name="action_reset_57">إعادة ضبط 57 بوصة</string>
+    <string name="layout_mode_row">صف 57 بوصة</string>
+    <string name="layout_mode_grid">شبكة</string>
+    <string name="layout_mode_staircase">درج</string>
+    <string name="layout_mode_staircase_pro">درج (Pro)</string>
+    <string name="layout_mode_salon">صالون</string>
+    <string name="layout_mode_salon_pro">صالون (Pro)</string>
+
+    <string name="frame_dimensions_format">عرض الإطار: %1$s · الارتفاع: %2$s</string>
+    <string name="frame_mat_format">إطار الحشو: %1$s</string>
+    <string name="hardware_uniform_gap_format">الفجوة الموحدة بين الإطارات: %1$s</string>
+    <string name="hardware_gap_locked">الفجوة مقفلة</string>
+    <string name="hardware_gap_free">حر</string>
+    <string name="hardware_sawtooth">منشار</string>
+    <string name="hardware_wire_sag">ترهل السلك</string>
+    <string name="hardware_dual_dring">حلقة D مزدوجة</string>
+    <string name="hardware_drop_format">انخفاض القطع من الحافة العلوية: %1$s</string>
+    <string name="hardware_dring_inset_format">إزاحة حلقة D الجانبية: %1$s</string>
+
+    <string name="nails_schedule_title">جدول مسامير الخطاطيف الدقيق</string>
+    <string name="export_preparing">جاري تحضير مخطط الاستوديو…</string>
+    <string name="export_header">مشاركة وطباعة قوالب الجدار</string>
+
+    <string name="ai_curator_subtitle">يقوم Gemini 2.5 Flash بتقييم لون جدار الغرفة، واتجاه ضوء النهار، ومقياس الأريكة لترشيح عروض الحشو والمسافات المتحفية.</string>
+    <string name="ai_pro_feature_title">ميزة HangCraft Pro</string>
+    <string name="ai_pro_feature_body">فتح نقد الجدران بواسطة Gemini 2.5 Flash، وملفات PDF للحفر بمقياس 1:1، والمزامنة السحابية.</string>
+    <string name="ai_explore_pro">استكشاف HangCraft Pro</string>
+    <string name="ai_analyze_room_photo">تحليل صورة الغرفة</string>
+    <string name="ai_critique_wall">نقد الجدار</string>
+    <string name="ai_consulting">جاري استشارة منسق Gemini 2.5 Flash…</string>
+    <string name="ai_suggestion_format">الحشو المقترح: %1$s · الفجوة: %2$s · الوضع: %3$s</string>
+    <string name="ai_apply_proportions">تطبيق النسب على اللوحة</string>
+
+    <string name="calib_subtitle">مطابقة الدليل على الشاشة مع لوحة مفتاح الإضاءة (2.75\" × 4.5\") أو ورق الرسائل المثبت على جدارك.</string>
+    <string name="calib_live_camera_label">خلفية جدار CameraX الحية</string>
+    <string name="calib_ref_light_switch">مفتاح إضاءة (2.75\")</string>
+    <string name="calib_ref_us_letter">ورق US Letter (8.5\")</string>
+    <string name="calib_ref_a4">ورقة A4 (8.27\")</string>
+    <string name="calib_ref_custom">عرض مخصص</string>
+    <string name="calib_custom_width_format">عرض مرجعي مخصص: %1$d\"</string>
+    <string name="calib_measured_span_format">المدى المرجعي المقاس: %1$d بكسل</string>
+
+    <string name="paywall_subtitle">الترقية للحصول على منسق جدران Gemini 2.5 Flash، وملفات PDF للحفر المتداخل 1:1، وقوالب الدرج والصالون، وجدران غير محدودة، والمزامنة السحابية.</string>
+    <string name="paywall_pending">عملية الشراء عبر Google Play في انتظار التأكيد.</string>
+    <string name="paywall_best_value">أفضل قيمة</string>
+    <string name="paywall_pro_preview_title">معاينة Pro بلا اتصال / تجريبية</string>
+    <string name="paywall_pro_preview_subtitle">معاينة قوالب Pro PDF وإعدادات الصالون المسبقة دون دفع عبر Play.</string>
+
+    <string name="settings_units_title">وحدات القياس</string>
+    <string name="settings_units_inches">بوصة (in)</string>
+    <string name="settings_units_cm">متري (cm)</string>
+    <string name="settings_dynamic_color_title">لون Material You الديناميكي</string>
+    <string name="settings_dynamic_color_subtitle">تكييف أسطح الاستوديو مع لوحة خلفية هاتفك.</string>
+    <string name="settings_pro_preview_title">معاينة Pro للاختبار / التصحيح</string>
+    <string name="settings_pro_active">استوديو Pro مفعل</string>
+    <string name="settings_free_active">المستوى المجاني مفعل</string>
+    <string name="settings_manage_pro">إدارة اشتراك HangCraft Pro والتصريح الدائم</string>
+    <string name="settings_cloud_sync_title">مزامنة سحابية متعددة الغرف (اختياري)</string>
+    <string name="settings_signed_in_format">تم تسجيل الدخول: %1$s</string>
+    <string name="settings_cloud_backup">نسخ احتياطي</string>
+    <string name="settings_cloud_restore">استعادة</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sign_in_google">تسجيل الدخول باستخدام Google (نسخ احتياطي سحابي اختياري)</string>
+    <string name="settings_local_json_title">نسخ احتياطي محلي JSON</string>
+    <string name="settings_export_json">تصدير JSON</string>
+    <string name="settings_import_json">استيراد JSON</string>
+
+    <string name="wall_library_load_preset_title">تحميل قالب التنسيق على الجدار الحالي</string>
+    <string name="preset_triptych">لوحة ثلاثية للصيف 57 بوصة</string>
+    <string name="preset_salon">مجموعة الصالون</string>
+    <string name="preset_salon_pro">مجموعة الصالون (Pro)</string>
+    <string name="preset_staircase">منحدر الدرج</string>
+    <string name="preset_staircase_pro">منحدر الدرج (Pro)</string>
+    <string name="label_wall_name">اسم الجدار</string>
+    <string name="label_room">الغرفة</string>
 </resources>

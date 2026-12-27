@@ -1,0 +1,40 @@
+appId: com.northfield.hangcraft
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "hangcraft_studio_root"
+    timeout: 15000
+- assertVisible:
+    id: "gallery_wall_canvas"
+- assertVisible:
+    id: "wall_selector_pill"
+- assertVisible:
+    id: "gap_lock_chip"
+- tapOn:
+    id: "zoom_in_button"
+
+# Switch to Nails tab & verify deterministic Nail-Hook Schedule
+- tapOn:
+    id: "dock_tab_nails"
+- assertVisible: "Exact Nail-Hook Schedule"
+- takeScreenshot: "01_cold_start_nails_schedule"
+
+# Switch to Frames tab & add a new frame
+- tapOn:
+    id: "dock_tab_frames"
+- assertVisible:
+    id: "add_frame_button"
+- tapOn:
+    id: "add_frame_button"
+- assertVisible:
+    id: "select_frame_3"
+- takeScreenshot: "01_frames_added_to_canvas"
+
+# Switch to Wall tab & verify wall inspector controls
+- tapOn:
+    id: "dock_tab_wall"
+- assertVisible:
+    id: "calibrate_wall_button"
+- takeScreenshot: "01_wall_studio_canvas"

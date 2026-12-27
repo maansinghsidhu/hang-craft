@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">HangCraft</string>
-    <string name="widget_name">HangCraft 墙面挂钉坐标</string>
-    <string name="widget_description">快速查看您当前的画廊墙与挂钉定位坐标。</string>
-    <string name="shortcut_new_wall_short">新建墙面</string>
-    <string name="shortcut_new_wall_long">打开墙面库与设计模板</string>
+    <string name="widget_name">HangCraft 钉子坐标</string>
+    <string name="widget_description">快速查看您当前的画廊墙与钉子挂钩坐标。</string>
+    <string name="shortcut_new_wall_short">新墙面</string>
+    <string name="shortcut_new_wall_long">打开墙面库与模板</string>
     <string name="shortcut_calibrate_short">校准</string>
     <string name="shortcut_calibrate_long">打开墙面比例校准器</string>
 
     <string name="dock_wall">墙面</string>
     <string name="dock_frames">相框</string>
-    <string name="dock_hardware">五金</string>
-    <string name="dock_nails">挂钉</string>
+    <string name="dock_hardware">五金件</string>
+    <string name="dock_nails">钉子</string>
     <string name="dock_export">导出</string>
 
     <string name="action_curator">策展人</string>
     <string name="action_calibrate">校准</string>
     <string name="action_add_frame">添加相框</string>
-    <string name="action_pick_art_photo">选择艺术照片</string>
-    <string name="action_replace_art_photo">更改艺术照片</string>
+    <string name="action_pick_art_photo">选择艺术照</string>
+    <string name="action_replace_art_photo">更改艺术照</string>
     <string name="action_share_text">分享清单</string>
-    <string name="action_share_png">设计蓝图 PNG</string>
+    <string name="action_share_png">蓝图 PNG</string>
     <string name="action_export_csv">导出 CSV</string>
-    <string name="action_export_pdf">1:1 打孔定位 PDF</string>
-    <string name="action_export_pdf_pro">1:1 打孔定位 PDF (Pro)</string>
+    <string name="action_export_pdf">1:1 打孔 PDF</string>
+    <string name="action_export_pdf_pro">1:1 打孔 PDF (Pro)</string>
     <string name="action_close">关闭</string>
     <string name="action_apply_calibration">应用比例</string>
     <string name="action_create_wall">创建墙面</string>
@@ -33,8 +33,8 @@
     <string name="title_create_wall">创建新墙面</string>
     <string name="title_camera_calibrator">墙面比例校准器</string>
     <string name="title_ai_curator">Gemini 墙面策展人</string>
-    <string name="title_hangcraft_pro">HangCraft Pro 专业工作室</string>
-    <string name="title_studio_settings">工作室设置与云同步</string>
+    <string name="title_hangcraft_pro">HangCraft Pro 工作室</string>
+    <string name="title_studio_settings">工作室设置与同步</string>
 
     <string name="cd_open_wall_library">打开画廊墙面库</string>
     <string name="cd_settings">打开工作室设置与云同步</string>
@@ -42,4 +42,84 @@
     <string name="cd_zoom_out">缩小墙面画布</string>
     <string name="cd_zoom_reset">重置墙面画布缩放</string>
     <string name="cd_remove_frame">移除所选相框</string>
+    <string name="cd_delete_wall">删除墙面</string>
+
+    <string name="wall_dimensions_format">墙面 %1$s × %2$s</string>
+    <string name="wall_eye_line_format">博物馆视平线: %1$s</string>
+    <string name="wall_width_format">墙面宽度: %1$s</string>
+    <string name="action_reset_57">重置 57英寸</string>
+    <string name="layout_mode_row">57英寸 排列</string>
+    <string name="layout_mode_grid">网格</string>
+    <string name="layout_mode_staircase">阶梯式</string>
+    <string name="layout_mode_staircase_pro">阶梯式 (Pro)</string>
+    <string name="layout_mode_salon">沙龙式</string>
+    <string name="layout_mode_salon_pro">沙龙式 (Pro)</string>
+
+    <string name="frame_dimensions_format">相框宽度: %1$s · 高度: %2$s</string>
+    <string name="frame_mat_format">卡纸边框: %1$s</string>
+    <string name="hardware_uniform_gap_format">统一相框间距: %1$s</string>
+    <string name="hardware_gap_locked">间距已锁定</string>
+    <string name="hardware_gap_free">自由间距</string>
+    <string name="hardware_sawtooth">锯齿挂钩</string>
+    <string name="hardware_wire_sag">钢丝下垂</string>
+    <string name="hardware_dual_dring">双 D 形环</string>
+    <string name="hardware_drop_format">距顶边五金件下垂距离: %1$s</string>
+    <string name="hardware_dring_inset_format">D 形环侧向内缩: %1$s</string>
+
+    <string name="nails_schedule_title">精确钉子挂钩清单</string>
+    <string name="export_preparing">正在准备工作室蓝图…</string>
+    <string name="export_header">分享与打印墙面模板</string>
+
+    <string name="ai_curator_subtitle">Gemini 2.5 Flash 评估房间墙面色调、自然光方向和沙发比例，以建议博物馆卡纸宽度和间距。</string>
+    <string name="ai_pro_feature_title">HangCraft Pro 功能</string>
+    <string name="ai_pro_feature_body">解锁 Gemini 2.5 Flash 墙面点评、1:1 打孔 PDF 以及云同步。</string>
+    <string name="ai_explore_pro">探索 HangCraft Pro</string>
+    <string name="ai_analyze_room_photo">分析房间照片</string>
+    <string name="ai_critique_wall">点评墙面</string>
+    <string name="ai_consulting">正在咨询 Gemini 2.5 Flash 策展人…</string>
+    <string name="ai_suggestion_format">建议卡纸: %1$s · 间距: %2$s · 模式: %3$s</string>
+    <string name="ai_apply_proportions">将比例应用至画布</string>
+
+    <string name="calib_subtitle">将屏幕上的引导对齐到墙上贴的电灯开关面板 (2.75\" × 4.5\") 或 Letter 打印纸。</string>
+    <string name="calib_live_camera_label">实时 CameraX 墙面背景</string>
+    <string name="calib_ref_light_switch">电灯开关 (2.75\")</string>
+    <string name="calib_ref_us_letter">US Letter 纸 (8.5\")</string>
+    <string name="calib_ref_a4">A4 纸 (8.27\")</string>
+    <string name="calib_ref_custom">自定义宽度</string>
+    <string name="calib_custom_width_format">自定义参考宽度: %1$d\"</string>
+    <string name="calib_measured_span_format">测量的参考跨度: %1$d 像素</string>
+
+    <string name="paywall_subtitle">升级以获取 Gemini 2.5 Flash 墙面策展人、1:1 平铺打孔 PDF、阶梯斜坡与沙龙模板、无限墙面以及云同步。</string>
+    <string name="paywall_pending">您的 Google Play 购买正在等待确认。</string>
+    <string name="paywall_best_value">超值首选</string>
+    <string name="paywall_pro_preview_title">离线 / 测试 Pro 预览</string>
+    <string name="paywall_pro_preview_subtitle">无需通过 Play 结算即可预览 Pro PDF 模板和沙龙预设。</string>
+
+    <string name="settings_units_title">度量单位</string>
+    <string name="settings_units_inches">英寸 (in)</string>
+    <string name="settings_units_cm">公制 (cm)</string>
+    <string name="settings_dynamic_color_title">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_subtitle">使工作室界面适应您的壁纸调色板。</string>
+    <string name="settings_pro_preview_title">调试 / 测试 Pro 预览</string>
+    <string name="settings_pro_active">Pro 工作室已激活</string>
+    <string name="settings_free_active">免费层已激活</string>
+    <string name="settings_manage_pro">管理 HangCraft Pro 订阅与终身通行证</string>
+    <string name="settings_cloud_sync_title">多房间云同步（可选）</string>
+    <string name="settings_signed_in_format">已登录: %1$s</string>
+    <string name="settings_cloud_backup">备份</string>
+    <string name="settings_cloud_restore">恢复</string>
+    <string name="settings_sign_out">登出</string>
+    <string name="settings_sign_in_google">使用 Google 登录（可选云备份）</string>
+    <string name="settings_local_json_title">本地 JSON 备份</string>
+    <string name="settings_export_json">导出 JSON</string>
+    <string name="settings_import_json">导入 JSON</string>
+
+    <string name="wall_library_load_preset_title">加载策展模板至当前墙面</string>
+    <string name="preset_triptych">57\" 沙发三联画</string>
+    <string name="preset_salon">沙龙组合</string>
+    <string name="preset_salon_pro">沙龙组合 (Pro)</string>
+    <string name="preset_staircase">阶梯斜坡</string>
+    <string name="preset_staircase_pro">阶梯斜坡 (Pro)</string>
+    <string name="label_wall_name">墙面名称</string>
+    <string name="label_room">房间</string>
 </resources>

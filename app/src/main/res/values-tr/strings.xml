@@ -14,32 +14,112 @@
     <string name="dock_nails">Çiviler</string>
     <string name="dock_export">Dışa Aktar</string>
 
-    <string name="action_curator">Küratör</string>
+    <string name="action_curator">Kuratör</string>
     <string name="action_calibrate">Kalibre Et</string>
     <string name="action_add_frame">Çerçeve Ekle</string>
     <string name="action_pick_art_photo">Sanat Fotoğrafı Seç</string>
     <string name="action_replace_art_photo">Sanat Fotoğrafını Değiştir</string>
-    <string name="action_share_text">Listeyi Paylaş</string>
+    <string name="action_share_text">Kontrol Listesini Paylaş</string>
     <string name="action_share_png">Taslak PNG</string>
     <string name="action_export_csv">CSV Dışa Aktar</string>
-    <string name="action_export_pdf">1:1 Delme PDF\'si</string>
-    <string name="action_export_pdf_pro">1:1 Delme PDF\'si (Pro)</string>
+    <string name="action_export_pdf">1:1 Delme PDF\'i</string>
+    <string name="action_export_pdf_pro">1:1 Delme PDF\'i (Pro)</string>
     <string name="action_close">Kapat</string>
     <string name="action_apply_calibration">Ölçeği Uygula</string>
     <string name="action_create_wall">Duvar Oluştur</string>
     <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
 
-    <string name="title_wall_library">Galeri Duvar Kitaplığı</string>
+    <string name="title_wall_library">Galeri Duvarı Kitaplığı</string>
     <string name="title_create_wall">Yeni Duvar Oluştur</string>
     <string name="title_camera_calibrator">Duvar Ölçek Kalibratörü</string>
     <string name="title_ai_curator">Gemini Duvar Küratörü</string>
-    <string name="title_hangcraft_pro">HangCraft Pro Stüdyo</string>
+    <string name="title_hangcraft_pro">HangCraft Pro Stüdyosu</string>
     <string name="title_studio_settings">Stüdyo Ayarları ve Senkronizasyon</string>
 
-    <string name="cd_open_wall_library">Galeri duvar kitaplığını aç</string>
+    <string name="cd_open_wall_library">Galeri duvarı kitaplığını aç</string>
     <string name="cd_settings">Stüdyo ayarlarını ve bulut senkronizasyonunu aç</string>
     <string name="cd_zoom_in">Duvar tuvalini yakınlaştır</string>
     <string name="cd_zoom_out">Duvar tuvalini uzaklaştır</string>
     <string name="cd_zoom_reset">Duvar tuvali yakınlaştırmasını sıfırla</string>
     <string name="cd_remove_frame">Seçilen çerçeveyi kaldır</string>
+    <string name="cd_delete_wall">Duvarı sil</string>
+
+    <string name="wall_dimensions_format">Duvar %1$s × %2$s</string>
+    <string name="wall_eye_line_format">Müze Göz Hizası: %1$s</string>
+    <string name="wall_width_format">Duvar Genişliği: %1$s</string>
+    <string name="action_reset_57">57\" Sıfırla</string>
+    <string name="layout_mode_row">57\" Sıra</string>
+    <string name="layout_mode_grid">Izgara</string>
+    <string name="layout_mode_staircase">Merdiven</string>
+    <string name="layout_mode_staircase_pro">Merdiven (Pro)</string>
+    <string name="layout_mode_salon">Salon</string>
+    <string name="layout_mode_salon_pro">Salon (Pro)</string>
+
+    <string name="frame_dimensions_format">Çerçeve Genişliği: %1$s · Yükseklik: %2$s</string>
+    <string name="frame_mat_format">Paspartu Kenarlığı: %1$s</string>
+    <string name="hardware_uniform_gap_format">Üniform Çerçeve Arası Boşluk: %1$s</string>
+    <string name="hardware_gap_locked">Boşluk Kilitli</string>
+    <string name="hardware_gap_free">Serbest</string>
+    <string name="hardware_sawtooth">Testere Dişi</string>
+    <string name="hardware_wire_sag">Tel Sarkması</string>
+    <string name="hardware_dual_dring">Çift D-Halka</string>
+    <string name="hardware_drop_format">Üst Kenardan Donanım Düşüşü: %1$s</string>
+    <string name="hardware_dring_inset_format">D-Halka Yan Girintisi: %1$s</string>
+
+    <string name="nails_schedule_title">Kesin Çivi ve Kanca Listesi</string>
+    <string name="export_preparing">Stüdyo tasarımı hazırlanıyor…</string>
+    <string name="export_header">Duvar Şablonlarını Paylaş ve Yazdır</string>
+
+    <string name="ai_curator_subtitle">Gemini 2.5 Flash, paspartu genişliklerini ve boşlukları önermek için duvar tonunu, gün ışığı yönünü ve kanepe ölçeğini değerlendirir.</string>
+    <string name="ai_pro_feature_title">HangCraft Pro Özelliği</string>
+    <string name="ai_pro_feature_body">Gemini 2.5 Flash Duvar Eleştirisini, 1:1 Delme PDF\'lerini ve Bulut Senkronizasyonunu Açın.</string>
+    <string name="ai_explore_pro">HangCraft Pro\'yu Keşfet</string>
+    <string name="ai_analyze_room_photo">Oda Fotoğrafını Analiz Et</string>
+    <string name="ai_critique_wall">Duvarı Eleştir</string>
+    <string name="ai_consulting">Gemini 2.5 Flash Küratörüne danışılıyor…</string>
+    <string name="ai_suggestion_format">Önerilen Paspartu: %1$s · Boşluk: %2$s · Mod: %3$s</string>
+    <string name="ai_apply_proportions">Oranları Tuvale Uygula</string>
+
+    <string name="calib_subtitle">Ekrandaki kılavuzu duvarınızdaki bir ışık anahtarı plakasına (2.75\" × 4.5\") veya yapıştırılmış Letter kağıdına hizalayın.</string>
+    <string name="calib_live_camera_label">Canlı CameraX Duvar Arka Planı</string>
+    <string name="calib_ref_light_switch">Işık Anahtarı (2.75\")</string>
+    <string name="calib_ref_us_letter">US Letter (8.5\")</string>
+    <string name="calib_ref_a4">A4 Sayfa (8.27\")</string>
+    <string name="calib_ref_custom">Özel Genişlik</string>
+    <string name="calib_custom_width_format">Özel Referans Genişliği: %1$d\"</string>
+    <string name="calib_measured_span_format">Ölçülen Referans Açıklığı: %1$d px</string>
+
+    <string name="paywall_subtitle">Gemini 2.5 Flash Duvar Küratörü, 1:1 Döşenmiş Delme PDF\'leri, Merdiven ve Salon şablonları, Sınırsız Duvarlar ve Bulut Senkronizasyonu için yükseltin.</string>
+    <string name="paywall_pending">Google Play satın alımınız onay bekliyor.</string>
+    <string name="paywall_best_value">EN İYİ DEĞER</string>
+    <string name="paywall_pro_preview_title">Çevrimdışı / Test Pro Önizlemesi</string>
+    <string name="paywall_pro_preview_subtitle">Google Play ödemesi olmadan Pro PDF şablonlarını ve Salon ön ayarlarını önizleyin.</string>
+
+    <string name="settings_units_title">Ölçü Birimleri</string>
+    <string name="settings_units_inches">İnç (in)</string>
+    <string name="settings_units_cm">Metrik (cm)</string>
+    <string name="settings_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_subtitle">Stüdyo yüzeylerini duvar kağıdı paletinize uyarlayın.</string>
+    <string name="settings_pro_preview_title">Hata Ayıklama / Pro Önizleme Testi</string>
+    <string name="settings_pro_active">Pro Stüdyo aktif</string>
+    <string name="settings_free_active">Ücretsiz katman aktif</string>
+    <string name="settings_manage_pro">HangCraft Pro Aboneliğini ve Ömür Boyu Geçişi Yönet</string>
+    <string name="settings_cloud_sync_title">Çok Odalı Bulut Senkronizasyonu (İsteğe Bağlı)</string>
+    <string name="settings_signed_in_format">Oturum açıldı: %1$s</string>
+    <string name="settings_cloud_backup">Yedekle</string>
+    <string name="settings_cloud_restore">Geri Yükle</string>
+    <string name="settings_sign_out">Oturumu Kapat</string>
+    <string name="settings_sign_in_google">Google ile Oturum Aç (İsteğe Bağlı Bulut Yedeği)</string>
+    <string name="settings_local_json_title">Yerel JSON Yedeği</string>
+    <string name="settings_export_json">JSON Dışa Aktar</string>
+    <string name="settings_import_json">JSON İçe Aktar</string>
+
+    <string name="wall_library_load_preset_title">Kuratör Şablonunu Mevcut Duvara Yükle</string>
+    <string name="preset_triptych">57\" Kanepe Üçlemesi</string>
+    <string name="preset_salon">Salon Kümesi</string>
+    <string name="preset_salon_pro">Salon Kümesi (Pro)</string>
+    <string name="preset_staircase">Merdiven Rampa Düzeni</string>
+    <string name="preset_staircase_pro">Merdiven Rampa Düzeni (Pro)</string>
+    <string name="label_wall_name">Duvar Adı</string>
+    <string name="label_room">Oda</string>
 </resources>

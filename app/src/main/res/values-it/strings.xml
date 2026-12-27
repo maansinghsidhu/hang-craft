@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">HangCraft</string>
-    <string name="widget_name">Coordinate Chiodi HangCraft</string>
-    <string name="widget_description">Vista rapida della tua parete galleria attiva e coordinate dei chiodi.</string>
-    <string name="shortcut_new_wall_short">Nuova Parete</string>
+    <string name="widget_name">Coordinate chiodi HangCraft</string>
+    <string name="widget_description">Vista rapida della tua parete galleria attiva e delle coordinate dei ganci per chiodi.</string>
+    <string name="shortcut_new_wall_short">Nuova parete</string>
     <string name="shortcut_new_wall_long">Apri libreria pareti e modelli</string>
     <string name="shortcut_calibrate_short">Calibra</string>
-    <string name="shortcut_calibrate_long">Apri calibratore scala parete</string>
+    <string name="shortcut_calibrate_long">Apri calibro scala parete</string>
 
     <string name="dock_wall">Parete</string>
     <string name="dock_frames">Cornici</string>
@@ -16,30 +16,110 @@
 
     <string name="action_curator">Curatore</string>
     <string name="action_calibrate">Calibra</string>
-    <string name="action_add_frame">Aggiungi Cornice</string>
-    <string name="action_pick_art_photo">Scegli Foto d\'Arte</string>
-    <string name="action_replace_art_photo">Cambia Foto d\'Arte</string>
-    <string name="action_share_text">Condividi Lista</string>
+    <string name="action_add_frame">Aggiungi cornice</string>
+    <string name="action_pick_art_photo">Scegli foto d\'arte</string>
+    <string name="action_replace_art_photo">Cambia foto d\'arte</string>
+    <string name="action_share_text">Condividi lista</string>
     <string name="action_share_png">Progetto PNG</string>
     <string name="action_export_csv">Esporta CSV</string>
-    <string name="action_export_pdf">PDF Foratura 1:1</string>
-    <string name="action_export_pdf_pro">PDF Foratura 1:1 (Pro)</string>
+    <string name="action_export_pdf">PDF foratura 1:1</string>
+    <string name="action_export_pdf_pro">PDF foratura 1:1 (Pro)</string>
     <string name="action_close">Chiudi</string>
-    <string name="action_apply_calibration">Applica Scala</string>
-    <string name="action_create_wall">Crea Parete</string>
-    <string name="action_restore_purchases">Ripristina Acquisti</string>
+    <string name="action_apply_calibration">Applica scala</string>
+    <string name="action_create_wall">Crea parete</string>
+    <string name="action_restore_purchases">Ripristina acquisti</string>
 
-    <string name="title_wall_library">Libreria Pareti Galleria</string>
-    <string name="title_create_wall">Crea Nuova Parete</string>
-    <string name="title_camera_calibrator">Calibratore Scala Parete</string>
-    <string name="title_ai_curator">Curatore Pareti Gemini</string>
+    <string name="title_wall_library">Libreria pareti galleria</string>
+    <string name="title_create_wall">Crea nuova parete</string>
+    <string name="title_camera_calibrator">Calibro scala parete</string>
+    <string name="title_ai_curator">Curatore pareti Gemini</string>
     <string name="title_hangcraft_pro">Studio HangCraft Pro</string>
-    <string name="title_studio_settings">Impostazioni e Sincronizzazione</string>
+    <string name="title_studio_settings">Impostazioni studio &amp; Sincronizzazione</string>
 
     <string name="cd_open_wall_library">Apri libreria pareti galleria</string>
-    <string name="cd_settings">Apri impostazioni e sync cloud</string>
+    <string name="cd_settings">Apri impostazioni studio e sincronizzazione cloud</string>
     <string name="cd_zoom_in">Ingrandisci tela parete</string>
-    <string name="cd_zoom_out">Riduci tela parete</string>
-    <string name="cd_zoom_reset">Reimposta zoom tela</string>
+    <string name="cd_zoom_out">Rimpicciolisci tela parete</string>
+    <string name="cd_zoom_reset">Reimposta zoom tela parete</string>
     <string name="cd_remove_frame">Rimuovi cornice selezionata</string>
+    <string name="cd_delete_wall">Elimina parete</string>
+
+    <string name="wall_dimensions_format">Parete %1$s × %2$s</string>
+    <string name="wall_eye_line_format">Linea di vista museale: %1$s</string>
+    <string name="wall_width_format">Larghezza parete: %1$s</string>
+    <string name="action_reset_57">Reimposta 57\"</string>
+    <string name="layout_mode_row">Fila da 57\"</string>
+    <string name="layout_mode_grid">Griglia</string>
+    <string name="layout_mode_staircase">Scala</string>
+    <string name="layout_mode_staircase_pro">Scala (Pro)</string>
+    <string name="layout_mode_salon">Salone</string>
+    <string name="layout_mode_salon_pro">Salone (Pro)</string>
+
+    <string name="frame_dimensions_format">Larghezza cornice: %1$s · Altezza: %2$s</string>
+    <string name="frame_mat_format">Margine passe-partout: %1$s</string>
+    <string name="hardware_uniform_gap_format">Spaziatura uniforme tra cornici: %1$s</string>
+    <string name="hardware_gap_locked">Spaziatura bloccata</string>
+    <string name="hardware_gap_free">Libera</string>
+    <string name="hardware_sawtooth">A denti di sega</string>
+    <string name="hardware_wire_sag">Allentamento filo</string>
+    <string name="hardware_dual_dring">Doppio anello a D</string>
+    <string name="hardware_drop_format">Abbassamento ferramenta dal bordo superiore: %1$s</string>
+    <string name="hardware_dring_inset_format">Rientranza laterale anello a D: %1$s</string>
+
+    <string name="nails_schedule_title">Programma esatto chiodi e ganci</string>
+    <string name="export_preparing">Preparazione progetto studio…</string>
+    <string name="export_header">Condividi &amp; Stampa modelli parete</string>
+
+    <string name="ai_curator_subtitle">Gemini 2.5 Flash valuta il tono della parete, la direzione della luce naturale e la scala del divano per suggerire larghezze dei passe-partout e spaziatura.</string>
+    <string name="ai_pro_feature_title">Funzione HangCraft Pro</string>
+    <string name="ai_pro_feature_body">Sblocca la critica pareti di Gemini 2.5 Flash, PDF di foratura 1:1 e sincronizzazione cloud.</string>
+    <string name="ai_explore_pro">Esplora HangCraft Pro</string>
+    <string name="ai_analyze_room_photo">Analizza foto stanza</string>
+    <string name="ai_critique_wall">Critica parete</string>
+    <string name="ai_consulting">Consultazione curatore Gemini 2.5 Flash…</string>
+    <string name="ai_suggestion_format">Passe-partout suggerito: %1$s · Spaziatura: %2$s · Modalità: %3$s</string>
+    <string name="ai_apply_proportions">Applica proporzioni alla tela</string>
+
+    <string name="calib_subtitle">Allinea la guida sullo schermo con una placca interruttore luce (2.75\" × 4.5\") o un foglio Letter attaccato alla parete.</string>
+    <string name="calib_live_camera_label">Sfondo parete CameraX in tempo reale</string>
+    <string name="calib_ref_light_switch">Interruttore luce (2.75\")</string>
+    <string name="calib_ref_us_letter">US Letter (8.5\")</string>
+    <string name="calib_ref_a4">Foglio A4 (8.27\")</string>
+    <string name="calib_ref_custom">Larghezza personalizzata</string>
+    <string name="calib_custom_width_format">Larghezza di riferimento personalizzata: %1$d\"</string>
+    <string name="calib_measured_span_format">Intervallo di riferimento misurato: %1$d px</string>
+
+    <string name="paywall_subtitle">Aggiorna per il Curatore pareti Gemini 2.5 Flash, PDF di foratura affiancati 1:1, modelli scala e salone, pareti illimitate e sincronizzazione cloud.</string>
+    <string name="paywall_pending">Il tuo acquisto su Google Play è in attesa di conferma.</string>
+    <string name="paywall_best_value">MIGLIOR VALORE</string>
+    <string name="paywall_pro_preview_title">Anteprima Pro offline / di prova</string>
+    <string name="paywall_pro_preview_subtitle">Prova i modelli PDF Pro e le impostazioni predefinite del salone senza checkout Google Play.</string>
+
+    <string name="settings_units_title">Unità di misura</string>
+    <string name="settings_units_inches">Pollici (in)</string>
+    <string name="settings_units_cm">Metrico (cm)</string>
+    <string name="settings_dynamic_color_title">Colore dinamico Material You</string>
+    <string name="settings_dynamic_color_subtitle">Adatta le superfici dello studio alla tavolozza del tuo sfondo.</string>
+    <string name="settings_pro_preview_title">Debug / Test anteprima Pro</string>
+    <string name="settings_pro_active">Studio Pro attivo</string>
+    <string name="settings_free_active">Livello gratuito attivo</string>
+    <string name="settings_manage_pro">Gestisci abbonamento HangCraft Pro &amp; Pass a vita</string>
+    <string name="settings_cloud_sync_title">Sincronizzazione cloud multi-stanza (Opzionale)</string>
+    <string name="settings_signed_in_format">Accesso effettuato come: %1$s</string>
+    <string name="settings_cloud_backup">Backup</string>
+    <string name="settings_cloud_restore">Ripristina</string>
+    <string name="settings_sign_out">Disconnetti</string>
+    <string name="settings_sign_in_google">Accedi con Google (Backup cloud opzionale)</string>
+    <string name="settings_local_json_title">Backup JSON locale</string>
+    <string name="settings_export_json">Esporta JSON</string>
+    <string name="settings_import_json">Importa JSON</string>
+
+    <string name="wall_library_load_preset_title">Carica modello curato sulla parete corrente</string>
+    <string name="preset_triptych">Trittico divano 57\"</string>
+    <string name="preset_salon">Composizione salone</string>
+    <string name="preset_salon_pro">Composizione salone (Pro)</string>
+    <string name="preset_staircase">Disposizione su scala</string>
+    <string name="preset_staircase_pro">Disposizione su scala (Pro)</string>
+    <string name="label_wall_name">Nome parete</string>
+    <string name="label_room">Stanza</string>
 </resources>

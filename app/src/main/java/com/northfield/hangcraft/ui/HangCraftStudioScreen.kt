@@ -425,6 +425,7 @@ private fun CuratorialStudioTopBar(
                             style = HangCraftMonoMetricStyle,
                             color = MaterialTheme.colorScheme.secondary,
                             maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }

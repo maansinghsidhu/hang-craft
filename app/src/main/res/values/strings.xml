@@ -42,4 +42,84 @@
     <string name="cd_zoom_out">Zoom out wall canvas</string>
     <string name="cd_zoom_reset">Reset wall canvas zoom</string>
     <string name="cd_remove_frame">Remove selected frame</string>
+    <string name="cd_delete_wall">Delete wall</string>
+
+    <string name="wall_dimensions_format">Wall %1$s × %2$s</string>
+    <string name="wall_eye_line_format">Museum Eye-Line: %1$s</string>
+    <string name="wall_width_format">Wall Width: %1$s</string>
+    <string name="action_reset_57">Reset 57\"</string>
+    <string name="layout_mode_row">57\" Row</string>
+    <string name="layout_mode_grid">Grid</string>
+    <string name="layout_mode_staircase">Staircase</string>
+    <string name="layout_mode_staircase_pro">Staircase (Pro)</string>
+    <string name="layout_mode_salon">Salon</string>
+    <string name="layout_mode_salon_pro">Salon (Pro)</string>
+
+    <string name="frame_dimensions_format">Frame Width: %1$s · Height: %2$s</string>
+    <string name="frame_mat_format">Mat Border: %1$s</string>
+    <string name="hardware_uniform_gap_format">Uniform Inter-Frame Gap: %1$s</string>
+    <string name="hardware_gap_locked">Gap Locked</string>
+    <string name="hardware_gap_free">Free</string>
+    <string name="hardware_sawtooth">Sawtooth</string>
+    <string name="hardware_wire_sag">Wire Sag</string>
+    <string name="hardware_dual_dring">Dual D-Ring</string>
+    <string name="hardware_drop_format">Hardware Drop From Top Edge: %1$s</string>
+    <string name="hardware_dring_inset_format">D-Ring Side Inset: %1$s</string>
+
+    <string name="nails_schedule_title">Exact Nail-Hook Schedule</string>
+    <string name="export_preparing">Preparing studio blueprint…</string>
+    <string name="export_header">Share &amp; Print Wall Templates</string>
+
+    <string name="ai_curator_subtitle">Gemini 2.5 Flash evaluates room wall tone, daylight direction, and sofa scale to suggest museum mat widths and spacing.</string>
+    <string name="ai_pro_feature_title">HangCraft Pro Feature</string>
+    <string name="ai_pro_feature_body">Unlock Gemini 2.5 Flash Wall Critique, 1:1 Drilling PDFs, and Cloud Sync.</string>
+    <string name="ai_explore_pro">Explore HangCraft Pro</string>
+    <string name="ai_analyze_room_photo">Analyze Room Photo</string>
+    <string name="ai_critique_wall">Critique Wall</string>
+    <string name="ai_consulting">Consulting Gemini 2.5 Flash Curator…</string>
+    <string name="ai_suggestion_format">Suggested Mat: %1$s · Gap: %2$s · Mode: %3$s</string>
+    <string name="ai_apply_proportions">Apply Proportions to Canvas</string>
+
+    <string name="calib_subtitle">Match the on-screen guide to a light switch plate (2.75\" × 4.5\") or Letter paper taped on your wall.</string>
+    <string name="calib_live_camera_label">Live CameraX Wall Backdrop</string>
+    <string name="calib_ref_light_switch">Light Switch (2.75\")</string>
+    <string name="calib_ref_us_letter">US Letter (8.5\")</string>
+    <string name="calib_ref_a4">A4 Sheet (8.27\")</string>
+    <string name="calib_ref_custom">Custom Width</string>
+    <string name="calib_custom_width_format">Custom Reference Width: %1$d\"</string>
+    <string name="calib_measured_span_format">Measured Reference Span: %1$d px</string>
+
+    <string name="paywall_subtitle">Upgrade for Gemini 2.5 Flash Wall Curator, 1:1 Tiled Drilling PDFs, Staircase Rake &amp; Salon Templates, Unlimited Walls, and Cloud Sync.</string>
+    <string name="paywall_pending">Your Google Play purchase is pending confirmation.</string>
+    <string name="paywall_best_value">BEST VALUE</string>
+    <string name="paywall_pro_preview_title">Offline / Test Pro Preview</string>
+    <string name="paywall_pro_preview_subtitle">Preview Pro PDF templates &amp; Salon presets without Play checkout.</string>
+
+    <string name="settings_units_title">Measurement Units</string>
+    <string name="settings_units_inches">Inches (in)</string>
+    <string name="settings_units_cm">Metric (cm)</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_subtitle">Adapt studio surfaces to your wallpaper palette.</string>
+    <string name="settings_pro_preview_title">Debug / Test Pro Preview</string>
+    <string name="settings_pro_active">Pro Studio active</string>
+    <string name="settings_free_active">Free tier active</string>
+    <string name="settings_manage_pro">Manage HangCraft Pro Subscription &amp; Lifetime Pass</string>
+    <string name="settings_cloud_sync_title">Multi-Room Cloud Sync (Optional)</string>
+    <string name="settings_signed_in_format">Signed in: %1$s</string>
+    <string name="settings_cloud_backup">Backup</string>
+    <string name="settings_cloud_restore">Restore</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sign_in_google">Sign In with Google (Optional Cloud Backup)</string>
+    <string name="settings_local_json_title">Local JSON Backup</string>
+    <string name="settings_export_json">Export JSON</string>
+    <string name="settings_import_json">Import JSON</string>
+
+    <string name="wall_library_load_preset_title">Load Curatorial Template onto Current Wall</string>
+    <string name="preset_triptych">57\" Sofa Triptych</string>
+    <string name="preset_salon">Salon Cluster</string>
+    <string name="preset_salon_pro">Salon Cluster (Pro)</string>
+    <string name="preset_staircase">Staircase Rake</string>
+    <string name="preset_staircase_pro">Staircase Rake (Pro)</string>
+    <string name="label_wall_name">Wall Name</string>
+    <string name="label_room">Room</string>
 </resources>

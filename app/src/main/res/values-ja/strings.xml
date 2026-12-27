@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">HangCraft</string>
-    <string name="widget_name">HangCraft 釘フック座標</string>
-    <string name="widget_description">ギャラリー壁と釘フック座標のクイックビュー。</string>
+    <string name="widget_name">HangCraft ネイル座標</string>
+    <string name="widget_description">アクティブなギャラリーウォールと釘フックの座標をすばやく表示します。</string>
     <string name="shortcut_new_wall_short">新しい壁</string>
-    <string name="shortcut_new_wall_long">壁ライブラリとテンプレートを開く</string>
+    <string name="shortcut_new_wall_long">壁のライブラリとテンプレートを開く</string>
     <string name="shortcut_calibrate_short">校正</string>
     <string name="shortcut_calibrate_long">壁スケール校正ツールを開く</string>
 
     <string name="dock_wall">壁</string>
-    <string name="dock_frames">額縁</string>
-    <string name="dock_hardware">金具</string>
+    <string name="dock_frames">フレーム</string>
+    <string name="dock_hardware">ハードウェア</string>
     <string name="dock_nails">釘</string>
     <string name="dock_export">エクスポート</string>
 
     <string name="action_curator">キュレーター</string>
     <string name="action_calibrate">校正</string>
-    <string name="action_add_frame">額縁を追加</string>
+    <string name="action_add_frame">フレームを追加</string>
     <string name="action_pick_art_photo">アート写真を選択</string>
     <string name="action_replace_art_photo">アート写真を変更</string>
-    <string name="action_share_text">リストを共有</string>
-    <string name="action_share_png">図面 PNG</string>
+    <string name="action_share_text">チェックリストを共有</string>
+    <string name="action_share_png">設計図 PNG</string>
     <string name="action_export_csv">CSV エクスポート</string>
     <string name="action_export_pdf">1:1 ドリル PDF</string>
     <string name="action_export_pdf_pro">1:1 ドリル PDF (Pro)</string>
@@ -29,17 +29,97 @@
     <string name="action_create_wall">壁を作成</string>
     <string name="action_restore_purchases">購入を復元</string>
 
-    <string name="title_wall_library">ギャラリー壁ライブラリ</string>
+    <string name="title_wall_library">ギャラリーウォールライブラリ</string>
     <string name="title_create_wall">新しい壁を作成</string>
-    <string name="title_camera_calibrator">壁スケール校正</string>
-    <string name="title_ai_curator">Gemini 壁キュレーター</string>
+    <string name="title_camera_calibrator">壁スケール校正ツール</string>
+    <string name="title_ai_curator">Gemini ウォールキュレーター</string>
     <string name="title_hangcraft_pro">HangCraft Pro スタジオ</string>
     <string name="title_studio_settings">スタジオ設定と同期</string>
 
-    <string name="cd_open_wall_library">ギャラリー壁ライブラリを開く</string>
+    <string name="cd_open_wall_library">ギャラリーウォールライブラリを開く</string>
     <string name="cd_settings">スタジオ設定とクラウド同期を開く</string>
-    <string name="cd_zoom_in">壁キャンバスを拡大</string>
-    <string name="cd_zoom_out">壁キャンバスを縮小</string>
-    <string name="cd_zoom_reset">壁キャンバスのズームをリセット</string>
-    <string name="cd_remove_frame">選択した額縁を削除</string>
+    <string name="cd_zoom_in">ウォールキャンバスを拡大</string>
+    <string name="cd_zoom_out">ウォールキャンバスを縮小</string>
+    <string name="cd_zoom_reset">ウォールキャンバスのズームをリセット</string>
+    <string name="cd_remove_frame">選択したフレームを削除</string>
+    <string name="cd_delete_wall">壁を削除</string>
+
+    <string name="wall_dimensions_format">壁 %1$s × %2$s</string>
+    <string name="wall_eye_line_format">ミュージアムアイライン: %1$s</string>
+    <string name="wall_width_format">壁の幅: %1$s</string>
+    <string name="action_reset_57">57インチにリセット</string>
+    <string name="layout_mode_row">57インチ 行</string>
+    <string name="layout_mode_grid">グリッド</string>
+    <string name="layout_mode_staircase">階段</string>
+    <string name="layout_mode_staircase_pro">階段 (Pro)</string>
+    <string name="layout_mode_salon">サロン</string>
+    <string name="layout_mode_salon_pro">サロン (Pro)</string>
+
+    <string name="frame_dimensions_format">フレーム幅: %1$s · 高さ: %2$s</string>
+    <string name="frame_mat_format">マットボーダー: %1$s</string>
+    <string name="hardware_uniform_gap_format">均一なフレーム間隔: %1$s</string>
+    <string name="hardware_gap_locked">間隔ロック</string>
+    <string name="hardware_gap_free">フリー</string>
+    <string name="hardware_sawtooth">ソートゥース</string>
+    <string name="hardware_wire_sag">ワイヤーたるみ</string>
+    <string name="hardware_dual_dring">デュアル Dリング</string>
+    <string name="hardware_drop_format">上端からのハードウェアドロップ: %1$s</string>
+    <string name="hardware_dring_inset_format">Dリングサイドインセット: %1$s</string>
+
+    <string name="nails_schedule_title">正確な釘・フック計画</string>
+    <string name="export_preparing">スタジオ設計図を準備中…</string>
+    <string name="export_header">壁テンプレートの共有と印刷</string>
+
+    <string name="ai_curator_subtitle">Gemini 2.5 Flash が部屋の壁の色調、自然光の方向、ソファのスケールを評価し、ミュージアムマットの幅と間隔を提案します。</string>
+    <string name="ai_pro_feature_title">HangCraft Pro 機能</string>
+    <string name="ai_pro_feature_body">Gemini 2.5 Flash ウォール批評、1:1 ドリル PDF、およびクラウド同期のロックを解除します。</string>
+    <string name="ai_explore_pro">HangCraft Pro を探索</string>
+    <string name="ai_analyze_room_photo">部屋の写真を分析</string>
+    <string name="ai_critique_wall">壁を批評</string>
+    <string name="ai_consulting">Gemini 2.5 Flash キュレーターに相談中…</string>
+    <string name="ai_suggestion_format">推奨マット: %1$s · 間隔: %2$s · モード: %3$s</string>
+    <string name="ai_apply_proportions">プロパティをキャンバスに適用</string>
+
+    <string name="calib_subtitle">オンスクリーンのガイドを、壁に貼ったライトスイッチプレート (2.75\" × 4.5\") またはレター用紙に合わせます。</string>
+    <string name="calib_live_camera_label">ライブ CameraX 壁背景</string>
+    <string name="calib_ref_light_switch">ライトスイッチ (2.75\")</string>
+    <string name="calib_ref_us_letter">US レター (8.5\")</string>
+    <string name="calib_ref_a4">A4 用紙 (8.27\")</string>
+    <string name="calib_ref_custom">カスタム幅</string>
+    <string name="calib_custom_width_format">カスタム基準幅: %1$d\"</string>
+    <string name="calib_measured_span_format">測定された基準スパン: %1$d px</string>
+
+    <string name="paywall_subtitle">Gemini 2.5 Flash ウォールキュレーター、1:1 タイル状ドリル PDF、階段勾配 &amp; サロンテンプレート、無制限の壁、およびクラウド同期のためにアップグレードします。</string>
+    <string name="paywall_pending">Google Play の購入確認待ちです。</string>
+    <string name="paywall_best_value">ベストバリュー</string>
+    <string name="paywall_pro_preview_title">オフライン / テスト Pro プレビュー</string>
+    <string name="paywall_pro_preview_subtitle">Play 決済なしで Pro PDF テンプレートとサロンのプリセットをプレビューします。</string>
+
+    <string name="settings_units_title">測定単位</string>
+    <string name="settings_units_inches">インチ (in)</string>
+    <string name="settings_units_cm">メートル法 (cm)</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">スタジオの表面を壁紙のパレットに適応させます。</string>
+    <string name="settings_pro_preview_title">デバッグ / テスト Pro プレビュー</string>
+    <string name="settings_pro_active">Pro スタジオ有効</string>
+    <string name="settings_free_active">無料ティア有効</string>
+    <string name="settings_manage_pro">HangCraft Pro サブスクリプション &amp; 永続パスの管理</string>
+    <string name="settings_cloud_sync_title">マルチ・ルーム クラウド同期 (オプション)</string>
+    <string name="settings_signed_in_format">サインイン済み: %1$s</string>
+    <string name="settings_cloud_backup">バックアップ</string>
+    <string name="settings_cloud_restore">復元</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_sign_in_google">Google でサインイン (オプションのクラウドバックアップ)</string>
+    <string name="settings_local_json_title">ローカル JSON バックアップ</string>
+    <string name="settings_export_json">JSON をエクスポート</string>
+    <string name="settings_import_json">JSON をインポート</string>
+
+    <string name="wall_library_load_preset_title">キュラトリアルテンプレートを現在の壁に読み込む</string>
+    <string name="preset_triptych">57インチ ソファ三連画</string>
+    <string name="preset_salon">サロンクラスター</string>
+    <string name="preset_salon_pro">サロンクラスター (Pro)</string>
+    <string name="preset_staircase">階段勾配</string>
+    <string name="preset_staircase_pro">階段勾配 (Pro)</string>
+    <string name="label_wall_name">壁の名前</string>
+    <string name="label_room">部屋</string>
 </resources>

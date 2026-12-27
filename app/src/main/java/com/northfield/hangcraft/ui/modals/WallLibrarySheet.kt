@@ -33,19 +33,26 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.hangcraft.R
 import com.northfield.hangcraft.domain.WallLayoutMode
 import com.northfield.hangcraft.ui.StudioUiState
 import com.northfield.hangcraft.ui.theme.HangCraftMonoMetricStyle
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(
+    ExperimentalMaterial3Api::class,
+    ExperimentalLayoutApi::class,
+    ExperimentalComposeUiApi::class,
+)
 @Composable
 fun WallLibrarySheet(
     state: StudioUiState,
@@ -55,13 +62,15 @@ fun WallLibrarySheet(
     onLoadPreset: (WallLayoutMode) -> Unit,
     onDeleteWall: (String) -> Unit,
 ) {
-    var newName by remember { mutableStateOf("") }
-    var newRoom by remember { mutableStateOf("Living Room") }
-    var selectedMode by remember { mutableStateOf(WallLayoutMode.EYE_LEVEL_ROW) }
+    var newName by rememberSaveable { mutableStateOf("") }
+    var newRoom by rememberSaveable { mutableStateOf("Living Room") }
+    var selectedMode by rememberSaveable { mutableStateOf(WallLayoutMode.EYE_LEVEL_ROW) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        modifier = Modifier.testTag("wall_library_sheet"),
+        modifier = Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("wall_library_sheet"),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -111,7 +120,10 @@ fun WallLibrarySheet(
                                 onClick = { onDeleteWall(wall.id) },
                                 modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
                             ) {
-                                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete wall")
+                                Icon(
+                                    Icons.Outlined.DeleteOutline,
+                                    contentDescription = stringResource(R.string.cd_delete_wall),
+                                )
                             }
                         }
                     }
@@ -120,7 +132,7 @@ fun WallLibrarySheet(
 
             HorizontalDivider()
             Text(
-                text = "Load Curatorial Template onto Current Wall",
+                text = stringResource(R.string.wall_library_load_preset_title),
                 style = MaterialTheme.typography.titleSmall,
             )
             FlowRow(
@@ -133,7 +145,7 @@ fun WallLibrarySheet(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("preset_triptych_button"),
                 ) {
-                    Text("57\" Sofa Triptych")
+                    Text(stringResource(R.string.preset_triptych))
                 }
                 OutlinedButton(
                     onClick = { onLoadPreset(WallLayoutMode.SALON_CLUSTER) },
@@ -141,7 +153,11 @@ fun WallLibrarySheet(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("preset_salon_button"),
                 ) {
-                    Text(if (state.isProUnlocked) "Salon Cluster" else "Salon Cluster (Pro)")
+                    Text(
+                        stringResource(
+                            if (state.isProUnlocked) R.string.preset_salon else R.string.preset_salon_pro,
+                        ),
+                    )
                 }
                 OutlinedButton(
                     onClick = { onLoadPreset(WallLayoutMode.STAIRCASE_RAKE) },
@@ -149,7 +165,11 @@ fun WallLibrarySheet(
                         .sizeIn(minHeight = 48.dp)
                         .testTag("preset_staircase_button"),
                 ) {
-                    Text(if (state.isProUnlocked) "Staircase Rake" else "Staircase Rake (Pro)")
+                    Text(
+                        stringResource(
+                            if (state.isProUnlocked) R.string.preset_staircase else R.string.preset_staircase_pro,
+                        ),
+                    )
                 }
             }
 
@@ -161,7 +181,7 @@ fun WallLibrarySheet(
             OutlinedTextField(
                 value = newName,
                 onValueChange = { newName = it },
-                label = { Text("Wall Name") },
+                label = { Text(stringResource(R.string.label_wall_name)) },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -170,7 +190,7 @@ fun WallLibrarySheet(
             OutlinedTextField(
                 value = newRoom,
                 onValueChange = { newRoom = it },
-                label = { Text("Room") },
+                label = { Text(stringResource(R.string.label_room)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )

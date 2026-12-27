@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">HangCraft</string>
     <string name="widget_name">HangCraft Nagelkoordinaten</string>
-    <string name="widget_description">Schnellansicht Ihrer aktiven Galeriewand und Nagelkoordinaten.</string>
+    <string name="widget_description">Schnellansicht deiner aktiven Galeriewand und der Nagel-Haken-Koordinaten.</string>
     <string name="shortcut_new_wall_short">Neue Wand</string>
     <string name="shortcut_new_wall_long">Wandbibliothek &amp; Vorlagen öffnen</string>
     <string name="shortcut_calibrate_short">Kalibrieren</string>
@@ -10,36 +10,116 @@
 
     <string name="dock_wall">Wand</string>
     <string name="dock_frames">Rahmen</string>
-    <string name="dock_hardware">Beschläge</string>
+    <string name="dock_hardware">Aufhängung</string>
     <string name="dock_nails">Nägel</string>
     <string name="dock_export">Exportieren</string>
 
     <string name="action_curator">Kurator</string>
     <string name="action_calibrate">Kalibrieren</string>
     <string name="action_add_frame">Rahmen hinzufügen</string>
-    <string name="action_pick_art_photo">Kunstfoto auswählen</string>
+    <string name="action_pick_art_photo">Kunstfoto wählen</string>
     <string name="action_replace_art_photo">Kunstfoto ändern</string>
     <string name="action_share_text">Checkliste teilen</string>
     <string name="action_share_png">Blaupause PNG</string>
     <string name="action_export_csv">CSV exportieren</string>
-    <string name="action_export_pdf">1:1 Bohrschablone PDF</string>
-    <string name="action_export_pdf_pro">1:1 Bohrschablone PDF (Pro)</string>
+    <string name="action_export_pdf">1:1 Bohr-PDF</string>
+    <string name="action_export_pdf_pro">1:1 Bohr-PDF (Pro)</string>
     <string name="action_close">Schließen</string>
-    <string name="action_apply_calibration">Skalierung anwenden</string>
+    <string name="action_apply_calibration">Skala anwenden</string>
     <string name="action_create_wall">Wand erstellen</string>
     <string name="action_restore_purchases">Käufe wiederherstellen</string>
 
     <string name="title_wall_library">Galeriewand-Bibliothek</string>
     <string name="title_create_wall">Neue Wand erstellen</string>
-    <string name="title_camera_calibrator">Wand-Skalenkalibrierer</string>
+    <string name="title_camera_calibrator">Wand-Skalenkalibrator</string>
     <string name="title_ai_curator">Gemini Wand-Kurator</string>
     <string name="title_hangcraft_pro">HangCraft Pro Studio</string>
-    <string name="title_studio_settings">Studieneinstellungen &amp; Sync</string>
+    <string name="title_studio_settings">Studio-Einstellungen &amp; Synchronisierung</string>
 
     <string name="cd_open_wall_library">Galeriewand-Bibliothek öffnen</string>
-    <string name="cd_settings">Studieneinstellungen &amp; Cloud-Sync öffnen</string>
-    <string name="cd_zoom_in">Wandleinwand vergrößern</string>
-    <string name="cd_zoom_out">Wandleinwand verkleinern</string>
-    <string name="cd_zoom_reset">Wand-Zoom zurücksetzen</string>
+    <string name="cd_settings">Studio-Einstellungen und Cloud-Synchronisierung öffnen</string>
+    <string name="cd_zoom_in">Wandleinwand heranzoomen</string>
+    <string name="cd_zoom_out">Wandleinwand herauszoomen</string>
+    <string name="cd_zoom_reset">Wandleinwand-Zoom zurücksetzen</string>
     <string name="cd_remove_frame">Ausgewählten Rahmen entfernen</string>
+    <string name="cd_delete_wall">Wand löschen</string>
+
+    <string name="wall_dimensions_format">Wand %1$s × %2$s</string>
+    <string name="wall_eye_line_format">Museums-Augenhöhe: %1$s</string>
+    <string name="wall_width_format">Wandbreite: %1$s</string>
+    <string name="action_reset_57">57\" zurücksetzen</string>
+    <string name="layout_mode_row">57\" Reihe</string>
+    <string name="layout_mode_grid">Raster</string>
+    <string name="layout_mode_staircase">Treppe</string>
+    <string name="layout_mode_staircase_pro">Treppe (Pro)</string>
+    <string name="layout_mode_salon">Salon</string>
+    <string name="layout_mode_salon_pro">Salon (Pro)</string>
+
+    <string name="frame_dimensions_format">Rahmenbreite: %1$s · Höhe: %2$s</string>
+    <string name="frame_mat_format">Passepartout-Rand: %1$s</string>
+    <string name="hardware_uniform_gap_format">Gleichmäßiger Rahmenabstand: %1$s</string>
+    <string name="hardware_gap_locked">Abstand gesperrt</string>
+    <string name="hardware_gap_free">Frei</string>
+    <string name="hardware_sawtooth">Sägezahn</string>
+    <string name="hardware_wire_sag">Drahtdurchhang</string>
+    <string name="hardware_dual_dring">Doppelter D-Ring</string>
+    <string name="hardware_drop_format">Aufhängungsabstand ab Oberkante: %1$s</string>
+    <string name="hardware_dring_inset_format">D-Ring Seitenabstand: %1$s</string>
+
+    <string name="nails_schedule_title">Exakter Nagel-Haken-Plan</string>
+    <string name="export_preparing">Studio-Blaupause wird vorbereitet…</string>
+    <string name="export_header">Wandvorlagen teilen &amp; drucken</string>
+
+    <string name="ai_curator_subtitle">Gemini 2.5 Flash bewertet Wandfarbton, Lichteinfall und Sofagröße, um Passepartout-Breiten und Abstände vorzuschlagen.</string>
+    <string name="ai_pro_feature_title">HangCraft Pro-Funktion</string>
+    <string name="ai_pro_feature_body">Schalte Gemini 2.5 Flash Wand-Kritik, 1:1 Bohr-PDFs und Cloud-Synchronisierung frei.</string>
+    <string name="ai_explore_pro">HangCraft Pro entdecken</string>
+    <string name="ai_analyze_room_photo">Zimmerfoto analysieren</string>
+    <string name="ai_critique_wall">Wand kritisieren</string>
+    <string name="ai_consulting">Gemini 2.5 Flash Kurator wird konsultiert…</string>
+    <string name="ai_suggestion_format">Empfohlenes Passepartout: %1$s · Abstand: %2$s · Modus: %3$s</string>
+    <string name="ai_apply_proportions">Proportionen auf Leinwand anwenden</string>
+
+    <string name="calib_subtitle">Richte die Hilfslinie auf dem Bildschirm an einem Lichtschalter (2.75\" × 4.5\") oder einem US-Letter-/A4-Blatt an deiner Wand aus.</string>
+    <string name="calib_live_camera_label">Live-CameraX Wandhintergrund</string>
+    <string name="calib_ref_light_switch">Lichtschalter (2.75\")</string>
+    <string name="calib_ref_us_letter">US Letter (8.5\")</string>
+    <string name="calib_ref_a4">A4-Blatt (8.27\")</string>
+    <string name="calib_ref_custom">Benutzerdefinierte Breite</string>
+    <string name="calib_custom_width_format">Benutzerdefinierte Referenzbreite: %1$d\"</string>
+    <string name="calib_measured_span_format">Gemessene Referenzspanne: %1$d px</string>
+
+    <string name="paywall_subtitle">Upgrade für Gemini 2.5 Flash Wand-Kurator, 1:1 Kachel-Bohr-PDFs, Treppen- &amp; Salonvorlagen, unbegrenzte Wände und Cloud-Synchronisierung.</string>
+    <string name="paywall_pending">Dein Google Play-Kauf wartet auf Bestätigung.</string>
+    <string name="paywall_best_value">BESTER WERT</string>
+    <string name="paywall_pro_preview_title">Offline- / Test-Pro-Vorschau</string>
+    <string name="paywall_pro_preview_subtitle">Teste Pro-PDF-Vorlagen &amp; Salon-Voreinstellungen ohne Google Play-Checkout.</string>
+
+    <string name="settings_units_title">Maßeinheiten</string>
+    <string name="settings_units_inches">Zoll (in)</string>
+    <string name="settings_units_cm">Metrisch (cm)</string>
+    <string name="settings_dynamic_color_title">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_subtitle">Passe Studio-Oberflächen an deine Wallpaper-Palette an.</string>
+    <string name="settings_pro_preview_title">Debug / Pro-Vorschau testen</string>
+    <string name="settings_pro_active">Pro Studio aktiv</string>
+    <string name="settings_free_active">Kostenlose Stufe aktiv</string>
+    <string name="settings_manage_pro">HangCraft Pro Abo &amp; Lifetime Pass verwalten</string>
+    <string name="settings_cloud_sync_title">Multi-Zimmer Cloud-Synchronisierung (Optional)</string>
+    <string name="settings_signed_in_format">Angemeldet als: %1$s</string>
+    <string name="settings_cloud_backup">Sicherung</string>
+    <string name="settings_cloud_restore">Wiederherstellen</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sign_in_google">Mit Google anmelden (Optionales Cloud-Backup)</string>
+    <string name="settings_local_json_title">Lokales JSON-Backup</string>
+    <string name="settings_export_json">JSON exportieren</string>
+    <string name="settings_import_json">JSON importieren</string>
+
+    <string name="wall_library_load_preset_title">Kuratierte Vorlage auf aktuelle Wand laden</string>
+    <string name="preset_triptych">57\" Sofa-Triptychon</string>
+    <string name="preset_salon">Salon-Cluster</string>
+    <string name="preset_salon_pro">Salon-Cluster (Pro)</string>
+    <string name="preset_staircase">Treppenaufgang</string>
+    <string name="preset_staircase_pro">Treppenaufgang (Pro)</string>
+    <string name="label_wall_name">Wandname</string>
+    <string name="label_room">Zimmer</string>
 </resources>
