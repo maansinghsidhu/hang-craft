@@ -1,6 +1,5 @@
 package com.northfield.hangcraft.ui.components
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -148,55 +147,50 @@ fun StudioToolDock(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            AnimatedContent(
-                targetState = state.dockMode,
-                label = "dock_mode_content",
-            ) { mode ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 220.dp)
-                        .verticalScroll(rememberScrollState()),
-                ) {
-                    when (mode) {
-                        StudioDockMode.WALL -> WallInspectorPanel(
-                            wall = state.activeWall,
-                            unit = state.preferences.unit,
-                            isProUnlocked = state.isProUnlocked,
-                            onUpdate = onUpdateWallDimensions,
-                            onOpenCalibrator = onOpenCalibrator,
-                        )
-                        StudioDockMode.FRAMES -> FramesInspectorPanel(
-                            wall = state.activeWall,
-                            selectedFrame = state.selectedFrame,
-                            unit = state.preferences.unit,
-                            onSelectFrame = onSelectFrame,
-                            onAddFrame = onAddFrame,
-                            onRemoveSelectedFrame = onRemoveSelectedFrame,
-                            onPickArtPhoto = onPickArtPhoto,
-                            onUpdateFrame = onUpdateSelectedFrame,
-                        )
-                        StudioDockMode.HARDWARE -> HardwareInspectorPanel(
-                            wall = state.activeWall,
-                            selectedFrame = state.selectedFrame,
-                            unit = state.preferences.unit,
-                            onSelectFrame = onSelectFrame,
-                            onUpdateFrame = onUpdateSelectedFrame,
-                            onUpdateWall = onUpdateWallDimensions,
-                        )
-                        StudioDockMode.NAILS -> NailCoordinatesPanel(
-                            state = state,
-                            onShareText = onShareText,
-                        )
-                        StudioDockMode.EXPORT -> ExportPanel(
-                            isProUnlocked = state.isProUnlocked,
-                            isExporting = state.isExporting,
-                            onShareText = onShareText,
-                            onSharePng = onSharePng,
-                            onExportCsv = onExportCsv,
-                            onExportProPdf = onExportProPdf,
-                        )
-                    }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 220.dp)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                when (state.dockMode) {
+                    StudioDockMode.WALL -> WallInspectorPanel(
+                        wall = state.activeWall,
+                        unit = state.preferences.unit,
+                        isProUnlocked = state.isProUnlocked,
+                        onUpdate = onUpdateWallDimensions,
+                        onOpenCalibrator = onOpenCalibrator,
+                    )
+                    StudioDockMode.FRAMES -> FramesInspectorPanel(
+                        wall = state.activeWall,
+                        selectedFrame = state.selectedFrame,
+                        unit = state.preferences.unit,
+                        onSelectFrame = onSelectFrame,
+                        onAddFrame = onAddFrame,
+                        onRemoveSelectedFrame = onRemoveSelectedFrame,
+                        onPickArtPhoto = onPickArtPhoto,
+                        onUpdateFrame = onUpdateSelectedFrame,
+                    )
+                    StudioDockMode.HARDWARE -> HardwareInspectorPanel(
+                        wall = state.activeWall,
+                        selectedFrame = state.selectedFrame,
+                        unit = state.preferences.unit,
+                        onSelectFrame = onSelectFrame,
+                        onUpdateFrame = onUpdateSelectedFrame,
+                        onUpdateWall = onUpdateWallDimensions,
+                    )
+                    StudioDockMode.NAILS -> NailCoordinatesPanel(
+                        state = state,
+                        onShareText = onShareText,
+                    )
+                    StudioDockMode.EXPORT -> ExportPanel(
+                        isProUnlocked = state.isProUnlocked,
+                        isExporting = state.isExporting,
+                        onShareText = onShareText,
+                        onSharePng = onSharePng,
+                        onExportCsv = onExportCsv,
+                        onExportProPdf = onExportProPdf,
+                    )
                 }
             }
         }
@@ -533,7 +527,9 @@ private fun NailCoordinatesPanel(
     val unit = state.preferences.unit
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.testTag("nail_coordinates_panel"),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("nail_coordinates_panel"),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),

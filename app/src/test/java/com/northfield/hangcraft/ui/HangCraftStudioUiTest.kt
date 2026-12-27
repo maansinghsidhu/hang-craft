@@ -41,10 +41,11 @@ class HangCraftStudioUiTest {
                     ),
                 )
             }
+            val snackbarHostState = remember { SnackbarHostState() }
             HangCraftTheme {
                 HangCraftStudioContent(
                     state = uiState,
-                    snackbarHostState = SnackbarHostState(),
+                    snackbarHostState = snackbarHostState,
                     onOpenModal = { modal -> uiState = uiState.copy(activeModal = modal) },
                     onCloseModal = { uiState = uiState.copy(activeModal = StudioModal.NONE) },
                     onSelectDockMode = { mode -> uiState = uiState.copy(dockMode = mode) },
@@ -90,7 +91,6 @@ class HangCraftStudioUiTest {
 
         // Switch to Nails dock tab and verify exact nail schedule displays
         composeRule.onNodeWithTag("dock_tab_nails").performClick()
-        composeRule.mainClock.advanceTimeBy(500)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             runCatching {
                 composeRule.onNodeWithTag("nail_coordinates_panel").assertIsDisplayed()
@@ -101,7 +101,6 @@ class HangCraftStudioUiTest {
 
         // Switch to Wall dock tab and open Calibrator modal
         composeRule.onNodeWithTag("dock_tab_wall").performClick()
-        composeRule.mainClock.advanceTimeBy(500)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             runCatching {
                 composeRule.onNodeWithTag("calibrate_wall_button").performScrollTo().assertIsDisplayed()
@@ -109,7 +108,6 @@ class HangCraftStudioUiTest {
             }.getOrDefault(false)
         }
         composeRule.onNodeWithTag("calibrate_wall_button").performClick()
-        composeRule.mainClock.advanceTimeBy(500)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             runCatching {
                 composeRule.onNodeWithTag("camera_calibrator_sheet").assertIsDisplayed()
