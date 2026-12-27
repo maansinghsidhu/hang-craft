@@ -491,7 +491,8 @@ private fun HardwareInspectorPanel(
             }
 
             Text(
-                text = "Hardware Drop From Top Edge: ${UnitFormatter.formatDimension(selectedFrame.hardwareDropInches, unit)}",
+                text = "Hardware Drop From Top Edge: " +
+                    UnitFormatter.formatDimension(selectedFrame.hardwareDropInches, unit),
                 style = HangCraftMonoMetricStyle,
             )
             Slider(
@@ -577,9 +578,10 @@ private fun NailCoordinatesPanel(
                         style = MaterialTheme.typography.titleSmall,
                     )
                     sol.nailPoints.forEach { nail ->
+                        val xTxt = UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)
+                        val yTxt = UnitFormatter.formatDimension(nail.yFromFloorInches, unit)
                         Text(
-                            text = "${nail.label}: X = ${UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)} · " +
-                                "Y = ${UnitFormatter.formatDimension(nail.yFromFloorInches, unit)}",
+                            text = "${nail.label}: X = $xTxt · Y = $yTxt",
                             style = HangCraftMonoMetricStyle,
                             color = MaterialTheme.colorScheme.primary,
                         )

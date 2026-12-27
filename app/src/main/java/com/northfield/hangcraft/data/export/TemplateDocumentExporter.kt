@@ -13,6 +13,7 @@ import android.graphics.pdf.PdfDocument
 import androidx.core.content.FileProvider
 import com.northfield.hangcraft.domain.ExportCodec
 import com.northfield.hangcraft.domain.MeasurementUnit
+import com.northfield.hangcraft.domain.NailPoint
 import com.northfield.hangcraft.domain.UnitFormatter
 import com.northfield.hangcraft.domain.WallProject
 import com.northfield.hangcraft.domain.WallSolution
@@ -96,40 +97,15 @@ object TemplateDocumentExporter {
             }
             canvas.drawLine(originX, eyeY, originX + wallDrawW, eyeY, eyePaint)
 
-            val frameFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#E7DFD3") }
-            val frameBorder = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.parseColor("#2B241E")
-                style = Paint.Style.STROKE
-                strokeWidth = 6f
-            }
-            val nailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#B45309") }
-            val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.parseColor("#1C1917")
-                textSize = 18f
-                typeface = Typeface.MONOSPACE
-            }
-
-            for (sol in solution.frameSolutions) {
-                val left = originX + sol.leftEdgeXInches.toFloat() * scale
-                val right = originX + sol.rightEdgeXInches.toFloat() * scale
-                val top = originY + wallDrawH - sol.topEdgeFromFloorInches.toFloat() * scale
-                val bottom = originY + wallDrawH - sol.bottomEdgeFromFloorInches.toFloat() * scale
-                val rect = RectF(left, top, right, bottom)
-                canvas.drawRect(rect, frameFill)
-                canvas.drawRect(rect, frameBorder)
-
-                sol.nailPoints.forEach { nail ->
-                    val nx = originX + nail.xFromLeftWallInches.toFloat() * scale
-                    val ny = originY + wallDrawH - nail.yFromFloorInches.toFloat() * scale
-                    canvas.drawCircle(nx, ny, 9f, nailPaint)
-                    canvas.drawText(
-                        "X:${UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)} Y:${UnitFormatter.formatDimension(nail.yFromFloorInches, unit)}",
-                        left,
-                        bottom + 24f,
-                        labelPaint,
-                    )
-                }
-            }
+            drawAnnotatedWallFrames(
+                canvas = canvas,
+                solution = solution,
+                unit = unit,
+                originX = originX,
+                originY = originY,
+                wallDrawH = wallDrawH,
+                scale = scale,
+            )
 
             val outFile = File(exportsDir(context), "hangcraft-blueprint-${project.id}.png")
             FileOutputStream(outFile).use { fos ->
@@ -138,6 +114,48 @@ object TemplateDocumentExporter {
             bitmap.recycle()
             outFile
         }
+
+    private fun drawAnnotatedWallFrames(
+        canvas: Canvas,
+        solution: WallSolution,
+        unit: MeasurementUnit,
+        originX: Float,
+        originY: Float,
+        wallDrawH: Float,
+        scale: Float,
+    ) {
+        val frameFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#E7DFD3") }
+        val frameBorder = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#2B241E")
+            style = Paint.Style.STROKE
+            strokeWidth = 6f
+        }
+        val nailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#B45309") }
+        val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#1C1917")
+            textSize = 18f
+            typeface = Typeface.MONOSPACE
+        }
+
+        for (sol in solution.frameSolutions) {
+            val left = originX + sol.leftEdgeXInches.toFloat() * scale
+            val right = originX + sol.rightEdgeXInches.toFloat() * scale
+            val top = originY + wallDrawH - sol.topEdgeFromFloorInches.toFloat() * scale
+            val bottom = originY + wallDrawH - sol.bottomEdgeFromFloorInches.toFloat() * scale
+            val rect = RectF(left, top, right, bottom)
+            canvas.drawRect(rect, frameFill)
+            canvas.drawRect(rect, frameBorder)
+
+            sol.nailPoints.forEach { nail ->
+                val nx = originX + nail.xFromLeftWallInches.toFloat() * scale
+                val ny = originY + wallDrawH - nail.yFromFloorInches.toFloat() * scale
+                canvas.drawCircle(nx, ny, 9f, nailPaint)
+                val xTxt = UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)
+                val yTxt = UnitFormatter.formatDimension(nail.yFromFloorInches, unit)
+                canvas.drawText("X:$xTxt Y:$yTxt", left, bottom + 24f, labelPaint)
+            }
+        }
+    }
 
     suspend fun exportCsvFile(
         context: Context,
@@ -220,16 +238,18 @@ object TemplateDocumentExporter {
             val f = sol.frame
             c.drawText(
                 "${idx + 1}. ${f.title} — ${UnitFormatter.formatDimension(f.widthInches, unit)} × " +
-                    "${UnitFormatter.formatDimension(f.heightInches, unit)} | Mat ${UnitFormatter.formatDimension(f.matWidthInches, unit)}",
+                    "${UnitFormatter.formatDimension(f.heightInches, unit)} | " +
+                    "Mat ${UnitFormatter.formatDimension(f.matWidthInches, unit)}",
                 42f,
                 y,
                 bodyPaint,
             )
             y += 16f
             for (nail in sol.nailPoints) {
+                val xTxt = UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)
+                val yTxt = UnitFormatter.formatDimension(nail.yFromFloorInches, unit)
                 c.drawText(
-                    "   • ${nail.label}: X=${UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)} from left | " +
-                        "Y=${UnitFormatter.formatDimension(nail.yFromFloorInches, unit)} from floor",
+                    "   • ${nail.label}: X=$xTxt from left | Y=$yTxt from floor",
                     42f,
                     y,
                     accentPaint,
@@ -290,37 +310,66 @@ object TemplateDocumentExporter {
                 }
                 if (!hasAnyNail && !(row == 0 && col == 0)) continue
 
-                val pageInfo = PdfDocument.PageInfo.Builder(LETTER_WIDTH_PT, LETTER_HEIGHT_PT, pageNumber++).create()
+                val pageInfo = PdfDocument.PageInfo.Builder(
+                    LETTER_WIDTH_PT,
+                    LETTER_HEIGHT_PT,
+                    pageNumber++,
+                ).create()
                 val page = doc.startPage(pageInfo)
-                val c = page.canvas
-                c.drawColor(Color.WHITE)
-
-                c.drawText(
-                    "1:1 True-Scale Drill Tile [Row ${row + 1}, Col ${col + 1}] — Verify 1\" Scale Bar = 72pt",
-                    36f,
-                    28f,
-                    textPaint,
+                drawDrillTilePage(
+                    canvas = page.canvas,
+                    row = row,
+                    col = col,
+                    tileLeftIn = tileLeftIn,
+                    tileRightIn = tileRightIn,
+                    tileTopIn = tileTopIn,
+                    tileBottomIn = tileBottomIn,
+                    marginInches = marginInches,
+                    allNails = allNails,
+                    unit = unit,
+                    targetPaint = targetPaint,
+                    textPaint = textPaint,
                 )
-                c.drawLine(36f, 40f, 36f + POINTS_PER_INCH, 40f, targetPaint)
-
-                for ((frameTitle, nail) in allNails) {
-                    if (nail.xFromLeftWallInches in tileLeftIn..tileRightIn &&
-                        nail.yFromFloorInches in tileBottomIn..tileTopIn
-                    ) {
-                        val px = ((nail.xFromLeftWallInches - tileLeftIn) + marginInches).toFloat() * POINTS_PER_INCH
-                        val py = ((tileTopIn - nail.yFromFloorInches) + 0.8).toFloat() * POINTS_PER_INCH
-                        c.drawCircle(px, py, 12f, targetPaint)
-                        c.drawLine(px - 18f, py, px + 18f, py, targetPaint)
-                        c.drawLine(px, py - 18f, px, py + 18f, targetPaint)
-                        c.drawText(
-                            "$frameTitle (${UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)}, ${UnitFormatter.formatDimension(nail.yFromFloorInches, unit)})",
-                            px + 14f,
-                            py - 6f,
-                            textPaint,
-                        )
-                    }
-                }
                 doc.finishPage(page)
+            }
+        }
+    }
+
+    private fun drawDrillTilePage(
+        canvas: Canvas,
+        row: Int,
+        col: Int,
+        tileLeftIn: Double,
+        tileRightIn: Double,
+        tileTopIn: Double,
+        tileBottomIn: Double,
+        marginInches: Double,
+        allNails: List<Pair<String, NailPoint>>,
+        unit: MeasurementUnit,
+        targetPaint: Paint,
+        textPaint: Paint,
+    ) {
+        canvas.drawColor(Color.WHITE)
+        canvas.drawText(
+            "1:1 True-Scale Drill Tile [Row ${row + 1}, Col ${col + 1}] — Verify 1\" Scale Bar = 72pt",
+            36f,
+            28f,
+            textPaint,
+        )
+        canvas.drawLine(36f, 40f, 36f + POINTS_PER_INCH, 40f, targetPaint)
+
+        for ((frameTitle, nail) in allNails) {
+            if (nail.xFromLeftWallInches in tileLeftIn..tileRightIn &&
+                nail.yFromFloorInches in tileBottomIn..tileTopIn
+            ) {
+                val px = ((nail.xFromLeftWallInches - tileLeftIn) + marginInches).toFloat() * POINTS_PER_INCH
+                val py = ((tileTopIn - nail.yFromFloorInches) + 0.8).toFloat() * POINTS_PER_INCH
+                canvas.drawCircle(px, py, 12f, targetPaint)
+                canvas.drawLine(px - 18f, py, px + 18f, py, targetPaint)
+                canvas.drawLine(px, py - 18f, px, py + 18f, targetPaint)
+                val xTxt = UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)
+                val yTxt = UnitFormatter.formatDimension(nail.yFromFloorInches, unit)
+                canvas.drawText("$frameTitle ($xTxt, $yTxt)", px + 14f, py - 6f, textPaint)
             }
         }
     }

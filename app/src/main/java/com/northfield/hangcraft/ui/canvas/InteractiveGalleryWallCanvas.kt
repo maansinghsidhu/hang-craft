@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.google.common.util.concurrent.ListenableFuture
 import com.northfield.hangcraft.R
 import com.northfield.hangcraft.domain.FrameHangingSolution
 import com.northfield.hangcraft.domain.MeasurementUnit
@@ -159,8 +160,10 @@ fun InteractiveGalleryWallCanvas(
                         val hit = solution.frameSolutions.lastOrNull { sol ->
                             val leftPx = layout.originX + sol.leftEdgeXInches.toFloat() * layout.pxPerInch
                             val rightPx = layout.originX + sol.rightEdgeXInches.toFloat() * layout.pxPerInch
-                            val topPx = layout.originY + layout.wallPxH - sol.topEdgeFromFloorInches.toFloat() * layout.pxPerInch
-                            val bottomPx = layout.originY + layout.wallPxH - sol.bottomEdgeFromFloorInches.toFloat() * layout.pxPerInch
+                            val topPx = layout.originY + layout.wallPxH -
+                                sol.topEdgeFromFloorInches.toFloat() * layout.pxPerInch
+                            val bottomPx = layout.originY + layout.wallPxH -
+                                sol.bottomEdgeFromFloorInches.toFloat() * layout.pxPerInch
                             tapOffset.x in leftPx..rightPx && tapOffset.y in topPx..bottomPx
                         }
                         if (hit != null) {
@@ -183,8 +186,10 @@ fun InteractiveGalleryWallCanvas(
                             val hit = solution.frameSolutions.lastOrNull { sol ->
                                 val leftPx = layout.originX + sol.leftEdgeXInches.toFloat() * layout.pxPerInch
                                 val rightPx = layout.originX + sol.rightEdgeXInches.toFloat() * layout.pxPerInch
-                                val topPx = layout.originY + layout.wallPxH - sol.topEdgeFromFloorInches.toFloat() * layout.pxPerInch
-                                val bottomPx = layout.originY + layout.wallPxH - sol.bottomEdgeFromFloorInches.toFloat() * layout.pxPerInch
+                                val topPx = layout.originY + layout.wallPxH -
+                                    sol.topEdgeFromFloorInches.toFloat() * layout.pxPerInch
+                                val bottomPx = layout.originY + layout.wallPxH -
+                                    sol.bottomEdgeFromFloorInches.toFloat() * layout.pxPerInch
                                 startOffset.x in leftPx..rightPx && startOffset.y in topPx..bottomPx
                             }
                             activeDragId = hit?.frame?.id
@@ -491,7 +496,10 @@ private fun DrawScope.drawCenterlineAndRake(
         drawLine(
             color = accentColor.copy(alpha = 0.7f),
             start = Offset(layout.originX, layout.originY + layout.wallPxH - leftYIn * layout.pxPerInch),
-            end = Offset(layout.originX + layout.wallPxW, layout.originY + layout.wallPxH - rightYIn * layout.pxPerInch),
+            end = Offset(
+                layout.originX + layout.wallPxW,
+                layout.originY + layout.wallPxH - rightYIn * layout.pxPerInch,
+            ),
             strokeWidth = 2.5f,
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f),
         )
@@ -574,12 +582,35 @@ private fun DrawScope.drawFrameAndHardware(
     }
 
     // Hardware drop & nail crosshairs
+    drawFrameNails(sol = sol, topPx = top, layout = layout, selectedColor = selectedColor)
+
+    // Frame label badge below frame when selected
+    if (isSelected) {
+        drawFrameLabelBadge(
+            sol = sol,
+            leftPx = left,
+            bottomPx = bottom,
+            layout = layout,
+            unit = unit,
+            labelBgColor = labelBgColor,
+            labelTextColor = labelTextColor,
+            textMeasurer = textMeasurer,
+        )
+    }
+}
+
+private fun DrawScope.drawFrameNails(
+    sol: FrameHangingSolution,
+    topPx: Float,
+    layout: WallViewport,
+    selectedColor: Color,
+) {
     sol.nailPoints.forEach { nail ->
         val nx = layout.originX + nail.xFromLeftWallInches.toFloat() * layout.pxPerInch
         val ny = layout.originY + layout.wallPxH - nail.yFromFloorInches.toFloat() * layout.pxPerInch
         drawLine(
             color = selectedColor.copy(alpha = 0.75f),
-            start = Offset(nx, top),
+            start = Offset(nx, topPx),
             end = Offset(nx, ny),
             strokeWidth = 2f,
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 4f), 0f),
@@ -587,32 +618,41 @@ private fun DrawScope.drawFrameAndHardware(
         drawCircle(color = selectedColor, radius = 6.5f, center = Offset(nx, ny))
         drawCircle(color = Color.White, radius = 2.5f, center = Offset(nx, ny))
     }
+}
 
-    // Frame label badge below frame when selected or zoomed in
-    if (isSelected) {
-        val nail = sol.nailPoints.firstOrNull()
-        val tag = if (nail != null) {
-            "${f.title} · Y ${UnitFormatter.formatDimension(nail.yFromFloorInches, unit)}"
-        } else {
-            f.title
-        }
-        val measured = textMeasurer.measure(
-            text = tag,
-            style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
-        )
-        val bx = left.coerceAtLeast(layout.originX)
-        val by = bottom + 6f
-        drawRect(
-            color = labelBgColor,
-            topLeft = Offset(bx, by),
-            size = Size(measured.size.width + 12f, measured.size.height + 6f),
-        )
-        drawText(
-            textLayoutResult = measured,
-            color = labelTextColor,
-            topLeft = Offset(bx + 6f, by + 3f),
-        )
+private fun DrawScope.drawFrameLabelBadge(
+    sol: FrameHangingSolution,
+    leftPx: Float,
+    bottomPx: Float,
+    layout: WallViewport,
+    unit: MeasurementUnit,
+    labelBgColor: Color,
+    labelTextColor: Color,
+    textMeasurer: TextMeasurer,
+) {
+    val f = sol.frame
+    val nail = sol.nailPoints.firstOrNull()
+    val tag = if (nail != null) {
+        "${f.title} · Y ${UnitFormatter.formatDimension(nail.yFromFloorInches, unit)}"
+    } else {
+        f.title
     }
+    val measured = textMeasurer.measure(
+        text = tag,
+        style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+    )
+    val bx = leftPx.coerceAtLeast(layout.originX)
+    val by = bottomPx + 6f
+    drawRect(
+        color = labelBgColor,
+        topLeft = Offset(bx, by),
+        size = Size(measured.size.width + 12f, measured.size.height + 6f),
+    )
+    drawText(
+        textLayoutResult = measured,
+        color = labelTextColor,
+        topLeft = Offset(bx + 6f, by + 3f),
+    )
 }
 
 private fun DrawScope.drawAdjacentGapCallouts(
@@ -691,7 +731,8 @@ private fun CameraWallBackdrop(
     }
 
     DisposableEffect(lifecycleOwner, previewView) {
-        val providerFuture = ProcessCameraProvider.getInstance(context)
+        val providerFuture: ListenableFuture<ProcessCameraProvider> =
+            ProcessCameraProvider.getInstance(context)
         val executor = ContextCompat.getMainExecutor(context)
         var boundProvider: ProcessCameraProvider? = null
         providerFuture.addListener(

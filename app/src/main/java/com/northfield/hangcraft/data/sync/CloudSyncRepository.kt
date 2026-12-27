@@ -120,7 +120,9 @@ class CloudSyncRepository(
             }
             auth.signInWithCredential(firebaseCred).await()
             refreshSession()
-            _accountState.update { it.copy(statusMessage = "Signed in to ${BuildConfig.FIREBASE_TENANT_ID} studio cloud.") }
+            _accountState.update {
+                it.copy(statusMessage = "Signed in to ${BuildConfig.FIREBASE_TENANT_ID} studio cloud.")
+            }
         }.onFailure { err ->
             _accountState.update { it.copy(statusMessage = err.localizedMessage ?: "Sign-in cancelled.") }
         }

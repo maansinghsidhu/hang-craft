@@ -63,13 +63,18 @@ class CuratorAiRepository(
         }
 
     private fun buildCuratorPrompt(project: WallProject): String {
-        val sofaDesc = project.furnitureAnchorWidthInches?.let { "${it.roundToInt()}-inch sofa/console" } ?: "open floor wall"
+        val sofaDesc = project.furnitureAnchorWidthInches?.let {
+            "${it.roundToInt()}-inch sofa/console"
+        } ?: "open floor wall"
+        val frameList = project.frames.joinToString {
+            "${it.title} (${it.widthInches}x${it.heightInches} in)"
+        }
         return """
             You are a museum curator and interior wall-hanging specialist.
             Analyze the room wall photo (if provided) and current layout spec:
             - Wall: ${project.wallWidthInches} in wide × ${project.wallHeightInches} in tall
             - Anchor furniture: $sofaDesc
-            - Frames (${project.frames.size}): ${project.frames.joinToString { "${it.title} (${it.widthInches}x${it.heightInches} in)" }}
+            - Frames (${project.frames.size}): $frameList
             Return strictly valid JSON matching:
             {
               "sourceLabel": "Gemini 2.5 Flash Live Curator",
@@ -109,9 +114,15 @@ class CuratorAiRepository(
         val luma = roomBitmap?.let { sampleCenterLuminance(it) }
         val wallTone = when {
             luma == null -> "Warm gallery chalk assumed (${project.roomName}); verify natural daylight reflection."
-            luma > 0.72 -> "Bright daylight wall detected (luma ${(luma * 100).roundToInt()}%) — crisp dark walnut or charcoal frames add strong contrast."
-            luma > 0.42 -> "Balanced mid-tone wall detected (luma ${(luma * 100).roundToInt()}%) — archival cream mats anchor artwork cleanly."
-            else -> "Deep moody wall tone detected (luma ${(luma * 100).roundToInt()}%) — generous warm-white mats brighten framed edges."
+            luma > 0.72 ->
+                "Bright daylight wall detected (luma ${(luma * 100).roundToInt()}%) — " +
+                    "crisp dark walnut or charcoal frames add strong contrast."
+            luma > 0.42 ->
+                "Balanced mid-tone wall detected (luma ${(luma * 100).roundToInt()}%) — " +
+                    "archival cream mats anchor artwork cleanly."
+            else ->
+                "Deep moody wall tone detected (luma ${(luma * 100).roundToInt()}%) — " +
+                    "generous warm-white mats brighten framed edges."
         }
         val lighting = if (roomBitmap != null) {
             "Sampled image exposure suggests side-wash ambient daylight; keep 57\" eye-level center below direct glare."
@@ -142,7 +153,8 @@ class CuratorAiRepository(
             recommendedMatWidthInches = idealMat,
             recommendedGapInches = (idealGap * 4.0).roundToInt() / 4.0,
             recommendedLayoutMode = recommendedMode,
-            curatorialAdvice = "Set uniform gap to ${"%.2f".format(idealGap)}\" and ${"%.2f".format(idealMat)}\" gallery mats " +
+            curatorialAdvice =
+                "Set uniform gap to ${"%.2f".format(idealGap)}\" and ${"%.2f".format(idealMat)}\" gallery mats " +
                 "to frame roughly two-thirds of your anchor zone along the 57\" museum centerline.",
         )
     }

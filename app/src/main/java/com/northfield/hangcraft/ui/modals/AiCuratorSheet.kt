@@ -68,7 +68,8 @@ fun AiCuratorSheet(
                 )
             }
             Text(
-                text = "Gemini 2.5 Flash evaluates room wall tone, daylight direction, and sofa scale to suggest museum mat widths and spacing.",
+                text = "Gemini 2.5 Flash evaluates room wall tone, daylight direction, and sofa scale " +
+                    "to suggest museum mat widths and spacing.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -161,9 +162,16 @@ fun AiCuratorSheet(
                         )
                         Text(text = critique.wallToneAssessment, style = MaterialTheme.typography.bodyMedium)
                         Text(text = critique.lightingDirection, style = MaterialTheme.typography.bodySmall)
+                        val matTxt = UnitFormatter.formatDimension(
+                            critique.recommendedMatWidthInches,
+                            state.preferences.unit,
+                        )
+                        val gapTxt = UnitFormatter.formatDimension(
+                            critique.recommendedGapInches,
+                            state.preferences.unit,
+                        )
                         Text(
-                            text = "Suggested Mat: ${UnitFormatter.formatDimension(critique.recommendedMatWidthInches, state.preferences.unit)} · " +
-                                "Gap: ${UnitFormatter.formatDimension(critique.recommendedGapInches, state.preferences.unit)} · " +
+                            text = "Suggested Mat: $matTxt · Gap: $gapTxt · " +
                                 "Mode: ${critique.recommendedLayoutMode.name}",
                             style = HangCraftMonoMetricStyle,
                             color = MaterialTheme.colorScheme.primary,

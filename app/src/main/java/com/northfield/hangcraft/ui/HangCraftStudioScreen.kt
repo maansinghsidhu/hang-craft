@@ -408,9 +408,16 @@ private fun CuratorialStudioTopBar(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        val eyeTxt = UnitFormatter.formatDimension(
+                            state.activeWall.eyeLevelInches,
+                            state.preferences.unit,
+                        )
+                        val gapTxt = UnitFormatter.formatDimension(
+                            state.activeWall.uniformGapInches,
+                            state.preferences.unit,
+                        )
                         Text(
-                            text = "EYE ${UnitFormatter.formatDimension(state.activeWall.eyeLevelInches, state.preferences.unit)} · " +
-                                "GAP ${UnitFormatter.formatDimension(state.activeWall.uniformGapInches, state.preferences.unit)}",
+                            text = "EYE $eyeTxt · GAP $gapTxt",
                             style = HangCraftMonoMetricStyle,
                             color = MaterialTheme.colorScheme.secondary,
                             maxLines = 1,

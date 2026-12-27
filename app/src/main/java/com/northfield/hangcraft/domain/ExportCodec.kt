@@ -50,7 +50,9 @@ object ExportCodec {
         unit: MeasurementUnit,
     ): String {
         val sb = StringBuilder()
-        sb.appendLine("Project,Room,Frame,Hardware,Nail Label,X From Left Wall,Y From Floor,Drop From Frame Top,Mat Width")
+        sb.appendLine(
+            "Project,Room,Frame,Hardware,Nail Label,X From Left Wall,Y From Floor,Drop From Frame Top,Mat Width",
+        )
         for (frameSol in solution.frameSolutions) {
             for (nail in frameSol.nailPoints) {
                 val cells = listOf(
@@ -92,10 +94,9 @@ object ExportCodec {
                     "Mat ${UnitFormatter.formatDimension(f.matWidthInches, unit)})",
             )
             for (nail in frameSol.nailPoints) {
-                sb.appendLine(
-                    "   • ${nail.label}: X = ${UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)} from left, " +
-                        "Y = ${UnitFormatter.formatDimension(nail.yFromFloorInches, unit)} from floor",
-                )
+                val xTxt = UnitFormatter.formatDimension(nail.xFromLeftWallInches, unit)
+                val yTxt = UnitFormatter.formatDimension(nail.yFromFloorInches, unit)
+                sb.appendLine("   • ${nail.label}: X = $xTxt from left, Y = $yTxt from floor")
             }
         }
         solution.furnitureProportionNote?.let {

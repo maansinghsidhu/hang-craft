@@ -191,7 +191,9 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
             current.walls.size >= 2
         if (requiresPro && !current.isProUnlocked) {
             localState.update { it.copy(activeModal = StudioModal.PRO_PAYWALL) }
-            _effects.tryEmit(StudioEffect.Message("Multi-wall library & Salon/Staircase templates require HangCraft Pro."))
+            _effects.tryEmit(
+                StudioEffect.Message("Multi-wall library & Salon/Staircase templates require HangCraft Pro."),
+            )
             return
         }
 
@@ -217,7 +219,9 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch {
             wallRepo.saveWall(template)
             prefsRepo.setActiveWallId(wallId)
-            localState.update { it.copy(activeModal = StudioModal.NONE, selectedFrameId = template.frames.firstOrNull()?.id) }
+            localState.update {
+                it.copy(activeModal = StudioModal.NONE, selectedFrameId = template.frames.firstOrNull()?.id)
+            }
             HangCraftWidget.refreshAll(getApplication())
         }
     }
@@ -284,7 +288,9 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
     ) {
         val current = uiState.value
         if (current.activeWall.frames.size >= ExportCodec.MAX_FRAMES_PER_PROJECT) {
-            _effects.tryEmit(StudioEffect.Message("Maximum ${ExportCodec.MAX_FRAMES_PER_PROJECT} frames per wall reached."))
+            _effects.tryEmit(
+                StudioEffect.Message("Maximum ${ExportCodec.MAX_FRAMES_PER_PROJECT} frames per wall reached."),
+            )
             return
         }
         val newFrame = FrameSpec(

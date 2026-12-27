@@ -88,7 +88,8 @@ fun CameraCalibratorSheet(
                 style = MaterialTheme.typography.headlineSmall,
             )
             Text(
-                text = "Match the on-screen guide to a light switch plate (2.75\" × 4.5\") or Letter paper taped on your wall.",
+                text = "Match the on-screen guide to a light switch plate (2.75\" × 4.5\") " +
+                    "or Letter paper taped on your wall.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

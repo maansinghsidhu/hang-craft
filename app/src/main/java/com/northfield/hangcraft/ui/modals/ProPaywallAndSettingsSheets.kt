@@ -77,7 +77,8 @@ fun ProPaywallSheet(
             }
 
             Text(
-                text = "Upgrade for Gemini 2.5 Flash Wall Curator, 1:1 Tiled Drilling PDFs, Staircase Rake & Salon Templates, Unlimited Walls, and Cloud Sync.",
+                text = "Upgrade for Gemini 2.5 Flash Wall Curator, 1:1 Tiled Drilling PDFs, " +
+                    "Staircase Rake & Salon Templates, Unlimited Walls, and Cloud Sync.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

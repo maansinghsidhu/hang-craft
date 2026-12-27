@@ -103,7 +103,8 @@ object HangingSolver {
         }
 
         val arranged = when (project.layoutMode) {
-            WallLayoutMode.EYE_LEVEL_ROW -> layoutEyeLevelRow(sanitizedFrames, wallW, wallH, eyeY, gap, project.gapLocked)
+            WallLayoutMode.EYE_LEVEL_ROW ->
+                layoutEyeLevelRow(sanitizedFrames, wallW, wallH, eyeY, gap, project.gapLocked)
             WallLayoutMode.GRID_MATRIX -> layoutGridMatrix(sanitizedFrames, wallW, wallH, eyeY, gap)
             WallLayoutMode.STAIRCASE_RAKE -> layoutStaircaseRake(
                 frames = sanitizedFrames,
@@ -143,10 +144,7 @@ object HangingSolver {
         return frames.map { frame ->
             val cx = cursorLeft + frame.widthInches / 2.0
             cursorLeft += frame.widthInches + gap
-            frame.copy(
-                centerXInches = cx.coerceIn(frame.widthInches / 2.0, max(frame.widthInches / 2.0, wallW - frame.widthInches / 2.0)),
-                centerYInches = eyeY.coerceIn(frame.heightInches / 2.0, max(frame.heightInches / 2.0, wallH - frame.heightInches / 2.0)),
-            )
+            coerceFrameCenter(frame, cx, eyeY, wallW, wallH)
         }
     }
 
@@ -177,10 +175,7 @@ object HangingSolver {
             for (frame in row) {
                 val cx = cursorLeft + frame.widthInches / 2.0
                 cursorLeft += frame.widthInches + gap
-                result += frame.copy(
-                    centerXInches = cx.coerceIn(frame.widthInches / 2.0, max(frame.widthInches / 2.0, wallW - frame.widthInches / 2.0)),
-                    centerYInches = rowCenterY.coerceIn(frame.heightInches / 2.0, max(frame.heightInches / 2.0, wallH - frame.heightInches / 2.0)),
-                )
+                result += coerceFrameCenter(frame, cx, rowCenterY, wallW, wallH)
             }
             cursorTop -= (rowH + gap)
         }
@@ -203,11 +198,23 @@ object HangingSolver {
             val cx = cursorLeft + frame.widthInches / 2.0
             cursorLeft += frame.widthInches + gap
             val cy = eyeY + (cx - midX) * slope
-            frame.copy(
-                centerXInches = cx.coerceIn(frame.widthInches / 2.0, max(frame.widthInches / 2.0, wallW - frame.widthInches / 2.0)),
-                centerYInches = cy.coerceIn(frame.heightInches / 2.0, max(frame.heightInches / 2.0, wallH - frame.heightInches / 2.0)),
-            )
+            coerceFrameCenter(frame, cx, cy, wallW, wallH)
         }
+    }
+
+    private fun coerceFrameCenter(
+        frame: FrameSpec,
+        cx: Double,
+        cy: Double,
+        wallW: Double,
+        wallH: Double,
+    ): FrameSpec {
+        val halfW = frame.widthInches / 2.0
+        val halfH = frame.heightInches / 2.0
+        return frame.copy(
+            centerXInches = cx.coerceIn(halfW, max(halfW, wallW - halfW)),
+            centerYInches = cy.coerceIn(halfH, max(halfH, wallH - halfH)),
+        )
     }
 
     fun solve(project: WallProject): WallSolution {
@@ -216,65 +223,7 @@ object HangingSolver {
         val baseboard = project.baseboardHeightInches.coerceIn(0.0, 18.0)
 
         val preliminary = project.frames.map { frame ->
-            val left = frame.centerXInches - frame.widthInches / 2.0
-            val right = frame.centerXInches + frame.widthInches / 2.0
-            val top = frame.centerYInches + frame.heightInches / 2.0
-            val bottom = frame.centerYInches - frame.heightInches / 2.0
-            val drop = frame.hardwareDropInches.coerceIn(MIN_HARDWARE_DROP, frame.heightInches - 0.5)
-            val nailY = top - drop
-            val clearance = nailY - baseboard
-
-            val nails = when (frame.hardwareType) {
-                HangingHardwareType.SAWTOOTH -> listOf(
-                    NailPoint(
-                        label = "Center Sawtooth",
-                        xFromLeftWallInches = frame.centerXInches,
-                        yFromFloorInches = nailY,
-                        yDropFromFrameTopInches = drop,
-                        clearanceAboveBaseboardInches = clearance,
-                    ),
-                )
-                HangingHardwareType.WIRE_TAUT -> listOf(
-                    NailPoint(
-                        label = "Center Wire Peak",
-                        xFromLeftWallInches = frame.centerXInches,
-                        yFromFloorInches = nailY,
-                        yDropFromFrameTopInches = drop,
-                        clearanceAboveBaseboardInches = clearance,
-                    ),
-                )
-                HangingHardwareType.DUAL_D_RING -> {
-                    val inset = frame.dRingInsetInches.coerceIn(0.5, max(0.5, frame.widthInches / 2.0 - 0.5))
-                    listOf(
-                        NailPoint(
-                            label = "Left D-Ring",
-                            xFromLeftWallInches = left + inset,
-                            yFromFloorInches = nailY,
-                            yDropFromFrameTopInches = drop,
-                            clearanceAboveBaseboardInches = clearance,
-                        ),
-                        NailPoint(
-                            label = "Right D-Ring",
-                            xFromLeftWallInches = right - inset,
-                            yFromFloorInches = nailY,
-                            yDropFromFrameTopInches = drop,
-                            clearanceAboveBaseboardInches = clearance,
-                        ),
-                    )
-                }
-            }
-
-            val outOfBounds = left < -0.01 || right > wallW + 0.01 || bottom < baseboard - 0.01 || top > wallH + 0.01
-            FrameHangingSolution(
-                frame = frame,
-                leftEdgeXInches = left,
-                rightEdgeXInches = right,
-                topEdgeFromFloorInches = top,
-                bottomEdgeFromFloorInches = bottom,
-                nailPoints = nails,
-                isOutOfBounds = outOfBounds,
-                hasOverlap = false,
-            )
+            solveSingleFrame(frame = frame, wallW = wallW, wallH = wallH, baseboard = baseboard)
         }
 
         val withOverlaps = preliminary.mapIndexed { idx, sol ->
@@ -308,25 +257,99 @@ object HangingSolver {
             withOverlaps.maxOf { it.topEdgeFromFloorInches } - withOverlaps.minOf { it.bottomEdgeFromFloorInches }
         }
 
-        val furnitureNote = project.furnitureAnchorWidthInches?.takeIf { it > 0.0 }?.let { furnW ->
-            val targetMin = furnW * 0.58
-            val targetMax = furnW * 0.75
-            when {
-                spanW <= 0.0 -> null
-                spanW < targetMin -> "Gallery span is narrow vs. ${UnitFormatter.formatFractionInches(furnW)} sofa (aim ~${UnitFormatter.formatFractionInches(furnW * 0.67)})."
-                spanW > targetMax -> "Gallery span exceeds 75% of ${UnitFormatter.formatFractionInches(furnW)} anchor furniture."
-                else -> "Balanced curatorial proportion (~${((spanW / furnW) * 100).roundToInt()}% of sofa width)."
-            }
-        }
-
         return WallSolution(
             projectId = project.id,
             frameSolutions = withOverlaps,
             adjacentGaps = adjacentGaps,
             compositionSpanWidthInches = spanW,
             compositionSpanHeightInches = spanH,
-            furnitureProportionNote = furnitureNote,
+            furnitureProportionNote = buildFurnitureNote(project.furnitureAnchorWidthInches, spanW),
         )
+    }
+
+    private fun solveSingleFrame(
+        frame: FrameSpec,
+        wallW: Double,
+        wallH: Double,
+        baseboard: Double,
+    ): FrameHangingSolution {
+        val left = frame.centerXInches - frame.widthInches / 2.0
+        val right = frame.centerXInches + frame.widthInches / 2.0
+        val top = frame.centerYInches + frame.heightInches / 2.0
+        val bottom = frame.centerYInches - frame.heightInches / 2.0
+        val drop = frame.hardwareDropInches.coerceIn(MIN_HARDWARE_DROP, frame.heightInches - 0.5)
+        val nailY = top - drop
+        val clearance = nailY - baseboard
+
+        val nails = when (frame.hardwareType) {
+            HangingHardwareType.SAWTOOTH -> listOf(
+                NailPoint(
+                    label = "Center Sawtooth",
+                    xFromLeftWallInches = frame.centerXInches,
+                    yFromFloorInches = nailY,
+                    yDropFromFrameTopInches = drop,
+                    clearanceAboveBaseboardInches = clearance,
+                ),
+            )
+            HangingHardwareType.WIRE_TAUT -> listOf(
+                NailPoint(
+                    label = "Center Wire Peak",
+                    xFromLeftWallInches = frame.centerXInches,
+                    yFromFloorInches = nailY,
+                    yDropFromFrameTopInches = drop,
+                    clearanceAboveBaseboardInches = clearance,
+                ),
+            )
+            HangingHardwareType.DUAL_D_RING -> {
+                val inset = frame.dRingInsetInches.coerceIn(0.5, max(0.5, frame.widthInches / 2.0 - 0.5))
+                listOf(
+                    NailPoint(
+                        label = "Left D-Ring",
+                        xFromLeftWallInches = left + inset,
+                        yFromFloorInches = nailY,
+                        yDropFromFrameTopInches = drop,
+                        clearanceAboveBaseboardInches = clearance,
+                    ),
+                    NailPoint(
+                        label = "Right D-Ring",
+                        xFromLeftWallInches = right - inset,
+                        yFromFloorInches = nailY,
+                        yDropFromFrameTopInches = drop,
+                        clearanceAboveBaseboardInches = clearance,
+                    ),
+                )
+            }
+        }
+
+        val outOfBounds = left < -0.01 || right > wallW + 0.01 ||
+            bottom < baseboard - 0.01 || top > wallH + 0.01
+        return FrameHangingSolution(
+            frame = frame,
+            leftEdgeXInches = left,
+            rightEdgeXInches = right,
+            topEdgeFromFloorInches = top,
+            bottomEdgeFromFloorInches = bottom,
+            nailPoints = nails,
+            isOutOfBounds = outOfBounds,
+            hasOverlap = false,
+        )
+    }
+
+    private fun buildFurnitureNote(
+        anchorWidthInches: Double?,
+        spanW: Double,
+    ): String? {
+        val furnW = anchorWidthInches?.takeIf { it > 0.0 } ?: return null
+        val targetMin = furnW * 0.58
+        val targetMax = furnW * 0.75
+        val furnLabel = UnitFormatter.formatFractionInches(furnW)
+        val aimLabel = UnitFormatter.formatFractionInches(furnW * 0.67)
+        return when {
+            spanW <= 0.0 -> null
+            spanW < targetMin -> "Gallery span is narrow vs. $furnLabel sofa (aim ~$aimLabel)."
+            spanW > targetMax -> "Gallery span exceeds 75% of $furnLabel anchor furniture."
+            else -> "Balanced curatorial proportion (~${((spanW / furnW) * 100).roundToInt()}% of sofa width)."
+        }
     }
 
     fun computePixelsPerInch(
@@ -343,7 +366,8 @@ object HangingSolver {
     ): Boolean {
         val eps = 0.05
         val xOverlap = a.leftEdgeXInches < b.rightEdgeXInches - eps && a.rightEdgeXInches > b.leftEdgeXInches + eps
-        val yOverlap = a.bottomEdgeFromFloorInches < b.topEdgeFromFloorInches - eps && a.topEdgeFromFloorInches > b.bottomEdgeFromFloorInches + eps
+        val yOverlap = a.bottomEdgeFromFloorInches < b.topEdgeFromFloorInches - eps &&
+            a.topEdgeFromFloorInches > b.bottomEdgeFromFloorInches + eps
         return xOverlap && yOverlap
     }
 }
