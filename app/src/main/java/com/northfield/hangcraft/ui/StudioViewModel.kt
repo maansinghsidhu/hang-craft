@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.hangcraft.HangCraftApp
 import com.northfield.hangcraft.data.ai.CuratorCritique
@@ -169,7 +170,10 @@ sealed interface StudioAction {
     data class ImportJsonBackup(val raw: String) : StudioAction
 }
 
-class StudioViewModel(application: Application) : AndroidViewModel(application) {
+class StudioViewModel(
+    application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : AndroidViewModel(application) {
     private val container = (application as HangCraftApp).container
     private val wallRepo = container.wallRepository
     private val prefsRepo = container.preferences
@@ -177,7 +181,7 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
     private val cloudSync = container.cloudSyncRepository
     private val curatorAi = container.curatorAiRepository
 
-    private val localState = MutableStateFlow(StudioLocalState())
+    private val localState = MutableStateFlow(restoreLocalState(savedStateHandle))
     private val _effects = MutableSharedFlow<StudioEffect>(extraBufferCapacity = 8)
     val effects: SharedFlow<StudioEffect> = _effects.asSharedFlow()
 
@@ -219,6 +223,14 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
     init {
         viewModelScope.launch {
             wallRepo.ensureSeeded()
+        }
+        viewModelScope.launch {
+            localState.collect { local ->
+                savedStateHandle[KEY_DOCK_MODE] = local.dockMode.name
+                savedStateHandle[KEY_ACTIVE_MODAL] = local.activeModal.name
+                savedStateHandle[KEY_SELECTED_FRAME_ID] = local.selectedFrameId
+                savedStateHandle[KEY_CALIB_REF] = local.selectedCalibrationRef.name
+            }
         }
         billingManager.startConnection()
         cloudSync.refreshSession()
@@ -736,5 +748,31 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
     override fun onCleared() {
         billingManager.destroy()
         super.onCleared()
+    }
+
+    companion object {
+        private const val KEY_DOCK_MODE = "dock_mode"
+        private const val KEY_ACTIVE_MODAL = "active_modal"
+        private const val KEY_SELECTED_FRAME_ID = "selected_frame_id"
+        private const val KEY_CALIB_REF = "calib_ref"
+
+        private fun restoreLocalState(savedStateHandle: SavedStateHandle): StudioLocalState {
+            val dockMode = savedStateHandle.get<String>(KEY_DOCK_MODE)
+                ?.let { runCatching { StudioDockMode.valueOf(it) }.getOrNull() }
+                ?: StudioDockMode.HARDWARE
+            val activeModal = savedStateHandle.get<String>(KEY_ACTIVE_MODAL)
+                ?.let { runCatching { StudioModal.valueOf(it) }.getOrNull() }
+                ?: StudioModal.NONE
+            val selectedFrameId = savedStateHandle.get<String>(KEY_SELECTED_FRAME_ID)
+            val calibRef = savedStateHandle.get<String>(KEY_CALIB_REF)
+                ?.let { runCatching { CalibrationReference.valueOf(it) }.getOrNull() }
+                ?: CalibrationReference.LIGHT_SWITCH_SINGLE
+            return StudioLocalState(
+                dockMode = dockMode,
+                activeModal = activeModal,
+                selectedFrameId = selectedFrameId,
+                selectedCalibrationRef = calibRef,
+            )
+        }
     }
 }
